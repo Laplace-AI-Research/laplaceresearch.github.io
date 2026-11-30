@@ -24,24 +24,27 @@ Edit the JSON, then run `python3 tools/memberships.py`
 
 ## NVIDIA Inception badge
 
-Status: **official badge not yet supplied.** Until it is, `badge` is `null`
-and every placement renders a text-only fallback ("NVIDIA Inception").
-Do not substitute a logo from any other source.
+File: `nvidia-inception-program.webp` (926 × 322, transparent background, for
+light backgrounds). It's the "NVIDIA Inception Program" logo supplied by Laplace
+Research from the NVIDIA Inception member portal and committed byte-for-byte
+as received. Do not substitute a logo from any other source. If the portal
+offers an SVG, replace this file with it and update `badge`, `badge_width` and
+`badge_height` in `memberships.json`.
 
-Source: the marketing assets section of the NVIDIA Inception member portal.
 General NVIDIA trademark guidance: https://www.nvidia.com/en-us/about-nvidia/legal-info/logo-brand-usage/
 
-To add it:
+Rendered sizes, set in the `.membership*` rules in `site.css`. Each badge link
+has 8 px of transparent clear space on every side, and this padding is also
+where the keyboard focus ring sits.
 
-1. Save the official SVG for light backgrounds, unmodified, as
-   `assets/affiliations/nvidia-inception-member.svg` (the homepage hero sits
-   on `#F5F5F3`, the footer and content pages on white).
-2. In `memberships.json` set `badge` to `/assets/affiliations/nvidia-inception-member.svg`
-   and `badge_width` / `badge_height` to the SVG's intrinsic size.
-3. Run `python3 tools/memberships.py`, then check the rendered width against the
-   package's minimum size and clear-space rules (defaults: 152 px compact,
-   168 px expanded, 8 px padding; adjust in `site.css` if the package requires more).
-4. Record any additional terms from the package below.
+| Placement | Width |
+|---|---|
+| Homepage hero | 136 px |
+| Footer | 120 px |
+| About / Collaborate entry | 168 px |
+
+If `badge` is set to `null`, every placement falls back to a text-only
+"NVIDIA Inception" link.
 
 Usage rules this site follows (and the package terms override where stricter):
 
@@ -54,4 +57,4 @@ Usage rules this site follows (and the package terms override where stricter):
 - No NVIDIA branding inside model cards, and no structured data naming NVIDIA
   as a parent organisation, investor or sponsor.
 
-Package terms: _to be added when the asset package is received._
+Package terms: none were supplied with the file. Record them here if the portal lists any.

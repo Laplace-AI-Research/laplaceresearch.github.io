@@ -12,8 +12,8 @@ between them:
 
 `compact` is the quiet "Member of" credential used on the homepage and in the
 footer. `expanded` is the full entry used on /about/ and /collaborate/; its
-third word picks the copy block from the JSON. Until an official badge file is
-set in `badge`, both variants render a text-only fallback.
+third word picks the copy block from the JSON. If `badge` is null, both
+variants render a text-only fallback.
 
 Usage: python3 tools/memberships.py          (rewrite pages)
        python3 tools/memberships.py --check  (exit 1 if any page is stale)
@@ -40,7 +40,7 @@ def badge(m):
     size = ""
     if m.get("badge_width") and m.get("badge_height"):
         size = f' width="{m["badge_width"]}" height="{m["badge_height"]}"'
-    return f'<img class="membership-badge" src="{m["badge"]}" alt="{m["badge_alt"]}"{size} />'
+    return f'<img class="membership-badge" src="{m["badge"]}" alt="{m["badge_alt"]}"{size} decoding="async" />'
 
 
 def compact(m):
