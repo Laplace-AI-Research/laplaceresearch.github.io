@@ -24,24 +24,26 @@ Edit the JSON, then run `python3 tools/memberships.py`
 
 ## NVIDIA Inception badge
 
-File: `nvidia-inception-program.webp` (926 × 322, transparent background, for
-light backgrounds). It's the "NVIDIA Inception Program" logo supplied by Laplace
-Research from the NVIDIA Inception member portal and committed byte-for-byte
-as received. Do not substitute a logo from any other source. If the portal
-offers an SVG, replace this file with it and update `badge`, `badge_width` and
-`badge_height` in `memberships.json`.
+File: `nvidia-inception-program-badge-rgb-for-screen.svg`, the full-colour RGB
+"for screen" badge from NVIDIA's official Inception Badges package (member
+portal download, files dated 2023-06-06). It is committed byte-for-byte. The
+SVG draws its own white panel, frame and outer clear space (25 of 500 units on
+each side). The package also has a one-colour black screen variant and print
+files (PMS/CMYK `.ai`, `.eps`, `.pdf`). Use the print files only for print.
+Do not substitute a logo from any other source.
 
 General NVIDIA trademark guidance: https://www.nvidia.com/en-us/about-nvidia/legal-info/logo-brand-usage/
 
-Rendered sizes, set in the `.membership*` rules in `site.css`. Each badge link
-has 8 px of transparent clear space on every side, and this padding is also
-where the keyboard focus ring sits.
+Rendered sizes, set in the `.membership*` rules in `site.css`. The badge
+link's -7 px margin lines the frame up with the surrounding text without
+touching the SVG's built-in clear space, and the keyboard focus ring sits
+outside that clear space.
 
 | Placement | Width |
 |---|---|
-| Homepage hero | 136 px |
-| Footer | 120 px |
-| About / Collaborate entry | 168 px |
+| Homepage hero | 156 px |
+| Footer | 144 px |
+| About / Collaborate entry | 184 px |
 
 If `badge` is set to `null`, every placement falls back to a text-only
 "NVIDIA Inception" link.
@@ -57,4 +59,4 @@ Usage rules this site follows (and the package terms override where stricter):
 - No NVIDIA branding inside model cards, and no structured data naming NVIDIA
   as a parent organisation, investor or sponsor.
 
-Package terms: none were supplied with the file. Record them here if the portal lists any.
+Package terms: the package has no separate terms file. NVIDIA's general trademark guidance (linked above) applies.

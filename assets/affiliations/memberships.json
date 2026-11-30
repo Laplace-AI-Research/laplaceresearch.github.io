@@ -12,10 +12,10 @@
       "url": "https://www.nvidia.com/en-us/startups/",
       "link_label": "NVIDIA Inception program membership",
       "more_label": "Learn more about NVIDIA Inception",
-      "badge": "/assets/affiliations/nvidia-inception-program.webp",
+      "badge": "/assets/affiliations/nvidia-inception-program-badge-rgb-for-screen.svg",
       "badge_alt": "NVIDIA Inception member",
-      "badge_width": 926,
-      "badge_height": 322,
+      "badge_width": 500,
+      "badge_height": 216,
       "copy": {
         "about": {
           "paragraphs": [
