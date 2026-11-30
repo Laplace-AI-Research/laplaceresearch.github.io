@@ -1,0 +1,37 @@
+{
+  "_comment": "Institutional program memberships shown on the site. Edit here, then run: python3 tools/memberships.py",
+  "memberships": [
+    {
+      "id": "nvidia-inception",
+      "organization": "NVIDIA",
+      "program": "NVIDIA Inception",
+      "relationship": "program-membership",
+      "relationship_label": "Program membership",
+      "since": "2026-11",
+      "since_label": "November 2026",
+      "url": "https://www.nvidia.com/en-us/startups/",
+      "link_label": "NVIDIA Inception program membership",
+      "more_label": "Learn more about NVIDIA Inception",
+      "badge": null,
+      "badge_alt": "NVIDIA Inception member",
+      "badge_width": null,
+      "badge_height": null,
+      "copy": {
+        "about": {
+          "paragraphs": [
+            "Laplace Research is a member of NVIDIA Inception, a global program designed to support startups developing artificial intelligence technologies.",
+            "Our participation connects Laplace Research with NVIDIA&rsquo;s broader ecosystem of technical resources, developer tools and startup support as we advance our research into calibrated forecasting and epistemic intelligence."
+          ],
+          "note": "Participation in NVIDIA Inception does not imply investment by NVIDIA, endorsement of our research, or a formal research partnership."
+        },
+        "collaborate": {
+          "paragraphs": [
+            "Laplace Research joined NVIDIA Inception in November 2026. The program supports AI startups through technical resources, developer tools, training and ecosystem opportunities.",
+            "Our participation complements our independent research agenda in calibrated forecasting, probabilistic reasoning and evidence-sensitive intelligence."
+          ],
+          "note": "Program membership is distinct from a formal research collaboration, commercial partnership, sponsorship or investment relationship."
+        }
+      }
+    }
+  ]
+}

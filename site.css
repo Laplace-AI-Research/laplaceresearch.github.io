@@ -603,6 +603,33 @@ a.mlicense:hover { border-color: var(--ink); color: var(--ink) !important; }
 .foot .copy .disclaimer { flex-basis: 100%; max-width: 640px; line-height: 1.6; }
 .foot .copy .disclaimer a { text-decoration: underline; text-underline-offset: 2px; }
 
+/* ---------- institutional memberships ----------
+   Rendered from assets/affiliations/memberships.json by tools/memberships.py.
+   Official badges are shown as supplied: no filters, opacity or recolouring. */
+
+.membership .membership-label { margin: 0; color: var(--ink-2); font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+.membership-link { display: inline-flex; align-items: center; color: var(--ink); text-decoration: none; }
+.membership-link[data-kind="badge"] { padding: 8px; }
+.membership-badge { display: block; height: auto; max-width: 100%; }
+.membership-compact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.membership-compact .membership-badge { width: 152px; }
+.hero .membership-compact { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
+.foot .foot-id { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; align-self: start; min-width: 0; }
+.foot .membership-compact { flex-direction: column; align-items: flex-start; gap: 8px; }
+
+.membership-expanded { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 32px; margin: 24px 0 0; padding: 24px 24px 22px; border: 1px solid var(--line-strong); background: var(--surface); }
+.membership-expanded:has(> .membership-link) { grid-template-columns: 184px minmax(0, 1fr); }
+.membership-expanded > .membership-link { align-self: start; }
+.membership-expanded .membership-badge { width: 168px; }
+.membership-expanded .membership-copy .membership-kicker { margin: 0 0 10px; color: var(--ink-2); font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+.membership-expanded h3 { margin: 0 0 12px; color: var(--ink); font-family: var(--serif); font-size: 25px; font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; }
+.membership-expanded .membership-copy p { max-width: 640px; margin: 0 0 12px; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; }
+.membership-expanded .membership-copy .membership-since { color: var(--muted); font-size: 14px; }
+.membership-expanded .membership-copy .membership-more { margin: 16px 0 0; font-size: 14.5px; }
+.membership-more a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; transition: text-decoration-color 150ms; }
+.membership-more a:hover { text-decoration-color: var(--accent); }
+.membership-expanded .membership-copy .membership-note { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 1180px) {
@@ -692,9 +719,11 @@ a.mlicense:hover { border-color: var(--ink); color: var(--ink) !important; }
   .principles li { gap: 18px; }
   .foot { grid-template-columns: 1fr; padding: 40px var(--pad) 32px; border: 0; border-top: 1px solid var(--line); }
   .foot .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .membership-expanded:has(> .membership-link) { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 560px) {
+  .membership-expanded { padding: 20px 18px 18px; }
   .figures div { min-height: 120px; padding: 16px 14px; }
   .mcard { display: flex; }
   .mstats { margin: 18px 0; padding: 14px 0 0; border-top: 1px solid var(--line); border-left: 0; }

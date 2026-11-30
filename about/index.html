@@ -66,7 +66,7 @@
     <link rel="preload" href="/assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script>document.documentElement.classList.add("js")</script>
-    <link rel="stylesheet" href="/site.css?v=20261126-7" />
+    <link rel="stylesheet" href="/site.css?v=20261129-2" />
     <style>
       .about-hero {
         padding: 52px var(--pad) 44px;
@@ -237,6 +237,25 @@
           </div>
         </section>
 
+        <section class="about-sec" id="memberships" aria-labelledby="memberships-title">
+          <div class="about-sec-inner">
+            <h2 id="memberships-title">Institutional memberships</h2>
+            <!-- membership:nvidia-inception expanded about -->
+            <article class="membership membership-expanded" data-membership="nvidia-inception" data-relationship="program-membership" aria-labelledby="membership-nvidia-inception-about">
+              <div class="membership-copy">
+                <p class="membership-kicker">Program membership</p>
+                <h3 id="membership-nvidia-inception-about">NVIDIA Inception</h3>
+                <p>Laplace Research is a member of NVIDIA Inception, a global program designed to support startups developing artificial intelligence technologies.</p>
+                <p>Our participation connects Laplace Research with NVIDIA&rsquo;s broader ecosystem of technical resources, developer tools and startup support as we advance our research into calibrated forecasting and epistemic intelligence.</p>
+                <p class="membership-since">Membership since <time datetime="2026-11">November 2026</time>.</p>
+                <p class="membership-more"><a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer">Learn more about NVIDIA Inception</a></p>
+                <p class="membership-note">Participation in NVIDIA Inception does not imply investment by NVIDIA, endorsement of our research, or a formal research partnership.</p>
+              </div>
+            </article>
+            <!-- /membership -->
+          </div>
+        </section>
+
         <section class="about-sec" id="contact" aria-labelledby="contact-title">
           <div class="about-sec-inner">
             <h2 id="contact-title">Get in touch</h2>
@@ -252,7 +271,15 @@
       </main>
 
       <footer class="foot">
-        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Laplace Research</a>
+        <div class="foot-id">
+          <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Laplace Research</a>
+          <!-- membership:nvidia-inception compact -->
+          <div class="membership membership-compact" data-membership="nvidia-inception" data-relationship="program-membership">
+            <p class="membership-label">Member of</p>
+            <a class="btn ext membership-link" data-kind="text" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" aria-label="NVIDIA Inception program membership"><span class="membership-name">NVIDIA Inception</span></a>
+          </div>
+          <!-- /membership -->
+        </div>
         <div class="cols">
           <nav aria-label="Research"><a href="/signet/">Signet</a><a href="/convictionbench/">ConvictionBench</a><a href="/tarot-draw/">Tarot-Draw</a><a href="/research/">All research</a><a href="/agenda/">Research agenda</a></nav>
           <nav aria-label="Lab"><a href="/about/">About</a><a href="/models/">Models</a><a href="/safety/">Safety</a><a href="/collaborate/">Collaborate</a><a href="mailto:inquiries@laplaceresearch.org">Inquiries</a></nav>
