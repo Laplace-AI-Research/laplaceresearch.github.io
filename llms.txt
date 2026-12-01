@@ -24,6 +24,7 @@ Laplace Research releases open-weight models, benchmarks, evaluation inputs, and
 - `Laplace-AI-Research/Oracle-Altair` (Inkling 2 Mini, LoRA r16, Apache-2.0) — RL from Aquila; highest held-out reward.
 - `Laplace-AI-Research/Oracle-Cygnus` (Inkling 2 Mini, LoRA r16, Apache-2.0) — SFT, seed 389; fewest credits.
 - `Laplace-AI-Research/Oracle-Deneb` (Inkling 2 Mini, LoRA r16, Apache-2.0) — RL from Cygnus.
+- [Oracle-Dataset](https://huggingface.co/datasets/Laplace-AI-Research/Oracle-Dataset) (CC BY 4.0): The 3,664 synthetic worlds (train, RL, development, IID and held-out OOD panels) and 3,315 supervised teacher turns used to train and evaluate the Oracle adapters.
 - `Laplace-AI-Research/Conviction-Anchor-1.7B` (Qwen3-1.7B LoRA, SFT, Apache-2.0) — Conviction Series SFT baseline (58.0% accuracy, 53.1% forged resistance).
 - `Laplace-AI-Research/Conviction-Vector-1.7B` (Qwen3-1.7B LoRA, GRPO, Apache-2.0) — Highest held-out accuracy in the 1.7B Conviction Series (64.4%).
 - `Laplace-AI-Research/Conviction-Meridian-1.7B` (Qwen3-1.7B LoRA, SFT then GRPO, Apache-2.0) — Highest forged-record resistance in the 1.7B Conviction Series (57.8%).

@@ -2318,7 +2318,7 @@ figcaption, caption { color: #5F646D; }
 <li><strong>Scope.</strong> Evidence about the tested synthetic mechanisms and budgets. Real-world forecasting performance, standalone inference parity and broad safety properties were not evaluated.</li>
 </ul>
 <p><strong>Intended use.</strong> Research on budgeted evidence acquisition, calibrated binary forecasting and stopping in controlled synthetic environments; teaching and replication of the published fixture and aggregates. The adapters are not intended for forecasting real events or for decisions about people.</p>
-<p><strong>Release scope.</strong> At release, the source code, research report, scorecard, model and dataset cards, offline fixture and the six adapters are public. Raw evaluation episodes, token traces, sealed manifests, private seed banks, hosted training handles and account records are not released (Section <a href="#sec-access" class="quarto-xref">8</a>).</p>
+<p><strong>Release scope.</strong> At release, the source code, research report, scorecard, model and dataset cards, offline fixture, the six adapters and the Oracle dataset (every world panel and the teacher turns) are public. Recorded model outputs, token traces, the evaluation freeze record, private seed banks, hosted training handles and account records are not released (Section <a href="#sec-access" class="quarto-xref">8</a>).</p>
 <div style="page-break-after: always;"></div>
 <div style="page-break-after: always;"></div>
 </section>
@@ -2438,12 +2438,17 @@ Table 2: Artifact status at release.
 <td>Same repository; CC-BY-4.0</td>
 </tr>
 <tr class="even">
+<th scope="row">Oracle dataset: world panels, teacher turns</th>
+<td>Public at release</td>
+<td>Hugging Face, <code>Laplace-AI-Research/Oracle-Dataset</code>; CC-BY-4.0</td>
+</tr>
+<tr class="odd">
 <th scope="row">Base model</th>
 <td>Third party</td>
 <td>Inkling 2 Mini under its provider’s terms; not redistributed</td>
 </tr>
-<tr class="odd">
-<th scope="row">Raw episodes, traces, sealed manifests</th>
+<tr class="even">
+<th scope="row">Recorded episodes, traces, evaluation freeze record</th>
 <td>Not released</td>
 <td>Required only for full recorded replay</td>
 </tr>
@@ -3503,12 +3508,17 @@ Table 16: Release contents, destinations and licences. Adapter repository revis
 <td><a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a></td>
 </tr>
 <tr class="even">
+<th scope="row">World panels, teacher turns, panel manifest</th>
+<td><a href="https://huggingface.co/datasets/Laplace-AI-Research/Oracle-Dataset">Laplace-AI-Research/Oracle-Dataset</a>, revision <code>8a453469751c</code></td>
+<td><a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a></td>
+</tr>
+<tr class="odd">
 <th scope="row">Interactive fixture</th>
 <td><a href="https://laplaceresearch.org/playground/oracle/">laplaceresearch.org/playground/oracle</a></td>
 <td>Website terms</td>
 </tr>
-<tr class="odd">
-<th scope="row">Raw episodes, token traces, sealed manifests, seed banks, hosted handles, account records</th>
+<tr class="even">
+<th scope="row">Recorded episodes, token traces, evaluation freeze record, seed banks, hosted handles, account records</th>
 <td>Not released</td>
 <td>n/a</td>
 </tr>
@@ -3885,37 +3895,37 @@ Table 20: The six adapters and their Hugging Face repositories. All are Apache-
 <th scope="row">Oracle-Lyra</th>
 <td>Inkling 2 Mini, SFT seed 173</td>
 <td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Lyra">Laplace-AI-Research/Oracle-Lyra</a></td>
-<td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Lyra/tree/12a2b526a7a4cce6b7bbff91bdac372447c74a4f"><code>12a2b526a7a4</code></a></td>
+<td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Lyra/tree/a790df5340b858ae0410aa84956d8bcceadb575d"><code>a790df5340b8</code></a></td>
 </tr>
 <tr class="even">
 <th scope="row">Oracle-Vega</th>
 <td>Lyra, RL seed 173</td>
 <td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Vega">Laplace-AI-Research/Oracle-Vega</a></td>
-<td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Vega/tree/3605357f7b3ae71057b90c9dcb9de01f3e1dfff8"><code>3605357f7b3a</code></a></td>
+<td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Vega/tree/1926f9b9a383e2eecf8c7970793cbafc964cd447"><code>1926f9b9a383</code></a></td>
 </tr>
 <tr class="odd">
 <th scope="row">Oracle-Aquila</th>
 <td>Inkling 2 Mini, SFT seed 271</td>
 <td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Aquila">Laplace-AI-Research/Oracle-Aquila</a></td>
-<td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Aquila/tree/d6fdae57d0a918daa01c74d59ea369c1a64db73c"><code>d6fdae57d0a9</code></a></td>
+<td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Aquila/tree/b587e1d51cb481aa8e9e5b8c5b39a0c62aa23bfb"><code>b587e1d51cb4</code></a></td>
 </tr>
 <tr class="even">
 <th scope="row">Oracle-Altair</th>
 <td>Aquila, RL seed 271</td>
 <td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Altair">Laplace-AI-Research/Oracle-Altair</a></td>
-<td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Altair/tree/e20a082e3ae1fbdf79fb87a4ebb28e9326b0102a"><code>e20a082e3ae1</code></a></td>
+<td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Altair/tree/17d2236631e57c069d5b06ed2e14d845e6ce639d"><code>17d2236631e5</code></a></td>
 </tr>
 <tr class="odd">
 <th scope="row">Oracle-Cygnus</th>
 <td>Inkling 2 Mini, SFT seed 389</td>
 <td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Cygnus">Laplace-AI-Research/Oracle-Cygnus</a></td>
-<td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Cygnus/tree/f6d26790a0b057566a8d4fc31198018ecc3160b8"><code>f6d26790a0b0</code></a></td>
+<td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Cygnus/tree/2bb6b7d689f2d21a6779f656f00a23ef1b09ab39"><code>2bb6b7d689f2</code></a></td>
 </tr>
 <tr class="even">
 <th scope="row">Oracle-Deneb</th>
 <td>Cygnus, RL seed 389</td>
 <td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Deneb">Laplace-AI-Research/Oracle-Deneb</a></td>
-<td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Deneb/tree/80c1363cb5d517dce19f3d277e988bafb22f2920"><code>80c1363cb5d5</code></a></td>
+<td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Deneb/tree/fa167f78776fac68cec6b12a26d06587ecfc1d0e"><code>fa167f78776f</code></a></td>
 </tr>
 </tbody>
 </table>
