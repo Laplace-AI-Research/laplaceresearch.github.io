@@ -25,7 +25,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -37,6 +37,7 @@ p { margin: 0; }
 .skip-link { position: fixed; z-index: 30; top: 12px; left: 12px; padding: 9px 13px; background: var(--ink); color: #fff; transform: translateY(-160%); }
 .skip-link:focus { transform: none; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.grid > :focus-visible { z-index: 1; }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 9px 0 10px; border: 0; background: var(--soft); color: var(--ink); font: 500 13px/1 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 150ms; }
