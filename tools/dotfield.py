@@ -146,6 +146,88 @@ def footer():
     svg("footer.svg", w, h, [(GREY, 1.4, 0.45, pts)])
 
 
+# ---------- covers: 1600x900 fields behind article and family headers ----------
+CW, CH = 1600, 900
+
+
+def cover_paths():
+    """Oracle: forecast paths that buy evidence and resolve towards 0 or 1."""
+    rng = random.Random(21)
+    blue, light, orange = [], [], []
+    for k in range(80):
+        p = 0.5
+        drift = rng.choice([-1, 1]) * rng.uniform(0.0015, 0.005)
+        for i in range(300):
+            x = 640 + i * (CW - 600) / 300
+            p = min(0.995, max(0.005, p + drift * (i / 300) * 6 + rng.gauss(0, 0.005)))
+            if i % 2:
+                continue
+            pt = (x, 60 + (1 - p) * (CH - 120))
+            (orange if k % 29 == 0 else blue if k % 3 else light).append(pt)
+    svg("cover-oracle.svg", CW, CH, [(LIGHT, 2.2, 0.5, light), (BLUE, 2.2, 0.8, blue), (ORANGE, 2.6, 0.95, orange)])
+
+
+def cover_rings(name, centres, seed):
+    """Signet and forged records: posterior contours around each source."""
+    rng = random.Random(seed)
+    blue, orange = [], []
+    for ci, (cx, cy, rings) in enumerate(centres):
+        for r in range(1, rings + 1):
+            rad = 16 * r ** 1.12
+            n = int(24 + r * 10)
+            off = rng.random()
+            for i in range(n):
+                a = 2 * math.pi * (i + off) / n
+                pt = (cx + rad * math.cos(a), cy + 0.62 * rad * math.sin(a))
+                (orange if ci == 0 and r in (3, 4) and i % 2 == 0 else blue).append(pt)
+    svg(name, CW, CH, [(BLUE, 1.9, 0.55, blue), (ORANGE, 2.3, 0.9, orange)])
+
+
+def cover_bifurcation(name, seed, orange_k):
+    """Conviction: belief splitting either side of a truth meridian."""
+    rng = random.Random(seed)
+    blue, light, orange = [], [], []
+    mx = 1080
+    for k in range(1, 26):
+        c = 9 * k ** 1.5
+        for side in (-1, 1):
+            for i in range(160):
+                y = 40 + i * (CH - 80) / 159
+                d = abs(y - CH / 2) + 20
+                x = mx + side * (c * 60 / d + 6 * k)
+                if rng.random() < 0.85:
+                    (orange if k == orange_k else blue if k % 2 else light).append((x, y))
+    meridian = [(mx, 40 + i * 8) for i in range(int((CH - 80) / 8))]
+    svg(name, CW, CH, [(LIGHT, 1.9, 0.55, light), (BLUE, 1.9, 0.75, blue), (ORANGE, 2.4, 0.9, orange + meridian[::2])])
+
+
+def cover_radial():
+    """Tarot-Draw: a radial calibration lattice of probabilities."""
+    blue, light, orange = [], [], []
+    cx, cy = 1180, 470
+    for r in range(1, 22):
+        rad = 22 * r
+        n = int(18 + r * 9)
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            (light if r % 2 else blue).append((cx + rad * math.cos(a), cy + rad * math.sin(a)))
+    for j in range(24):
+        a = 2 * math.pi * j / 24
+        for s in range(1, 60):
+            pt = (cx + 8 * s * math.cos(a), cy + 8 * s * math.sin(a))
+            (orange if j == 3 else blue).append(pt) if s % 2 == 0 else None
+    svg("cover-tarot.svg", CW, CH, [(LIGHT, 1.9, 0.55, light), (BLUE, 1.9, 0.7, blue), (ORANGE, 2.4, 0.95, orange)])
+
+
+def covers():
+    cover_paths()
+    cover_rings("cover-signet.svg", [(1040, 440, 9), (1260, 360, 13), (1150, 560, 6)], 31)
+    cover_rings("cover-forged.svg", [(1180, 450, 22)], 37)
+    cover_bifurcation("cover-conviction.svg", 41, 7)
+    cover_bifurcation("cover-convictionbench.svg", 43, 11)
+    cover_radial()
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    hero(); oracle(); rings(); lattice(); horizon(); footer()
+    hero(); oracle(); rings(); lattice(); horizon(); footer(); covers()

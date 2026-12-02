@@ -81,44 +81,33 @@
       }
     </script>
     <link rel="preload" href="/assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script>document.documentElement.classList.add("js")</script>
-    <link rel="stylesheet" href="/site.css?v=20261129-4" />
-    <link rel="stylesheet" href="/research/research.css?v=20261126-1" />
+    <link rel="stylesheet" href="/site.css?v=20261202-3" />
+    <link rel="stylesheet" href="/research/research.css?v=20261202-3" />
   </head>
 
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
-    <div class="frame">
-      <header class="rail">
+    <header class="rail nav">
+      <div class="wrap nav-in">
         <a class="brand" href="/" aria-label="Laplace Research home"><span class="mark" aria-hidden="true"></span>Laplace Research</a>
-        <button class="menu" type="button" aria-expanded="false" aria-controls="primary-nav">Menu <i aria-hidden="true"></i></button>
+        <button class="menu" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
         <nav id="primary-nav" aria-label="Primary">
-          <a href="/">Home</a>
-          <a href="/agenda/">Agenda</a>
           <a href="/research/" aria-current="page">Research</a>
           <a href="/models/">Models</a>
           <a href="/playground/">Playground</a>
+          <a href="/agenda/">Agenda</a>
           <a href="/safety/">Safety</a>
           <a href="/about/">About</a>
-          <a href="/collaborate/">Collaborations</a>
+          <a href="/collaborate/">Collaborate</a>
         </nav>
-        <a class="cta" href="mailto:inquiries@laplaceresearch.org" aria-label="Get in touch">
-          <span class="cta-roll"><span>Get in touch</span><span aria-hidden="true">Get in touch</span></span>
-          <svg class="icon-arrow" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow" /></svg>
-        </a>
-        <div class="rail-end">
-          <div class="rail-icons">
-            <a href="mailto:inquiries@laplaceresearch.org" aria-label="Email"><svg class="stroke" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#mail" /></svg></a>
-            <a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#x" /></svg></a>
-            <a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gh" /></svg></a>
-            <a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#hf" /></svg></a>
-            <a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#li" /></svg></a>
-          </div>
-          <p class="rail-legal"><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/licenses/">Licenses</a><br /><a href="/accessibility/">Accessibility</a> &middot; <a href="/brand/">Brand</a><br />&copy; 2026 Laplace Research &middot; SF &amp; NYC</p>
+        <div class="nav-btns">
+          <a class="btn soft" href="mailto:inquiries@laplaceresearch.org">Get in touch</a>
+          <a class="btn solid cta" href="/playground/">Try Oracle</a>
         </div>
-        <img class="dither" src="/assets/dither.svg?v=2" alt="" width="248" height="12" />
-      </header>
+      </div>
+    </header>
+
 
       <main class="res-main" id="content">
         <section class="res-hero" aria-labelledby="t">
@@ -174,7 +163,7 @@
                   </div>
                 </div>
                 <a class="rcard-art" href="/oracle/" aria-label="Read the Oracle release">
-                  <img src="/oracle/assets/hero-800.jpg" alt="" width="800" height="533" />
+                  <img src="/assets/fields/cover-oracle.svg" alt="" width="800" height="533" />
                 </a>
               </article>
 
@@ -198,7 +187,7 @@
                   </div>
                 </div>
                 <a class="rcard-art" href="/research/thinking-and-forged-records/" aria-label="Read the note on thinking and forged records">
-                  <img src="/research/thinking-and-forged-records/assets/hero-800.jpg" alt="" width="800" height="533" />
+                  <img src="/assets/fields/cover-forged.svg" alt="" width="800" height="533" />
                 </a>
               </article>
 
@@ -222,7 +211,7 @@
                   </div>
                 </div>
                 <a class="rcard-art" href="/signet/" aria-label="Read the Signet release">
-                  <img src="/assets/covers/signet-photo.jpg" alt="" width="1600" height="1067" />
+                  <img src="/assets/fields/cover-signet.svg" alt="" width="1600" height="900" />
                 </a>
               </article>
 
@@ -247,7 +236,7 @@
                   </div>
                 </div>
                 <a class="rcard-art" href="/convictionbench/" aria-label="Read the ConvictionBench release">
-                  <img src="/assets/covers/convictionbench-photo.jpg" alt="" width="1600" height="1067" />
+                  <img src="/assets/fields/cover-convictionbench.svg" alt="" width="1600" height="900" />
                 </a>
               </article>
 
@@ -271,7 +260,7 @@
                   </div>
                 </div>
                 <a class="rcard-art" href="/tarot-draw/" aria-label="Read the Tarot-Draw release">
-                  <img src="/assets/covers/tarot-draw-photo.jpg" alt="" width="1600" height="1067" />
+                  <img src="/assets/fields/cover-tarot.svg" alt="" width="1600" height="900" />
                 </a>
               </article>
             </div>
@@ -279,28 +268,34 @@
         </section>
       </main>
 
-      <footer class="foot">
-        <div class="foot-id">
-          <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Laplace Research</a>
-          <!-- membership:nvidia-inception compact -->
-          <div class="membership membership-compact" data-membership="nvidia-inception" data-relationship="program-membership">
-            <p class="membership-label">Member of</p>
-            <a class="membership-link" data-kind="badge" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" aria-label="NVIDIA Inception program membership"><img class="membership-badge" src="/assets/affiliations/nvidia-inception-program-badge-rgb-for-screen.svg" alt="NVIDIA Inception member" width="500" height="216" decoding="async" /></a>
+    <footer class="foot">
+      <img class="foot-field" src="/assets/fields/footer.svg" alt="" width="1600" height="180" />
+      <div class="wrap">
+        <hr class="tick" />
+        <div class="foot-grid">
+          <div class="foot-id">
+            <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Laplace Research</a>
+            <p>We build foundation models for calibrated forecasting.</p>
+            <!-- membership:nvidia-inception compact -->
+            <div class="membership membership-compact" data-membership="nvidia-inception" data-relationship="program-membership">
+              <p class="membership-label">Member of</p>
+              <a class="membership-link" data-kind="badge" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" aria-label="NVIDIA Inception program membership"><img class="membership-badge" src="/assets/affiliations/nvidia-inception-program-badge-rgb-for-screen.svg" alt="NVIDIA Inception member" width="500" height="216" decoding="async" /></a>
+            </div>
+            <!-- /membership -->
           </div>
-          <!-- /membership -->
+          <nav aria-label="Models"><b>Models</b><a href="/oracle/">Oracle</a><a href="/signet/">Signet</a><a href="/convictionbench/">ConvictionBench</a><a href="/tarot-draw/">Tarot-Draw</a><a href="/models/">All models</a></nav>
+          <nav aria-label="Research"><b>Research</b><a href="/research/">All research</a><a href="/agenda/">Research agenda</a><a href="/playground/">Playground</a><a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a></nav>
+          <nav aria-label="Lab"><b>Lab</b><a href="/about/">About</a><a href="/collaborate/">Collaborate</a><a href="/safety/">Safety</a><a href="mailto:inquiries@laplaceresearch.org">Inquiries</a></nav>
+          <nav aria-label="Elsewhere"><b>Elsewhere</b><a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face</a><a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer">X</a></nav>
         </div>
-        <div class="cols">
-          <nav aria-label="Research"><a href="/oracle/">Oracle</a><a href="/signet/">Signet</a><a href="/convictionbench/">ConvictionBench</a><a href="/tarot-draw/">Tarot-Draw</a><a href="/research/">All research</a><a href="/agenda/">Research agenda</a></nav>
-          <nav aria-label="Lab"><a href="/about/">About</a><a href="/models/">Models</a><a href="/playground/">Playground</a><a href="/safety/">Safety</a><a href="/collaborate/">Collaborate</a><a href="mailto:inquiries@laplaceresearch.org">Inquiries</a></nav>
-          <nav aria-label="Elsewhere"><a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face</a><a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer">X</a><a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a></nav>
-        </div>
+        <hr class="tick" />
         <div class="copy">
-          <p>&copy; 2026 Laplace Research &middot; <a href="mailto:inquiries@laplaceresearch.org">inquiries@laplaceresearch.org</a></p>
+          <p>&copy; 2026 Laplace Research</p>
           <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/licenses/">Licenses</a><a href="/accessibility/">Accessibility</a><a href="/brand/">Brand</a></nav>
           <p class="disclaimer">Research artifacts provided &lsquo;as is&rsquo;, without warranty. Forecasts are not financial, investment, legal, or betting advice. <a href="/licenses/#disclaimer">Full disclaimer</a></p>
         </div>
-      </footer>
-    </div>
+      </div>
+    </footer>
     <script src="/site.js?v=20261122-2" defer></script>
     <script>
       (function () {
