@@ -44,7 +44,7 @@ h2 + .bk-lede { margin-top: 0; }
 .bk-type li { padding: 24px 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .bk-type li h3 { margin-top: 20px; }
 .bk-spec { color: var(--ink) !important; font-size: 30px !important; line-height: 1.1 !important; letter-spacing: -0.02em; }
-.bk-serif { font-family: var(--serif); font-weight: 400; }
+.bk-serif { font-family: var(--serif); font-weight: 500; }
 .bk-sans { font-family: var(--sans); font-weight: 450; }
 .bk-mono { font-family: var(--mono); font-size: 24px !important; letter-spacing: 0.04em; }
 #type .mnote { margin-top: 16px; }

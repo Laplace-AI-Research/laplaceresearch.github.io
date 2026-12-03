@@ -248,10 +248,36 @@ def footer():
     write("footer.svg", W, H, body)
 
 
+def cover(name, panel_key, seed, extra=None):
+    """Wide 3:2 cover for article heroes, model banners and research cards."""
+    p = PANELS[panel_key]
+    W, H, cell = 1600, 1067, 50
+    body = tiles(W, H, cell, p["base"], p["tints"], seed, 0.32)
+    body += card(1050, 383, 300, 300)
+    body += sprite(p["sprite"], 1078, 411, 15)
+    if extra == "reliability":
+        body += card(1250, 600, 180, 180)
+        body += reliability(1264, 766, 8, 20)
+    if extra == "bars":
+        body += card(820, 300, 170, 150)
+        for i, v in enumerate([3, 5, 2, 6, 4]):
+            body += [rect(838 + i * 28, 436 - v * 20, 20, v * 20, PAL["N"] if i % 2 else PAL["O"])]
+    write(f"cover-{name}.svg", W, H, body)
+
+
+def covers():
+    cover("oracle", "oracle", 31, "reliability")
+    cover("signet", "signet", 32)
+    cover("forged", "forged", 33)
+    cover("conviction", "conviction", 34, "bars")
+    cover("convictionbench", "conviction", 35, "reliability")
+    cover("tarot", "tarot", 36)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for k, name in enumerate(["oracle", "signet", "conviction", "tarot"]):
         panel(name, 11 + k)
     for k, name in enumerate(["oracle", "forged", "signet"]):
         thumb(name, 21 + k)
-    hero_blocks(); pixel_mark(); footer()
+    hero_blocks(); pixel_mark(); footer(); covers()
