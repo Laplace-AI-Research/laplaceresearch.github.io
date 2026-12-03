@@ -7,7 +7,7 @@
       name="description"
       content="Laplace Research builds foundation models for calibrated forecasting and studies why their confidence can be trusted."
     />
-    <meta name="theme-color" content="#f6f5f2" />
+    <meta name="theme-color" content="#fbfbf8" />
     <meta name="color-scheme" content="only light" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
@@ -75,133 +75,51 @@
       }
     </script>
     <link rel="preload" href="/assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script>document.documentElement.classList.add("js")</script>
-    <link rel="stylesheet" href="/site.css?v=20261129-4" />
+    <link rel="stylesheet" href="/home.css?v=20261202-1" />
   </head>
 
-  <body>
+  <body class="m">
     <a class="skip-link" href="#content">Skip to content</a>
-    <div class="frame">
-      <header class="rail">
+    <header class="rail top">
+      <div class="top-in">
         <a class="brand" href="/" aria-label="Laplace Research home"><span class="mark" aria-hidden="true"></span>Laplace Research</a>
-        <button class="menu" type="button" aria-expanded="false" aria-controls="primary-nav">Menu <i aria-hidden="true"></i></button>
+        <button class="menu" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
         <nav id="primary-nav" aria-label="Primary">
-          <a href="/" aria-current="page">Home</a>
-          <a href="/agenda/">Agenda</a>
           <a href="/research/">Research</a>
           <a href="/models/">Models</a>
           <a href="/playground/">Playground</a>
+          <a href="/agenda/">Agenda</a>
           <a href="/safety/">Safety</a>
           <a href="/about/">About</a>
-          <a href="/collaborate/">Collaborations</a>
+          <a href="/collaborate/">Collaborate</a>
         </nav>
-        <a class="cta" href="mailto:inquiries@laplaceresearch.org" aria-label="Get in touch">
-          <span class="cta-roll"><span>Get in touch</span><span aria-hidden="true">Get in touch</span></span>
-          <svg class="icon-arrow" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow" /></svg>
-        </a>
-        <div class="rail-end">
-          <div class="rail-icons">
-            <a href="mailto:inquiries@laplaceresearch.org" aria-label="Email"><svg class="stroke" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#mail" /></svg></a>
-            <a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#x" /></svg></a>
-            <a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gh" /></svg></a>
-            <a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#hf" /></svg></a>
-            <a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#li" /></svg></a>
-          </div>
-          <p class="rail-legal"><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/licenses/">Licenses</a><br /><a href="/accessibility/">Accessibility</a> &middot; <a href="/brand/">Brand</a><br />&copy; 2026 Laplace Research &middot; SF &amp; NYC</p>
+        <div class="top-btns">
+          <a class="btn soft cta" href="mailto:inquiries@laplaceresearch.org">Get in touch</a>
+          <a class="btn dark cta" href="/playground/">Try Oracle</a>
         </div>
-        <img class="dither" src="/assets/dither.svg?v=2" alt="" width="248" height="12" />
-      </header>
+      </div>
+    </header>
 
-      <main>
-        <section class="sec hero" id="content" aria-labelledby="intro">
-          <p class="num">Laplace Research</p>
-          <div class="body">
-            <h1 id="intro">Forecasts you can take at their word.</h1>
-            <p class="lede">
-              Laplace Research builds foundation models for calibrated
-              forecasting. We aggregate resolved forecasting data across
-              markets, history, and expert judgment, and study the mechanisms
-              that make a model&rsquo;s stated confidence match how often it is right.
-            </p>
-            <div class="btns">
-              <a class="btn" href="/research/">Read the research</a>
-              <a class="btn" href="/models/">Browse models</a>
-              <a class="btn" href="/agenda/">Research agenda</a>
-            </div>
-            <!-- membership:nvidia-inception compact -->
-            <div class="membership membership-compact" data-membership="nvidia-inception" data-relationship="program-membership">
-              <p class="membership-label">Member of</p>
-              <a class="membership-link" data-kind="badge" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" aria-label="NVIDIA Inception program membership"><img class="membership-badge" src="/assets/affiliations/nvidia-inception-program-badge-rgb-for-screen.svg" alt="NVIDIA Inception member" width="500" height="216" decoding="async" /></a>
-            </div>
-            <!-- /membership -->
-          </div>
-        </section>
+    <main id="content">
+      <section class="hero frame" aria-labelledby="intro">
+        <img class="hero-blocks l" src="/assets/pixels/hero-left.svg" alt="" width="192" height="336" />
+        <img class="hero-blocks r" src="/assets/pixels/hero-right.svg" alt="" width="192" height="336" />
+        <a class="pill" href="/oracle/"><span>New</span>Laplace Oracle: models that buy evidence before they forecast</a>
+        <h1 id="intro">Forecasts you can take <img class="inline-mark" src="/assets/pixels/mark.svg" alt="" width="240" height="200" /> at their word.</h1>
+        <p class="lede">
+          Laplace Research builds foundation models for calibrated forecasting. We train on resolved
+          questions from markets, history and expert judgment, and study what makes a model&rsquo;s
+          confidence match how often it is right.
+        </p>
+        <div class="btns">
+          <a class="btn dark" href="/research/">Read the research</a>
+          <a class="btn soft" href="/models/">Browse models</a>
+        </div>
+      </section>
 
-        <section class="sec mosaic-sec" aria-label="Model releases">
-          <div class="wide mosaic">
-            <a class="tile tile-lead" href="/oracle/" aria-label="Laplace Oracle — models that buy evidence before they forecast">
-              <img src="/assets/covers/oracle-photo.jpg" alt="The Milky Way across a dark night sky for Laplace Oracle" width="1600" height="1067" />
-              <span class="tile-cap">
-                <span class="tile-kicker">Models</span>
-                <span class="tile-title">Oracle</span>
-                <span class="tile-sub">Models that buy evidence before they forecast</span>
-              </span>
-            </a>
-            <a class="tile" href="/signet/" aria-label="Signet — open models for record provenance">
-              <img src="/assets/covers/signet-photo.jpg" alt="Classical wood-paneled archival library vault with warm light for Signet" width="1600" height="1067" />
-              <span class="tile-cap">
-                <span class="tile-kicker">Models</span>
-                <span class="tile-title">Signet</span>
-              </span>
-            </a>
-            <a class="tile" href="/models/#conviction" aria-label="The Conviction Series models">
-              <img src="/assets/covers/conviction-series-photo.jpg" alt="Deep twilight ocean swells stretching toward a calm horizon for the Conviction Series" width="1600" height="1067" />
-              <span class="tile-cap">
-                <span class="tile-kicker">Models</span>
-                <span class="tile-title">Conviction Series</span>
-              </span>
-            </a>
-          </div>
-        </section>
-
-        <section class="sec news" id="writing" aria-labelledby="wr">
-          <div class="wide">
-            <h2 id="wr">New work</h2>
-            <div class="posts">
-              <a class="post-row reveal" href="/oracle/">
-                <div class="post-copy">
-                  <h3>Introducing Laplace Oracle: Our family of models that buy evidence before they forecast</h3>
-                  <p>Six open models trained to buy observations and report probabilities in synthetic worlds. Every one declined a copied reading, yet every one changed its forecast when that reading was supplied anyway.</p>
-                  <p class="meta"><span>Models</span><time datetime="2026-12-01">December 1, 2026</time></p>
-                </div>
-                <div class="post-cover"><img src="/oracle/assets/hero-800.jpg" alt="" width="800" height="533" loading="lazy" /></div>
-              </a>
-              <a class="post-row reveal" href="/research/thinking-and-forged-records/">
-                <div class="post-copy">
-                  <h3>When thinking helps models believe forged records</h3>
-                  <p>In a paired experiment on four open models, thinking mode raised final-answer accuracy by 10 to 34 points and made most models harder to pressure, but every model became worse at rejecting a record pasted into the chat.</p>
-                  <p class="meta"><span>Research note</span><time datetime="2026-11-27">November 27, 2026</time></p>
-                </div>
-                <div class="post-cover"><img src="/research/thinking-and-forged-records/assets/hero-800.jpg" alt="" width="800" height="533" loading="lazy" /></div>
-              </a>
-              <a class="post-row reveal" href="/signet/">
-                <div class="post-copy">
-                  <h3>Signet: open models that check where a record came from before they believe it</h3>
-                  <p>Most models accept a fake record pasted into the chat as readily as a genuine tool result. Signet-2B, 4B and 9B adopt genuine records and reject pasted ones, including in formats they never saw in training, and still accept valid corrections.</p>
-                  <p class="meta"><span>Models</span><time datetime="2026-11-24">November 24, 2026</time></p>
-                </div>
-                <div class="post-cover"><img src="/assets/covers/signet-photo.jpg" alt="" width="1600" height="1067" loading="lazy" /></div>
-              </a>
-            </div>
-            <div class="btns"><a class="btn" href="/research/">All research</a></div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="foot">
-        <div class="foot-id">
-          <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Laplace Research</a>
+      <section class="logos frame" aria-label="Membership and where to find our work">
+        <div class="logo-cell">
           <!-- membership:nvidia-inception compact -->
           <div class="membership membership-compact" data-membership="nvidia-inception" data-relationship="program-membership">
             <p class="membership-label">Member of</p>
@@ -209,18 +127,125 @@
           </div>
           <!-- /membership -->
         </div>
-        <div class="cols">
-          <nav aria-label="Research"><a href="/oracle/">Oracle</a><a href="/signet/">Signet</a><a href="/convictionbench/">ConvictionBench</a><a href="/tarot-draw/">Tarot-Draw</a><a href="/research/">All research</a><a href="/agenda/">Research agenda</a></nav>
-          <nav aria-label="Lab"><a href="/about/">About</a><a href="/models/">Models</a><a href="/playground/">Playground</a><a href="/safety/">Safety</a><a href="/collaborate/">Collaborate</a><a href="mailto:inquiries@laplaceresearch.org">Inquiries</a></nav>
-          <nav aria-label="Elsewhere"><a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face</a><a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer">X</a><a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a></nav>
+        <a class="logo-cell" href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#hf" /></svg>Weights on Hugging Face</a>
+        <a class="logo-cell" href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gh" /></svg>Code on GitHub</a>
+        <a class="logo-cell" href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer"><span class="lc-num">26,478</span>ConvictionBench episodes</a>
+      </section>
+
+      <section class="statement" aria-labelledby="st">
+        <h2 id="st">A forecast is only useful<br />if its confidence is honest.</h2>
+      </section>
+
+      <section class="families frame" aria-label="Model families">
+        <nav class="fam-nav" aria-label="Model families">
+          <a href="#fam-oracle" class="on">Oracle</a>
+          <a href="#fam-signet">Signet</a>
+          <a href="#fam-conviction">Conviction Series</a>
+          <a href="#fam-tarot">Tarot-Draw</a>
+        </nav>
+        <div class="fam-rows">
+          <article class="fam" id="fam-oracle" aria-labelledby="fo">
+            <div class="fam-copy">
+              <h3 id="fo">We train models to buy evidence before they forecast.</h3>
+              <p>Oracle adapters decide which evidence to buy, what probability it supports and when to stop. Six open models, released with a system card and dataset.</p>
+              <div class="btns"><a class="btn soft" href="/oracle/">Discover Oracle</a><a class="btn soft" href="/oracle/system-card/">Read the system card</a></div>
+            </div>
+            <img class="fam-art" src="/assets/pixels/panel-oracle.svg" alt="" width="640" height="400" loading="lazy" />
+          </article>
+          <article class="fam flip" id="fam-signet" aria-labelledby="fs">
+            <div class="fam-copy">
+              <h3 id="fs">We check where a record came from before believing it.</h3>
+              <p>Signet-2B, 4B and 9B adopt genuine tool records and reject ones pasted into the chat, including formats they never saw in training.</p>
+              <div class="btns"><a class="btn soft" href="/signet/">Discover Signet</a></div>
+            </div>
+            <img class="fam-art" src="/assets/pixels/panel-signet.svg" alt="" width="640" height="400" loading="lazy" />
+          </article>
+          <article class="fam" id="fam-conviction" aria-labelledby="fc">
+            <div class="fam-copy">
+              <h3 id="fc">We measure when a model should change its mind.</h3>
+              <p>The Conviction Series studies evidence-sensitive belief revision, scored on ConvictionBench&rsquo;s 26,478 oracle-labelled episodes.</p>
+              <div class="btns"><a class="btn soft" href="/convictionbench/">Discover ConvictionBench</a><a class="btn soft" href="/models/#conviction">See the models</a></div>
+            </div>
+            <img class="fam-art" src="/assets/pixels/panel-conviction.svg" alt="" width="640" height="400" loading="lazy" />
+          </article>
+          <article class="fam flip" id="fam-tarot" aria-labelledby="ft">
+            <div class="fam-copy">
+              <h3 id="ft">We publish forecasting priors anyone can build on.</h3>
+              <p>Tarot-Draw is three binary forecasting models at 1.7B, 4B and 8B, trained on the same 81,870 resolved questions.</p>
+              <div class="btns"><a class="btn soft" href="/tarot-draw/">Discover Tarot-Draw</a></div>
+            </div>
+            <img class="fam-art" src="/assets/pixels/panel-tarot.svg" alt="" width="640" height="400" loading="lazy" />
+          </article>
         </div>
-        <div class="copy">
-          <p>&copy; 2026 Laplace Research &middot; <a href="mailto:inquiries@laplaceresearch.org">inquiries@laplaceresearch.org</a></p>
-          <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/licenses/">Licenses</a><a href="/accessibility/">Accessibility</a><a href="/brand/">Brand</a></nav>
-          <p class="disclaimer">Research artifacts provided &lsquo;as is&rsquo;, without warranty. Forecasts are not financial, investment, legal, or betting advice. <a href="/licenses/#disclaimer">Full disclaimer</a></p>
+      </section>
+
+      <section class="numbers frame" aria-label="By the numbers">
+        <div><span class="n">15</span><span class="l">open-weight models across four families</span></div>
+        <div><span class="n">26,478</span><span class="l">ConvictionBench episodes</span></div>
+        <div><span class="n">81,870</span><span class="l">resolved questions behind Tarot-Draw</span></div>
+      </section>
+
+      <section class="news frame" aria-labelledby="nw">
+        <div class="sec-head"><h2 id="nw">New work.</h2><a class="btn soft" href="/research/">All research</a></div>
+        <div class="posts">
+          <a class="post" href="/oracle/">
+            <img src="/assets/pixels/thumb-oracle.svg" alt="" width="480" height="300" loading="lazy" />
+            <span class="meta">Models &middot; <time datetime="2026-12-01">Dec 1, 2026</time></span>
+            <span class="t">Introducing Laplace Oracle: models that buy evidence before they forecast</span>
+          </a>
+          <a class="post" href="/research/thinking-and-forged-records/">
+            <img src="/assets/pixels/thumb-forged.svg" alt="" width="480" height="300" loading="lazy" />
+            <span class="meta">Research note &middot; <time datetime="2026-11-27">Nov 27, 2026</time></span>
+            <span class="t">When thinking helps models believe forged records</span>
+          </a>
+          <a class="post" href="/signet/">
+            <img src="/assets/pixels/thumb-signet.svg" alt="" width="480" height="300" loading="lazy" />
+            <span class="meta">Models &middot; <time datetime="2026-11-24">Nov 24, 2026</time></span>
+            <span class="t">Signet: open models that check where a record came from before they believe it</span>
+          </a>
         </div>
-      </footer>
-    </div>
-      <script src="/site.js?v=20261122-2" defer></script>
+      </section>
+
+      <section class="deeper" aria-labelledby="gd">
+        <div class="frame">
+          <h2 id="gd">Go deeper.</h2>
+          <div class="deep-grid">
+            <a href="/agenda/"><span class="t">Research agenda</span><span class="d">Forecasting, retrodiction and state estimation, world simulation and forecasting infrastructure.</span></a>
+            <a href="/safety/"><span class="t">Safety</span><span class="d">Forecasting integrity, model evaluation and release, dual-use research and responsible scaling.</span></a>
+            <a href="/collaborate/"><span class="t">Collaborate</span><span class="d">Academic research, open-source contributions, compute, data and evaluation, and research funding.</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="frame foot-cols">
+        <nav aria-label="Models"><h3>Models</h3><a href="/oracle/">Oracle</a><a href="/signet/">Signet</a><a href="/models/#conviction">Conviction Series</a><a href="/tarot-draw/">Tarot-Draw</a><a href="/models/">All models</a></nav>
+        <nav aria-label="Research"><h3>Research</h3><a href="/research/">All research</a><a href="/convictionbench/">ConvictionBench</a><a href="/agenda/">Research agenda</a><a href="/playground/">Playground</a><a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a></nav>
+        <nav aria-label="Lab"><h3>Lab</h3><a href="/about/">About</a><a href="/safety/">Safety</a><a href="/collaborate/">Collaborate</a><a href="/brand/">Brand</a><a href="mailto:inquiries@laplaceresearch.org">Inquiries</a></nav>
+        <nav aria-label="Legal"><h3>Legal</h3><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/licenses/">Licenses</a><a href="/accessibility/">Accessibility</a><a href="/licenses/#disclaimer">Disclaimer</a></nav>
+      </div>
+      <div class="frame foot-mid">
+        <div class="socials">
+          <a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gh" /></svg></a>
+          <a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#hf" /></svg></a>
+          <a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#li" /></svg></a>
+          <a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#x" /></svg></a>
+        </div>
+        <!-- membership:nvidia-inception compact -->
+        <div class="membership membership-compact" data-membership="nvidia-inception" data-relationship="program-membership">
+          <p class="membership-label">Member of</p>
+          <a class="membership-link" data-kind="badge" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" aria-label="NVIDIA Inception program membership"><img class="membership-badge" src="/assets/affiliations/nvidia-inception-program-badge-rgb-for-screen.svg" alt="NVIDIA Inception member" width="500" height="216" decoding="async" /></a>
+        </div>
+        <!-- /membership -->
+      </div>
+      <div class="frame foot-copy">
+        <p>&copy; 2026 Laplace Research &middot; SF &amp; NYC</p>
+        <p class="disclaimer">Research artifacts provided &lsquo;as is&rsquo;, without warranty. Forecasts are not financial, investment, legal, or betting advice.</p>
+      </div>
+      <img class="foot-art" src="/assets/pixels/footer.svg" alt="" width="1440" height="488" loading="lazy" />
+    </footer>
+    <script src="/site.js?v=20261122-2" defer></script>
+    <script src="/home.js?v=20261202-1" defer></script>
   </body>
 </html>
