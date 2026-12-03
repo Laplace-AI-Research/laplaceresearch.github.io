@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Laplace Research — Concept I: The Demon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Laplace Research builds foundation models for calibrated forecasting and studies why their confidence can be trusted." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/favicon.ico?v=4" sizes="16x16 32x32 48x48" />
+  <link rel="preload" href="/assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/redesign/shared/base.css" />
+  <link rel="stylesheet" href="/redesign/demon/demon.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar" id="bar">
+    <a class="brand" href="/redesign/demon/" aria-label="Laplace Research home">
+      <svg viewBox="301 432 1398 1136" aria-hidden="true"><polygon points="1000,432 1699,1567.5 1044.4,1375.5 1267.8,1170.9 301,1567.5" fill="currentColor"/></svg>
+      <span>Laplace</span>
+    </a>
+    <button class="menu" type="button" data-menu aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Primary">
+      <a href="/research/">Research</a>
+      <a href="/models/">Models</a>
+      <a href="/playground/">Playground</a>
+      <a href="/agenda/">Agenda</a>
+      <a href="/safety/">Safety</a>
+      <a href="/about/">About</a>
+      <a href="/collaborate/">Collaborate</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="h">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <p class="hud tl" aria-hidden="true"><span data-hud-n>0</span> bodies · deterministic field</p>
+      <p class="hud tr" aria-hidden="true">Move to observe</p>
+      <div class="hero-copy">
+        <p class="eyebrow">Laplace Research</p>
+        <h1 id="h"><span>For it, nothing</span> <span>would be uncertain.</span></h1>
+        <p class="lede">Laplace imagined an intellect that knew every force and every position, so the future would be as plain to it as the past. No such intellect exists. We build models whose uncertainty you can check instead.</p>
+        <p class="ctas"><a class="btn solid" href="#fragments">See the models</a><a class="btn" href="/agenda/">Research agenda</a></p>
+      </div>
+      <p class="hero-note">Every body in this field follows one fixed rule. Outside the lens you see only where it probably is. Inside, you see where it is and where it is going.</p>
+    </section>
+
+    <section class="passage" id="passage" aria-labelledby="ps-h">
+      <h2 id="ps-h" class="sr-only">The passage</h2>
+      <div class="passage-sticky">
+        <p class="cite">Pierre-Simon Laplace · <i>A Philosophical Essay on Probabilities</i> · 1814</p>
+        <blockquote data-reveal>
+          <p>We ought then to regard the present state of the universe as the effect of its anterior state and as the cause of the one which is to follow. Given for one instant an intelligence which could comprehend all the forces by which nature is animated and the respective situation of the beings who compose it, an intelligence sufficiently vast to submit these data to analysis, it would embrace in the same formula the movements of the greatest bodies of the universe and those of the lightest atom; for it, nothing would be uncertain and the future, as the past, would be present to its eyes.</p>
+        </blockquote>
+        <p class="turn">He wrote it in an essay about probability, the mathematics for everyone who is <em>not</em> that intellect.</p>
+      </div>
+    </section>
+
+    <section class="fragments" id="fragments" aria-labelledby="fr-h">
+      <header class="sec">
+        <p class="idx">01 / Fragments</p>
+        <h2 id="fr-h">Four things the demon would know. Four model families that try to.</h2>
+      </header>
+
+      <article class="frag" aria-labelledby="f1">
+        <div class="lens-art"><canvas data-frag="oracle" aria-hidden="true"></canvas><span class="lens-tag">I</span></div>
+        <div class="frag-body">
+          <p class="status"><i></i>Released · Dec 1, 2026</p>
+          <h3 id="f1"><span class="q">It would know what to look at.</span> Oracle</h3>
+          <p>Six models that decide which evidence to buy, what probability it supports and when to stop. A prior-only baseline still scored above all six on held-out worlds, and we publish that next to the results.</p>
+          <dl class="spec">
+            <div><dt>Models</dt><dd>Lyra · Vega · Aquila · Altair · Cygnus · Deneb</dd></div>
+            <div><dt>Best held-out reward</dt><dd>−0.23034 (Altair)</dd></div>
+            <div><dt>Prior-only baseline</dt><dd>−0.21697</dd></div>
+            <div><dt>License</dt><dd>Apache-2.0</dd></div>
+          </dl>
+          <p class="links"><a href="/oracle/">Release</a><a href="/oracle/system-card/">System card</a><a href="/playground/oracle/">Playground</a></p>
+        </div>
+      </article>
+
+      <article class="frag" aria-labelledby="f2">
+        <div class="lens-art"><canvas data-frag="signet" aria-hidden="true"></canvas><span class="lens-tag">II</span></div>
+        <div class="frag-body">
+          <p class="status"><i></i>Released · Nov 24, 2026</p>
+          <h3 id="f2"><span class="q">It would know which records are real.</span> Signet</h3>
+          <p>Signet adopts genuine tool records and rejects the same record pasted into the chat, including in formats it never saw in training, while still accepting valid corrections.</p>
+          <dl class="spec">
+            <div><dt>Models</dt><dd>Signet-2B · 4B · 9B</dd></div>
+            <div><dt>Held-out accuracy</dt><dd>98.5% (Signet-4B)</dd></div>
+            <div><dt>Forged-record resistance</dt><dd>98.1% (base model 12.8%)</dd></div>
+            <div><dt>License</dt><dd>Apache-2.0</dd></div>
+          </dl>
+          <p class="links"><a href="/signet/">Release</a><a href="/models/#signet">Weights</a></p>
+        </div>
+      </article>
+
+      <article class="frag" aria-labelledby="f3">
+        <div class="lens-art"><canvas data-frag="conviction" aria-hidden="true"></canvas><span class="lens-tag">III</span></div>
+        <div class="frag-body">
+          <p class="status"><i></i>Released · Nov 10, 2026</p>
+          <h3 id="f3"><span class="q">It would know when to change its mind.</span> Conviction Series</h3>
+          <p>ConvictionBench measures how language models revise answers under evidence and under social pressure, across 26,478 episodes. Three adapters for studying belief revision were released with it.</p>
+          <dl class="spec">
+            <div><dt>Models</dt><dd>Anchor · Vector · Meridian</dd></div>
+            <div><dt>Held-out accuracy</dt><dd>64.4% (Vector; base 42.4%)</dd></div>
+            <div><dt>Forged-record resistance</dt><dd>57.8% (Meridian; base 34.0%)</dd></div>
+            <div><dt>License</dt><dd>Apache-2.0</dd></div>
+          </dl>
+          <p class="links"><a href="/convictionbench/">Release</a><a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a></p>
+        </div>
+      </article>
+
+      <article class="frag" aria-labelledby="f4">
+        <div class="lens-art"><canvas data-frag="tarot" aria-hidden="true"></canvas><span class="lens-tag">IV</span></div>
+        <div class="frag-body">
+          <p class="status"><i></i>Released · Aug 29, 2026</p>
+          <h3 id="f4"><span class="q">It would know how sure to be.</span> Tarot-Draw</h3>
+          <p>Three binary forecasting models at 1.7B, 4B and 8B, trained on the same 81,870 resolved questions. The 4B matches the 8B within the resolution of the experiment; the 1.7B is the best calibrated.</p>
+          <dl class="spec">
+            <div><dt>Models</dt><dd>1.7B · 4B · 8B</dd></div>
+            <div><dt>Dev Brier, lower is better</dt><dd>0.1684 (4B) · 0.1674 (8B)</dd></div>
+            <div><dt>Evaluation</dt><dd>Development split, n = 3,000</dd></div>
+            <div><dt>License</dt><dd>CC BY-NC 4.0</dd></div>
+          </dl>
+          <p class="links"><a href="/tarot-draw/">Release</a><a href="/models/#tarot-draw">Weights</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="shortcut" id="demo" aria-labelledby="dm-h">
+      <header class="sec">
+        <p class="idx">02 / A test the demon would pass</p>
+        <h2 id="dm-h">A copy is not a second look.</h2>
+        <p class="sec-sub">A hidden signal is on or off, equally likely. Sensor A reads positive 80% of the time when the signal is on and 20% when it is off. Display B is either a copy of A or a second, independent sensor. Both read positive.</p>
+      </header>
+      <div class="sc-grid" data-sensor>
+        <div class="sc-ring">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="trk" cx="100" cy="100" r="88"/><circle class="arc" data-arc cx="100" cy="100" r="88" pathLength="100" stroke-dasharray="50 100"/></svg>
+          <div class="sc-read"><span class="lbl">Exact posterior</span><span class="big" data-post>50%</span></div>
+          <div data-bar hidden></div>
+        </div>
+        <div class="sc-ctl">
+          <div class="row" role="group" aria-label="Readings">
+            <button type="button" class="btn solid" data-read="a">Read display A</button>
+            <button type="button" class="btn" data-read="b" disabled>Read display B</button>
+            <button type="button" class="btn ghost" data-reset>Reset</button>
+          </div>
+          <fieldset class="wiring">
+            <legend>Display B is</legend>
+            <label><input type="radio" name="dw" value="same" checked /> a copy of sensor A</label>
+            <label><input type="radio" name="dw" value="ind" /> an independent sensor</label>
+          </fieldset>
+          <ol class="log" aria-live="polite" data-log><li>Prior: 50%. Nothing read yet.</li></ol>
+          <p class="cmp" data-cmp>Read display A to begin.</p>
+          <p class="fine">Exact Bayesian calculation. The Oracle Aquila figure is one recorded response from the Playground’s fixed-history test, not an average. <a href="/playground/oracle/">Play the full case</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="programs" aria-labelledby="pg-h">
+      <header class="sec">
+        <p class="idx">03 / Programs</p>
+        <h2 id="pg-h">What it would see that we cannot yet.</h2>
+      </header>
+      <ol class="prog">
+        <li><span class="dir">Forward</span><h3>Forecasting</h3><p>Reliable, calibrated forecasts about an uncertain world.</p><p class="st on">Published · <a href="/tarot-draw/">Tarot-Draw</a></p></li>
+        <li><span class="dir">Backward</span><h3>Retrodiction and state estimation</h3><p>Reconstructing unobserved states from incomplete evidence.</p><p class="st">Not yet published</p></li>
+        <li><span class="dir">Inward</span><h3>Epistemic intelligence</h3><p>Forming, challenging and revising beliefs.</p><p class="st on">Published · <a href="/signet/">Signet</a>, <a href="/convictionbench/">ConvictionBench</a></p></li>
+        <li><span class="dir">Sideways</span><h3>World simulation and counterfactuals</h3><p>Exploring how different conditions could change outcomes.</p><p class="st">Not yet published</p></li>
+        <li><span class="dir">Underneath</span><h3>Forecasting infrastructure</h3><p>Data, benchmarks and tools others can build on.</p><p class="st on">Published · <a href="/convictionbench/">ConvictionBench</a></p></li>
+      </ol>
+    </section>
+
+    <section class="evidence" aria-labelledby="ev-h">
+      <header class="sec">
+        <p class="idx">04 / Evidence</p>
+        <h2 id="ev-h">Measured on held-out data. The failures are on the page too.</h2>
+      </header>
+      <div class="ev">
+        <figure><p class="n">98.1%</p><figcaption>Forged-record resistance, Signet-4B. Its untrained base model: 12.8%.</figcaption></figure>
+        <figure><p class="n">0.1684</p><figcaption>Development Brier score, Tarot-Draw 4B (n = 3,000). The 8B scored 0.1674.</figcaption></figure>
+        <figure><p class="n">10–34</p><figcaption>Accuracy points that thinking mode added across four open models, while making every one worse at rejecting a pasted record.</figcaption></figure>
+        <figure class="neg"><p class="n">−0.21697</p><figcaption>Held-out reward of a prior-only baseline that scored above all six Oracle models.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="commons" aria-labelledby="cm-h">
+      <div class="cm-open">
+        <p class="idx">05 / Open</p>
+        <h2 id="cm-h">15 open-weight models, each linked to the run behind its numbers.</h2>
+        <ul class="eco">
+          <li><a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face <span>Weights and the Oracle dataset</span></a></li>
+          <li><a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub <span>Training, evaluation and metric code</span></a></li>
+          <li><a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer">ConvictionBench <span>Public belief-revision leaderboard</span></a></li>
+          <li><a href="/licenses/">Licenses <span>Apache-2.0 · CC BY-NC 4.0 for Tarot-Draw</span></a></li>
+        </ul>
+      </div>
+      <div class="cm-collab">
+        <p class="idx">06 / Work with us</p>
+        <h2>Help build the closest thing to it.</h2>
+        <p>Academic research, open-source contributions, compute, data and evaluation, applied research and research funding.</p>
+        <p class="ctas"><a class="btn solid" href="/collaborate/">Collaboration pathways</a><a class="btn" href="mailto:inquiries@laplaceresearch.org">inquiries@laplaceresearch.org</a></p>
+      </div>
+    </section>
+
+    <section class="latest" aria-labelledby="lt-h">
+      <header class="sec row"><p class="idx">07 / Latest</p><h2 id="lt-h">Log</h2><a class="btn" href="/research/">All research</a></header>
+      <ol class="log-list">
+        <li><a href="/oracle/"><time datetime="2026-12-01">2026-12-01</time><span>Introducing Laplace Oracle: models that buy evidence before they forecast</span></a></li>
+        <li><a href="/research/thinking-and-forged-records/"><time datetime="2026-11-27">2026-11-27</time><span>When thinking helps models believe forged records</span></a></li>
+        <li><a href="/signet/"><time datetime="2026-11-24">2026-11-24</time><span>Signet: open models that check where a record came from</span></a></li>
+        <li><a href="/convictionbench/"><time datetime="2026-11-19">2026-11-19</time><span>ConvictionBench: evidence-sensitive belief revision in language models</span></a></li>
+        <li><a href="/tarot-draw/"><time datetime="2026-08-29">2026-08-29</time><span>Tarot-Draw: what model scale changes in binary forecasting</span></a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-top">
+      <div class="foot-id">
+        <p class="foot-mark" aria-hidden="true"><svg viewBox="301 432 1398 1136"><polygon points="1000,432 1699,1567.5 1044.4,1375.5 1267.8,1170.9 301,1567.5" fill="currentColor"/></svg></p>
+        <p>Asterion Laboratories, Inc., doing business as Laplace Research. San Francisco &amp; New York.</p>
+        <div class="member"><span>Member of</span><a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" aria-label="NVIDIA Inception program membership"><img src="/assets/affiliations/nvidia-inception-program-badge-rgb-for-screen.svg" alt="NVIDIA Inception member" width="500" height="216" /></a></div>
+      </div>
+      <nav aria-label="Models"><h3>Models</h3><a href="/oracle/">Oracle</a><a href="/signet/">Signet</a><a href="/convictionbench/">ConvictionBench</a><a href="/tarot-draw/">Tarot-Draw</a><a href="/models/">All models</a></nav>
+      <nav aria-label="Lab"><h3>Lab</h3><a href="/research/">Research</a><a href="/agenda/">Agenda</a><a href="/safety/">Safety</a><a href="/about/">About</a><a href="/collaborate/">Collaborate</a></nav>
+      <nav aria-label="Elsewhere"><h3>Elsewhere</h3><a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face</a><a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer">X</a></nav>
+    </div>
+    <div class="foot-legal">
+      <p>&copy; 2026 Laplace Research</p>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/licenses/">Licenses</a><a href="/accessibility/">Accessibility</a><a href="/brand/">Brand</a></nav>
+      <p class="disc">Research artifacts provided ‘as is’, without warranty. Forecasts are not financial, investment, legal, or betting advice.</p>
+    </div>
+  </footer>
+  <p class="proto-flag">Concept I · The Demon · <a href="/redesign/">All concepts</a></p>
+  <script src="/redesign/shared/lab.js" defer></script>
+  <script src="/redesign/shared/sensor-ui.js" defer></script>
+  <script src="/redesign/demon/demon.js" defer></script>
+</body>
+</html>
