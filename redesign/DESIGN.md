@@ -1,28 +1,243 @@
-# Laplace Research: redesign directions
+# Laplace Research: identity concepts
 
-Status: **for review**. Nothing on this branch changes the live site. Prototypes live under `/redesign/`, are marked `noindex, nofollow`, and link to the existing pages for everything past the homepage.
+Status: **for review**. Nothing on this branch changes the live site. Concepts live under `/redesign/`, are marked `noindex, nofollow`, and link to the existing pages for everything past the homepage.
 
 | | |
 |---|---|
 | Review hub | `/redesign/` |
-| Prototype 1, The Frontier Corporation | `/redesign/frontier/` |
-| Prototype 2, The Computational Atelier | `/redesign/atelier/` |
-| Prototype 3, The Intelligence Engine | `/redesign/engine/` |
+| Concept I, The Demon | `/redesign/demon/` |
+| Concept II, Ephemeris (recommended) | `/redesign/ephemeris/` |
+| Concept III, The Present Line | `/redesign/present/` |
 | Screenshots | `/redesign/shots/` |
 
-**Recommendation in one line:** build the site on Frontier's shell (black stage, cinematic scale, systems as engineered products). Draw every image with Atelier's procedural mathematics, and prove every claim with Engine's instruments (live console, registry, charts with baselines drawn in). Section 5 explains why.
+The first round (Frontier, Atelier, Engine) was set aside because it read like other AI-company sites. This round starts from material only Laplace has: Pierre-Simon Laplace's own writing and problems, the triangle mark, the model names and the published results.
 
 ---
 
-## 1. Reference research
+## 1. The three concepts
 
-### Method
+### Concept I: The Demon (`/redesign/demon/`)
+**Idea.** In 1814 Laplace imagined an intellect that knew every force and position, "for it, nothing would be uncertain". He wrote it in an essay about probability, the mathematics for everyone who is not that intellect. Laplace Research builds the next best thing: models whose uncertainty can be checked.
+
+**Signature graphic.** Thousands of bodies follow one deterministic, divergence-free field. Outside the lens they are drawn as soft blurs (where each probably is). Inside a lens that follows the cursor (or drifts on its own on touch screens), they are sharp points with coordinates and their exact future paths.
+
+**Page.**
+- Hero: the field and the lens.
+- Passage: the 1814 quotation lights up word by word as you scroll.
+- "Four fragments": each model family is one thing the demon would know: what to look at (Oracle), which records are real (Signet), when to change its mind (Conviction), how sure to be (Tarot-Draw). Each has its own lens animation.
+- "A copy is not a second look": the Playground sensor case as a ring meter.
+- Then programs, evidence, open source, collaboration, log and footer.
+
+**Identity.** Void black, bone ink, one orange for the act of observing. Wide-tracked mono wordmark, outline type for the uncertain half of a headline. The lens (ring, ticks, orange arc) is the reusable motif.
+
+### Concept II: Ephemeris (`/redesign/ephemeris/`)
+**Idea.** Laplace's other great work was celestial mechanics: predicting the sky. The logo is a triangle. The six Oracle models are named Vega, Altair, Deneb, Lyra, Aquila and Cygnus: the three stars of the Summer Triangle and their constellations.
+
+**Signature graphic.** The hero is a real star chart (J2000 positions, stereographic projection, east to the left) of Lyra, Aquila and Cygnus over the Milky Way. Constellation lines draw in, then the Summer Triangle draws in gold. Hovering a star shows its catalogue position and its Oracle namesake.
+
+**Page.**
+- "Six stars, one horizon": the Oracle result as a sky. The horizon is the prior-only baseline (−0.21697), and every model sits below it, which is the honest result drawn as a picture. An ephemeris table repeats the values.
+- "Four bodies": an orrery with the four families on their own orbits around the mark, with release dates as epochs.
+- "The sunrise problem": Laplace's own example. Drag from 0 to 1,826,213 mornings and watch (n+1)/(n+2) and the dawn change. "Count a copy of the record" leaves n unchanged, the same distinction Signet is trained on.
+- Then bearings (programs), readings (results), open sky, observing log and a footer with a small star plate.
+
+**Identity.** Night navy-black, starlight ink, one gold for the triangle and the horizon. Thin display Inter, mono coordinates. Every family can get its own plate (a constellation-style figure), so the system scales to model pages.
+
+### Concept III: The Present Line (`/redesign/present/`)
+**Idea.** Everything is a forecast until it happens. Scrolling is time.
+
+**Signature graphic.** A fixed orange "now" line with a live clock. A single path runs down the page. Above the line it is drawn as one solid line (it has happened). Below it is a fan of sampled futures with 50/80/95% bands. Text below the line is rendered uncertain (ghosted, offset and blurred) and resolves as it crosses the line. Section labels carry a forecast ("p = 0.86") that flips to "resolved" when you reach them.
+
+**Page.**
+- Hero line: "Everything is a forecast until it happens."
+- Resolved: the four releases as resolved events.
+- Your turn: five forecasts on fair dice and cards, each resolved on commit and scored with the Brier score, the same rule used for Tarot-Draw.
+- Then open questions (programs with status), results, open source, collaboration, the past (log) and footer.
+
+**Identity.** Paper white, ink black, one orange line. Heavy, tight Inter. The now line and fan are the reusable motif, and they suit timelines (agenda, changelog, research archive) naturally.
+
+---
+
+## 2. Recommendation
+
+**Build the identity on Ephemeris, and borrow the Present Line's now-line for timelines.**
+
+1. **It is the only concept that ties the mark, the names and the man together.** The triangle logo, the Summer Triangle, the Oracle names and Laplace's celestial mechanics are one story. Nobody else can tell it.
+2. **It scales.** Star plates give each family a figure; ephemeris tables are a natural format for dense reference pages; the horizon chart is a reusable way to show a baseline. A light "day" variant (paper, ink, gold) can carry legal and documentation pages.
+3. **It is institutional without being editorial.** It reads like an observatory, a serious scientific instrument, rather than a magazine or a developer-tool startup.
+4. **Borrow, don't blend.** The Present Line's fan and now line work as the component for `/agenda/` and the research archive. The Demon is the boldest single page; its quotation and lens could become the `/about/` page.
+
+Risks to decide on:
+- The Oracle-name link must be confirmed as intentional before it appears in launch copy (see the claims ledger).
+- Astronomy can drift toward "space company". Keeping the forecasting copy and real results on every screen prevents that.
+
+---
+
+## 3. Design system (Ephemeris, recommended)
+
+### Typography
+- **Inter** (self-hosted variable) for everything. Display at weight 200–250, large and tight (164 → 64px, −0.045em); headings 74 → 36px at 250; body 16–18px at 400.
+- **Geist Mono** for coordinates, epochs, values, tables and labels (11–13px, +0.12–0.18em uppercase for labels).
+- **Newsreader** retires.
+
+### Colour
+| Token | Night (story) | Day (reference, proposed) |
+|---|---|---|
+| `--bg` | `#04060f` | `#f6f4ee` |
+| `--deep` | `#070b1c` | `#ffffff` |
+| `--ink` | `#efe9dc` | `#0d1020` |
+| `--dim` | `#8b91a7` | `#5d6275` |
+| `--line` | `rgba(160,175,220,.16)` | `rgba(13,16,32,.12)` |
+| `--gold` (triangle, horizon, focus) | `#f3c26b` | `#a8741a` |
+| `--navy` (brand mark on light) | `#02338a` | `#02338a` |
+
+Family accents: Oracle gold `#f3c26b`, Signet ice `#9fd3ff`, Conviction ember `#ff8a5c`, Tarot-Draw lilac `#c7b8ff`.
+
+### Components
+- Bar (transparent → solid on scroll).
+- Star plate (chart canvas plus key and source note).
+- Horizon chart (SVG, baseline as horizon).
+- Ephemeris table.
+- Orrery.
+- Body list (epoch, name, two readings).
+- Bearings grid.
+- Readings row.
+- Observing log.
+- Footer with mini plate, legal entity, NVIDIA membership and disclaimer.
+
+### Motion
+- Lines draw in once; stars twinkle at low amplitude; the orrery turns slowly.
+- The pointer gives a few pixels of parallax and hover readouts.
+- Nothing moves text.
+- All loops pause off-screen and in hidden tabs. Reduced motion draws one complete still frame and repaints it on resize.
+
+The other two concepts' tokens are in their stylesheets (`demon/demon.css`, `present/present.css`) and share the same structure.
+
+---
+
+## 4. Accessibility
+
+- **Structure:** every concept has a skip link, landmarks, and visible focus rings in each theme's accent (orange or gold). The first round's testing found low-contrast rings, so the rings now use explicit colours.
+- **Mobile menu:** sets `aria-expanded`, closes on Escape and returns focus.
+- **Canvases** are `aria-hidden`, and their meaning is restated in text: the hero notes, the plate key, and the ephemeris table that repeats the horizon chart. The horizon chart is SVG with `<title>`/`<desc>` holding every value.
+- **Demos** use real buttons, radios and range inputs, and results announce through `aria-live`. The sunrise slider has presets for keyboard users.
+- **Present Line:**
+  - Uncertainty styling is removed on hover and `:focus-within`, and entirely under `prefers-reduced-motion`.
+  - Text is never blurred above the now line.
+  - Ghosting is capped so text below the line stays legible.
+  - This still needs a dedicated readability check if that concept is chosen.
+- **Reduced motion:** loops stop. The Demon passage shows the full quotation; the Ephemeris chart draws complete.
+- **No-JS:** all content and links are static HTML.
+
+## 5. Performance
+
+- **Weight:** no frameworks and no third-party requests. Fonts are the two existing self-hosted files.
+- **The Demon:**
+  - 2,800 bodies (1,300 on phones) drawn as sprites into an offscreen trail buffer.
+  - Future paths are computed only for bodies inside the lens.
+  - Device pixel ratio is capped at 2.
+- **Ephemeris:**
+  - The Milky Way and background stars are painted once per size into an offscreen canvas.
+  - Each frame only composites that layer and redraws the 24 named stars.
+- **The Present Line:** redraws only on scroll and resize, through `requestAnimationFrame`, with no continuous loop.
+- **All concepts:** loops pause off-screen and in hidden tabs.
+
+## 6. Rollout plan
+
+**Phase 0: decide.**
+1. Pick a concept.
+2. Confirm the Oracle-name story.
+3. Decide on the day theme for reference pages.
+
+**Phase 1: foundation (about 1 session).**
+- Tokens and shell replace `site.css`, keeping the class hooks articles and model pages use.
+- Move `lab.js` to `/assets/js/`.
+- Ship the homepage.
+- Validate with `tools/memberships.py --check`, a link check and Lighthouse.
+
+**Phase 2: model families.**
+- `/models/` becomes ephemeris tables.
+- `/oracle/`, `/signet/`, `/convictionbench/` and `/tarot-draw/` get their own plate in place of stock photos. Article bodies keep their readable measure.
+
+**Phase 3: research and timelines.** `/research/` and `/agenda/` use the now-line and fan for chronology and status.
+
+**Phase 4: institution and legal.**
+- `/about/`, `/collaborate/`, `/safety/` and `/brand/` move over; `/brand/` documents the new system.
+- Legal pages and `404.html` use the day theme.
+
+**Phase 5: assets.** Regenerate Open Graph and social images. `tools/og/`, `social/` and the Quarto system-card exports stay untouched until then.
+
+Each phase ships on its own branch with desktop and mobile screenshots, and nothing reaches production before approval.
+
+---
+
+## 7. Preservation
+
+The following are unchanged, and every concept keeps them:
+- All URLs, metadata, JSON-LD, the feed, the sitemap and `llms.txt`.
+- The legal entity line, the NVIDIA Inception membership and the disclaimer.
+- Release dates, licenses and every published figure.
+- Status labels (Released / Not yet published).
+
+## 8. Claims ledger
+
+Every figure in the concepts, with its source:
+
+- **15 open-weight models, 4 families:** `/models/`.
+- **Oracle:**
+  - Six adapters on Inkling 2 Mini, LoRA r16, Apache-2.0, released 2026-12-01.
+  - Held-out rewards: Lyra −0.24938, Vega −0.23291, Aquila −0.26338, Altair −0.23034, Cygnus −0.25811, Deneb −0.26787.
+  - Prior-only baseline −0.21697, above every model.
+  - Sources: `/models/`, `/research/`.
+- **Signet:**
+  - Signet-9B 97.8% / 97.9%, Signet-4B 98.5% / 98.1%, Signet-2B 79.6% / 86.3% (held-out accuracy / forged-record resistance).
+  - Base values derived from the published deltas: 4B accuracy 60.6%, forged resistance 12.8%.
+  - Apache-2.0, released 2026-11-24.
+  - Sources: `/models/`, `/signet/`.
+- **Conviction:**
+  - Anchor 58.0% / 53.1%, Vector 64.4% / 31.5%, Meridian 56.0% / 57.8%.
+  - Base Qwen3-1.7B 42.4% / 34.0%.
+  - Released 2026-11-10; ConvictionBench published 2026-11-19 with 26,478 episodes.
+  - Sources: `/models/`, `/research/`.
+- **Tarot-Draw:**
+  - Dev Brier 1.7B 0.1803, 4B 0.1684, 8B 0.1674 (n = 3,000).
+  - 81,870 questions, CC BY-NC 4.0.
+  - Source: `/models/`.
+- **Thinking mode:** +10 to 34 points accuracy, and every model worse at rejecting a pasted record. Source: `/`, `/research/`.
+- **Playground:**
+  - Sensors are 80% accurate, prior 50%.
+  - Exact posterior 80% after A, 80% after A and B with copied wiring, 94.1% with independent sensors.
+  - Oracle Aquila recorded 90.5% in the fixed-history test.
+  - Source: `/playground/oracle/`.
+- **Research directions and statuses:** `/agenda/`.
+- **Collaboration pathways:** `/collaborate/`.
+- **Legal entity:** `/privacy/`.
+- **NVIDIA Inception:** `assets/affiliations/memberships.json`.
+- **Laplace quotation:** *A Philosophical Essay on Probabilities* (1814), Truscott and Emory translation (1902), public domain.
+- **Sunrise problem:** Laplace's rule of succession, (n+1)/(n+2), with his figure of 5,000 years = 1,826,213 days, from the same essay.
+- **Star positions:** J2000 right ascension and declination for the named stars of Lyra, Aquila and Cygnus (rounded catalogue values). Background stars and the Milky Way band are illustrative and labelled as such.
+- **Oracle names:** Vega, Altair and Deneb are the Summer Triangle; Lyra, Aquila and Cygnus are their constellations. This is stated as a fact about the names, not as the reason they were chosen. **Confirm the intent before using it in launch copy.**
+- **Calibration game:** exact probabilities for fair dice and a full deck (1/6, 1/2, 15/36, 671/1296, 16/52). Outcomes use `Math.random`.
+
+## 9. Open decisions
+1. **Concept.** Ephemeris, as recommended, or another, or Ephemeris with pieces of the others?
+2. **Oracle names.** Can we say the Oracle models were named for the Summer Triangle?
+3. **Theme.** Is a light day theme acceptable for reference and legal pages?
+4. **Wordmark.** Keep "Laplace Research" in the bar, or use "Laplace" alone, as the Demon does?
+
+---
+
+# Appendix
+
+## A1. Reference research
+
+#### Method
 
 All 40 sites (13 primary, 27 secondary) were opened in Chromium at 1440 × 900 and at 390 × 844 with a mobile user agent. For each site we captured the first viewport, a full-page scroll and the mobile first viewport. We also read computed styles for the first `h1`/`h2`, buttons, background colours and navigation, and counted `canvas`, WebGL contexts, `video` and `svg`. Mistral and SpaceX Superintelligence were reviewed earlier in this project.
 
 Capture caveats: headless Chromium has no GPU. Active Theory therefore served "Your browser is not supported", and Anduril and Future Deluxe rendered as black video stages. Most sites showed cookie banners. That is a finding in itself: **every computational graphic needs a designed fallback**, because some visitors get exactly this view.
 
-### Measured type and media (first `h1`, desktop)
+#### Measured type and media (first `h1`, desktop)
 
 | Site | Display face | Size / weight / tracking | Media on page |
 |---|---|---|---|
@@ -42,7 +257,7 @@ Capture caveats: headless Chromium has no GPU. Active Theory therefore served "Y
 
 Takeaways: the frontier-technology register is **one confident grotesk at very large sizes with negative tracking**, paired with a mono for labels. Serif display (World Labs, Liquid, Exa) reads as "research lab", which is the register Laplace is leaving. Inter, already self-hosted, sits comfortably at that register (Linear uses it), so no new font licence is needed.
 
-### Pattern catalogue
+#### Pattern catalogue
 
 Each pattern names where it was seen and what Laplace should take from it.
 
@@ -80,11 +295,10 @@ Each pattern names where it was seen and what Laplace should take from it.
 **Patterns to avoid**
 - Purple-to-pink AI gradients, glassmorphism cards, rounded-everything SaaS grids, logo walls of unverified customers, stock "scientist at a screen" photography, and full-screen cookie walls over the hero.
 
----
 
-## 2. Audit of the current site
+## A2. Audit of the current site
 
-### What makes it read as editorial
+#### What makes it read as editorial
 1. **Newsreader serif display type** on every heading (two weights of Newsreader preload, 132 KB and 147 KB) and journal-style hierarchy.
 2. **A fixed left rail** with a stacked text nav, legal small print and a dither strip, like a journal's table of contents.
 3. **The homepage leads with a publication feed** ("New work", three post rows). The mission is one paragraph above three photo tiles.
@@ -92,244 +306,17 @@ Each pattern names where it was seen and what Laplace should take from it.
 5. **Magazine article furniture**: "Back to Research" white cards overlaid on photos, read-time labels, dek and byline blocks, numbered "§" sections, pull quotes.
 6. **Model families presented as articles**, not as systems. Spec data exists (models page cards are excellent) but sits behind the article framing.
 
-### What is already strong, and must be preserved
+#### What is already strong, and must be preserved
 - The models page data model: weights, exact repository ID, metric, delta against base and run date for every one of 15 models.
 - An unusually honest evidence culture: the Oracle prior-only baseline beating every model, the thinking-mode regression, "Schematic, not model output" captions.
 - The Playground's Oracle case: the best interactive explanation on the site.
 - The agenda's status vocabulary (Published / Ambition / Open question / Not yet published).
 - Accessibility work: skip links, focus rings, reduced motion, `accessibility/` statement.
 
-### Preservation checklist (applies to every phase)
+#### Preservation checklist (applies to every phase)
 - **URLs**: every current path stays (`/`, `/about/`, `/accessibility/`, `/agenda/`, `/brand/`, `/collaborate/`, `/convictionbench/`, `/licenses/`, `/models/`, `/oracle/`, `/oracle/system-card/`, `/oracle/system-card/v1.0/`, `/playground/`, `/playground/oracle/`, `/privacy/`, `/research/`, `/research/thinking-and-forged-records/`, `/safety/`, `/signet/`, `/tarot-draw/`, `/terms/`, `/404.html`, `/feed.xml`, `/sitemap.xml`, `/llms.txt`).
 - **SEO**: titles, descriptions, canonical URLs, Open Graph and Twitter cards, JSON-LD Organization graph, Atom feed, sitemap.
 - **Affiliations**: NVIDIA Inception membership blocks are generated by `tools/memberships.py` between `<!-- membership:… -->` markers; `python3 tools/memberships.py --check` must pass.
 - **Content**: release articles, system cards (Quarto exports, unchanged), safety document, licence classifications, legal pages: copy unchanged, restyled only.
 
----
 
-## 3. The three prototypes
-
-All three share the same content, sourced from published pages, and the same structure the brief asked for: mission hero, model families, an interactive demonstration, research programs, selected results, open-source ecosystem, collaboration, latest announcements and an institutional footer. They differ in register.
-
-### Prototype 1: The Frontier Corporation (`/redesign/frontier/`)
-- **Register:** cinematic, engineering-oriented, institutional. References: Impulse, Vast, Varda, Relativity, Anduril, SpaceX.
-- **Hero:** a full-viewport WebGL field of ~520 trajectories. Several histories converge on a noisy present (orange point) and fan out into possible futures, the most probable drawn brightest. It is the agenda's "inference across time" diagram turned into a living scene, captioned "Schematic, not model output." The pointer tilts the future cone.
-- **Systems:** Oracle, Signet, Conviction/ConvictionBench and Tarot-Draw as SYS-01…04 spec sheets, each with its own colour and procedural glyph, a release status and date, four measured attributes and licence.
-- **Demonstration:** the Playground's one-sensor/two-displays case with the exact posterior, a wiring toggle and the recorded Oracle Aquila response (90.5% vs the exact 80%).
-- **Type and colour:** Inter 500 at up to 132px with −4.5% tracking; Geist Mono uppercase labels; black `#050506`, bone `#ebe7df`, one signal `#eb6834`.
-- **Strengths:** reads instantly as a frontier technology company; scales to product pages; the trajectory field is ownable.
-- **Risks:** dark-only can feel heavy for long reading; needs restraint so it does not tip into aerospace pastiche.
-
-### Prototype 2: The Computational Atelier (`/redesign/atelier/`)
-- **Register:** experimental, research-driven, expressive. References: Oxman, Field, Active Theory, Universal Everything, Isomorphic, Kyutai.
-- **Hero:** a live Peter de Jong attractor, millions of iterations accumulated into a density buffer and tone-mapped through a navy → cyan → warm ramp. Parameters drift slowly and respond to the pointer; the current parameters print live in the plate caption.
-- **Specimens:** the four families as numbered generative plates in an asymmetric grid.
-- **Experiment:** *Laplace's rule of succession*. Add successes and failures and watch the Beta posterior sharpen. Then "paste a copy" and see that a duplicated observation must not move the belief. It ties the company's namesake to the exact failure mode Signet and Oracle study.
-- **Evidence:** a before/after dumbbell chart of four held-out metrics (base values derived from the published deltas).
-- **Type and colour:** Inter 200–300 at up to 200px, italic for rhythm; midnight `#070a16` with spectral accents.
-- **Strengths:** the most distinctive and ownable imagery; makes the mathematics beautiful.
-- **Risks:** thin display type and asymmetric layout are harder to scale to dense pages; can drift towards "art studio" over "company".
-
-### Prototype 3: The Intelligence Engine (`/redesign/engine/`)
-- **Register:** technical, interactive, developer-oriented. References: Linear, Modal, Exa, Baseten, Browserbase, Hiverge.
-- **Hero:** a light blueprint grid, a direct headline ("Forecasting models you can run, inspect and check.") and the same Oracle case rendered as a live console.
-- **Quickstart:** the real Signet-4B loading snippet from the release, with copy.
-- **Registry:** all 15 models in one filterable, horizontally scrollable table: base, method, headline metric, licence, release date and a copyable Hugging Face repository ID.
-- **Results:** three SVG charts drawn from published numbers. The Oracle chart draws the prior-only baseline *above* every model.
-- **Type and colour:** Inter 600 with tight tracking, Geist Mono for every value; `#f5f6f8` canvas, white panels, navy primary.
-- **Strengths:** the most useful page for researchers and engineers; turns Laplace's evidence culture into the brand.
-- **Risks:** closest to existing developer-tool templates; least emotional.
-
----
-
-## 4. Visual language: proprietary graphics
-
-Every image on the redesigned site is computed from the ideas Laplace works on. Nothing is photographed or stock.
-
-| Concept from the brief | Graphic | Where it appears |
-|---|---|---|
-| Branching future trajectories, temporal uncertainty | Trajectory field: histories → present → futures, density by probability | Frontier hero; proposed site-wide hero for `/agenda/` |
-| Mathematical attractors, dynamical systems, phase space | de Jong attractor density | Atelier hero; proposed for `/research/` index and `/about/` |
-| Bayesian belief updating | Stepping posterior (Oracle glyph); Beta posterior (rule of succession); posterior meter | Oracle identity; demos |
-| Calibration curves, probability distributions | Bootstrap reliability curves around the diagonal with a forecast histogram | Tarot-Draw identity; charts |
-| Information geometry, provenance | Lattice of trusted channels with a refused node | Signet identity |
-| Belief under pressure, bifurcation | Logistic-map bifurcation diagram | Conviction / ConvictionBench identity |
-| Synthetic environments | Oracle's sensor worlds as diagrams | Playground and Oracle pages |
-
-Implementation: `redesign/shared/glyphs.js` draws the four family glyphs on 2D canvas with a deterministic PRNG, so every render is identical. The Frontier hero is a single WebGL draw call of line segments computed in the vertex shader, with an equivalent 2D-canvas fallback. Three.js was not needed: the graphics are 2D fields, and a ~150 KB dependency would cost more than these hand-written shaders.
-
----
-
-## 5. Recommendation
-
-**Adopt a hybrid: "Frontier shell, Atelier mathematics, Engine proof."**
-
-1. **Shell from Frontier.** The black stage, large confident Inter, mono labels and one signal colour carry the institutional credibility, engineering sophistication and commercial seriousness the brief asks for. They separate Laplace most clearly from both academic journals and generic AI startups. Model families as SYS-numbered spec sheets make each one feel like an engineered system.
-2. **Imagery from Atelier.** The attractor and the family glyphs give Laplace a visual language nobody else can use, because it is derived from its own research. Use it for heroes, family identities and section breaks, not as decoration.
-3. **Proof from Engine.** The registry, the live console, the quickstart and charts with baselines drawn in turn Laplace's evidence culture into the brand. Use the Engine's light theme for dense, task-oriented pages: models, licenses, system cards, legal.
-
-Why not a single prototype as-is: Frontier alone underuses the mathematics; Atelier alone is hard to scale to dense pages and reads less like a company; Engine alone looks like many developer-tool sites. The hybrid keeps one dark, cinematic register for storytelling pages and one light, precise register for reference pages, with the same type, tokens and imagery in both.
-
----
-
-## 6. Proposed design system
-
-### Typography
-- **Inter** (self-hosted variable, `opsz` + `wght`) for everything; **Geist Mono** for labels, values, code and metadata. Newsreader retires, saving ~280 KB of preloaded fonts.
-- Scale (desktop → mobile, `clamp()`):
-
-| Token | Size | Weight | Tracking | Use |
-|---|---|---|---|---|
-| display | 132 → 48px | 500 | −0.045em | One per page, hero |
-| h1 | 76 → 40px | 500–600 | −0.04em | Page titles |
-| h2 | 54 → 30px | 500 | −0.035em | Section statements |
-| h3 | 32 → 22px | 500 | −0.02em | Systems, cards |
-| body-l | 19 → 16px | 400 | 0 | Ledes |
-| body | 16px | 400 | 0 | Prose (articles keep a 68ch measure) |
-| label | 11–12px mono | 500 | +0.1em uppercase (dark) / 0 (light) | Eyebrows, specs |
-| value | mono, tabular figures | 500 | −0.02em | Metrics |
-
-### Colour
-| Token | Dark (story) | Light (reference) |
-|---|---|---|
-| `--bg` | `#050506` | `#f5f6f8` |
-| `--surface` | `#0c0d10` | `#ffffff` |
-| `--ink` | `#ebe7df` | `#0b0e14` |
-| `--ink-2` | 64% ink | `#3d4350` |
-| `--line` | 12% ink | `#e2e5ea` |
-| `--signal` | `#eb6834` | `#eb6834` |
-| `--institution` | `#02338a` (logo, links on light) | `#02338a` |
-
-Family colours, used only for that family's glyph, status and accents:
-- **Oracle:** amber `#f0a64a`
-- **Signet:** verdigris `#3cc4a0`
-- **Conviction:** ember `#ff6a3d`
-- **Tarot-Draw:** violet `#8d7bff`
-
-On light backgrounds they darken to `#d98a1c`, `#16a37f`, `#e4572e` and `#6a58f0` to keep 3:1 contrast for non-text graphics.
-
-### Spacing and grid
-- **Gutter:** `clamp(20px, 4vw, 56px)`.
-- **Column:** max width 1440px for story pages, 1320px for reference pages.
-- **Rhythm:** sections are separated by `clamp(80px, 11vw, 160px)`.
-- **Grid:** 12 columns. Hairline rules (1px, 12% ink) organise space instead of card shadows.
-- **Radii:** 0 on dark pages, 6–10px on light pages.
-
-### Components
-- **Shell:** bar (transparent → solid on scroll; mobile menu with Escape and focus return), footer with legal entity, membership and disclaimer.
-- **Buttons:** primary (filled), secondary (outline), text link with arrow.
-- **System:** a spec-sheet panel (glyph, code, status, name, one-line question, 4 measured attributes, links).
-- **Registry:** a table with filters, copyable IDs and a source note.
-- **Evidence:** a chart with the baseline drawn in, a result figure (number, caption with split and n), and a status tag (Published / Research preview / Not yet published).
-- **Demo:** console or experiment with an "exact calculation" label.
-
-### Motion
-- **Purpose:** only to show change in belief, time or flow. No parallax, no scroll-jacking, no entrance animations on text.
-- **Easing:** `cubic-bezier(.2,.8,.2,1)`. Durations are 150ms for UI and 450–500ms for value changes. Ambient graphics run at under 0.1 Hz.
-- **Animation loops** pause when off-screen (`IntersectionObserver`) and when the tab is hidden.
-- **Reduced motion:** each graphic draws one still frame.
-
-### Content rules
-- Every number carries its split, n or baseline within one line of it.
-- Status is explicit: **Released** (weights public), **Research preview** (a replay or demo, e.g. the Playground), **Not yet published** (agenda directions without public work). No partnerships, customers, commercial availability or benchmarks beyond what releases state.
-
----
-
-## 7. Accessibility
-
-- **Skip links, landmarks and focus:** every prototype has a skip link and landmark structure, with visible `:focus-visible` rings on all interactive elements.
-- **Mobile menu:** sets `aria-expanded`, closes on Escape and returns focus.
-- **Decorative canvases** are `aria-hidden`. The meaning they carry is restated in text (captions, spec rows). Charts are SVG with `role="img"` plus `<title>`/`<desc>` or `aria-label` holding the actual values.
-- **Demos:** they are real buttons and radio groups, and results announce through `aria-live` regions. Disabled states prevent impossible sequences.
-- **Registry table:** proper `<th scope>`, with a focusable, labelled scroll region on narrow screens.
-- **Reduced motion:** `prefers-reduced-motion` stops all animation loops; each graphic renders a single still frame.
-- **Contrast:** body text on dark is at least 4.5:1 (`#ebe7df` on `#050506` is about 16:1), and muted text is kept for labels at 11px+ mono. This needs a full axe and contrast pass before rollout, especially the 42–46% muted labels on dark.
-- **No-JS:** content, links and the registry are static HTML. Only the graphics and demos need JavaScript, and the demos' explanatory text stands on its own.
-
-## 8. Performance
-
-- **Weight:** each prototype's HTML, CSS and JS gzips to about 15–16 KB, with no frameworks and no third-party requests. Fonts are the two existing self-hosted files (Inter 73 KB, Geist Mono 23 KB); retiring Newsreader removes 279 KB.
-- **Graphics:**
-  - Frontier: one WebGL draw call, about 145k vertices; device pixel ratio capped at 1.5 for the hero and 2 for glyphs.
-  - Atelier: the attractor renders at half resolution into an `ImageData` buffer, at 160k iterations per frame.
-  - All loops pause off-screen and when the tab is hidden.
-- **Fallbacks:** WebGL falls back to a 2D-canvas still and then to a CSS gradient, so the hero works in the headless/GPU-less case seen on Active Theory.
-- **Targets for rollout:** LCP under 1.8s on a mid-range phone (text-first heroes help), CLS 0 (all media sized), and total JS under 25 KB gzip per page excluding the Playground.
-
----
-
-## 9. Rollout plan for the remaining pages
-
-**Phase 0: decide (this review).**
-1. Pick the direction or hybrid.
-2. Confirm the system codes and family colours.
-3. Confirm whether "Predictive intelligence" is the category line.
-
-**Phase 1: foundation (about 1 session).**
-1. Replace `site.css` tokens and shell with the design system, keeping all class hooks the article and model pages use.
-2. Retire Newsreader.
-3. Move `glyphs.js` and `lab.js` to `/assets/js/`.
-4. Ship the homepage.
-5. Validate with `tools/memberships.py --check`, an HTML link check and Lighthouse.
-
-**Phase 2: systems (about 1 session).**
-- `/models/` becomes the Engine registry plus family spec sheets.
-- `/oracle/`, `/signet/`, `/convictionbench/` and `/tarot-draw/` get a system header in their family colour and glyph, replacing the stock photos. The article body keeps its readable measure.
-
-**Phase 3: research and programs.**
-- `/research/` becomes an index with filters and generated thumbnails.
-- `/agenda/` gets the trajectory field as its hero and the status vocabulary unchanged.
-- `/playground/` and `/playground/oracle/` get the console styling.
-
-**Phase 4: institution.**
-- `/about/`, `/collaborate/`, `/safety/` (keeps its own document layout, restyled) and `/brand/` (updated with the new system).
-- Legal pages (`/privacy/`, `/terms/`, `/licenses/`, `/accessibility/`) and `404.html` move to the light reference theme.
-
-**Phase 5: assets.**
-- Regenerate Open Graph and social images with the new visual language. `tools/og/` and `social/` are untouched until then, so link previews do not change mid-rollout.
-- System-card Quarto exports stay as-is.
-
-Each phase ships behind review on its own branch with desktop and mobile screenshots, and nothing reaches production before approval.
-
----
-
-## 10. Claims ledger
-
-Every figure in the prototypes, with its source:
-
-- **15 open-weight models, 4 families:** `/models/`.
-- **Oracle:**
-  - Six adapters on Inkling 2 Mini, LoRA r16, Apache-2.0, released 2026-12-01.
-  - Held-out rewards: Lyra −0.24938, Vega −0.23291, Aquila −0.26338, Altair −0.23034, Cygnus −0.25811, Deneb −0.26787.
-  - Prior-only baseline −0.21697, above every model.
-  - Sources: `/models/`, `/research/`.
-- **Signet:**
-  - Signet-9B 97.8% / 97.9%, Signet-4B 98.5% / 98.1%, Signet-2B 79.6% / 86.3% (held-out accuracy / forged-record resistance).
-  - Base values derived from the published deltas: 4B accuracy 60.6%, forged resistance 12.8%.
-  - Apache-2.0, released 2026-11-24.
-  - Sources: `/models/`, `/signet/`.
-- **Conviction:**
-  - Anchor 58.0% / 53.1%, Vector 64.4% / 31.5%, Meridian 56.0% / 57.8%.
-  - Base Qwen3-1.7B 42.4% / 34.0%.
-  - Released 2026-11-10; ConvictionBench published 2026-11-19 with 26,478 episodes.
-  - Sources: `/models/`, `/research/`.
-- **Tarot-Draw:**
-  - Dev Brier 1.7B 0.1803, 4B 0.1684, 8B 0.1674 (n = 3,000).
-  - 81,870 questions, CC BY-NC 4.0.
-  - Source: `/models/`.
-- **Thinking mode:** +10 to 34 points accuracy, and every model worse at rejecting a pasted record. Source: `/`, `/research/`.
-- **Playground:**
-  - Sensors are 80% accurate, prior 50%.
-  - Exact posterior 80% after A, 80% after A and B with copied wiring, 94.1% with independent sensors.
-  - Oracle Aquila recorded 90.5% in the fixed-history test.
-  - Source: `/playground/oracle/`.
-- **Research directions and statuses:** `/agenda/`.
-- **Collaboration pathways:** `/collaborate/`.
-- **Legal entity:** `/privacy/`.
-- **NVIDIA Inception:** `assets/affiliations/memberships.json`.
-
-## 11. Open decisions
-1. **Category line.** Does "predictive intelligence" replace "calibrated forecasting" as the top-line category, or sit beside it?
-2. **Model pages.** Should model families get their own top-level URLs (e.g. `/systems/oracle/`)? The plan above keeps current URLs.
-3. **Signal colour.** Laplace orange stays the signal colour; the alternative is navy-only with orange retired.
-4. **Default theme.** Should the light reference theme be offered as a user-selectable alternative on story pages?

@@ -33,14 +33,19 @@
   }
 
   function loop(canvas, draw) {
-    var visible = true, raf = 0, t0 = performance.now();
-    function frame(now) { raf = 0; draw((now - t0) / 1000); schedule(); }
+    var visible = true, raf = 0, t0 = performance.now(), last = reduced ? 6 : 0, rt = 0;
+    function frame(now) { raf = 0; last = Math.max(0, (now - t0) / 1000); draw(last); schedule(); }
     function schedule() { if (!reduced && visible && !document.hidden && !raf) raf = requestAnimationFrame(frame); }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (en) { visible = en[0].isIntersecting; schedule(); }).observe(canvas);
     }
     document.addEventListener("visibilitychange", schedule);
-    draw(reduced ? 6 : 0);
+    // Resizing clears a canvas; repaint the current frame when no animation will do it.
+    window.addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { if (!raf) draw(last); }, 100);
+    });
+    draw(last);
     schedule();
   }
 
