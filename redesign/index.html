@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Laplace Research — Redesign directions (review)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.ico?v=4" sizes="16x16 32x32 48x48" />
+  <link rel="stylesheet" href="/redesign/shared/base.css" />
+  <style>
+    :root { --ink: #0b0e14; --mute: #6b7280; --line: #e2e5ea; --navy: #02338a; }
+    body { background: #f5f6f8; color: var(--ink); font-size: 16px; line-height: 1.55; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 48px) 96px; }
+    .top { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .top svg { width: 20px; height: 16px; color: var(--navy); }
+    h1 { margin: 40px 0 14px; font-size: clamp(36px, 5vw, 64px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+    .lede { max-width: 720px; color: #3d4350; font-size: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+    .card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; background: #fff; overflow: hidden; transition: border-color 150ms, transform 200ms; }
+    .card:hover { border-color: var(--ink); transform: translateY(-2px); }
+    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: #000; }
+    .card div { padding: 18px 18px 22px; display: grid; gap: 6px; }
+    .n { color: var(--mute); font: 12px "Geist Mono", monospace; }
+    .card h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+    .card p { color: #3d4350; font-size: 14.5px; }
+    .rec { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #e8f0ff; color: var(--navy); font: 500 11px "Geist Mono", monospace; vertical-align: 3px; }
+    .docs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .doc { padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .doc h2 { font-size: 18px; font-weight: 600; }
+    .doc p { margin-top: 6px; color: #3d4350; font-size: 14.5px; }
+    .doc a { color: var(--navy); font-weight: 500; }
+    .note { margin-top: 32px; color: var(--mute); font-size: 13.5px; }
+    @media (max-width: 900px) { .grid, .docs { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="top"><svg viewBox="301 432 1398 1136" aria-hidden="true"><polygon points="1000,432 1699,1567.5 1044.4,1375.5 1267.8,1170.9 301,1567.5" fill="currentColor"/></svg>Laplace Research · Redesign review</p>
+    <h1>Three homepage directions</h1>
+    <p class="lede">Working prototypes for review. Nothing here replaces the live site: these pages sit under /redesign/, are marked noindex, and link to the existing pages for everything beyond the homepage.</p>
+    <div class="grid">
+      <a class="card" href="/redesign/frontier/"><img src="/redesign/shots/frontier-desktop.jpg" alt="Frontier prototype hero: black stage with a field of branching future trajectories" /><div><span class="n">Prototype 1</span><h2>The Frontier Corporation</h2><p>Cinematic and engineering-led. A WebGL field of branching futures, four systems presented as spec sheets, one signal colour.</p></div></a>
+      <a class="card" href="/redesign/atelier/"><img src="/redesign/shots/atelier-desktop.jpg" alt="Atelier prototype hero: a live de Jong attractor behind thin display type" /><div><span class="n">Prototype 2</span><h2>The Computational Atelier</h2><p>Experimental and mathematical. A live strange attractor, model families as generative plates, Laplace’s rule of succession as the experiment.</p></div></a>
+      <a class="card" href="/redesign/engine/"><img src="/redesign/shots/engine-desktop.jpg" alt="Engine prototype hero: light blueprint grid with a live Bayesian console" /><div><span class="n">Prototype 3</span><h2>The Intelligence Engine</h2><p>Technical and developer-first. A live console, a real quickstart, the full 15-model registry and charts with baselines drawn in.</p></div></a>
+    </div>
+    <div class="docs">
+      <div class="doc"><h2>Design analysis and recommendation <span class="rec">read first</span></h2><p>Reference research, audit of the current site, the three directions compared, the recommended hybrid, design system, accessibility, performance and rollout plan.</p><p><a href="/redesign/brief/">Open the brief →</a></p></div>
+      <div class="doc"><h2>Screenshots</h2><p>Desktop (1440px) and mobile (390px) captures of each prototype.</p><p><a href="/redesign/shots/">Browse screenshots →</a></p></div>
+    </div>
+    <p class="note">All figures on these pages are taken from published Laplace releases. Interactive demonstrations are exact calculations and are labelled as such; the only model output shown is one recorded Oracle Aquila response from the Playground.</p>
+  </div>
+</body>
+</html>

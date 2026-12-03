@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><title>Laplace Research — Redesign brief</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="/favicon.ico?v=4" sizes="16x16 32x32 48x48" />
+<link rel="stylesheet" href="/redesign/shared/base.css" />
+<style>
+body { background:#f5f6f8; color:#0b0e14; font-size:16px; line-height:1.65; }
+main { max-width: 920px; margin: 0 auto; padding: 48px clamp(20px,4vw,40px) 96px; }
+.back { font: 13px "Geist Mono", monospace; color:#02338a; }
+h1 { margin: 28px 0 16px; font-size: clamp(34px,4.6vw,56px); font-weight:600; letter-spacing:-.04em; line-height:1.02; }
+h2 { margin: 56px 0 14px; padding-top: 24px; border-top: 1px solid #e2e5ea; font-size: 28px; font-weight: 600; letter-spacing: -.03em; }
+h3 { margin: 32px 0 10px; font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+p, ul, ol { margin: 0 0 14px; } ul { list-style: disc; padding-left: 22px; } ol { list-style: decimal; padding-left: 22px; } li { margin-bottom: 6px; }
+hr { border: 0; }
+a { color:#02338a; text-decoration: underline; text-underline-offset: 3px; }
+code { font: 13.5px "Geist Mono", monospace; background:#eceef2; padding: 1px 5px; border-radius: 4px; }
+table { width: 100%; margin: 12px 0 20px; border-collapse: collapse; font-size: 14.5px; display: block; overflow-x: auto; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #e2e5ea; text-align: left; vertical-align: top; }
+th { font: 500 12.5px "Geist Mono", monospace; color:#6b7280; }
+</style></head><body><main><a class="back" href="/redesign/">← All directions</a>
+<h1>Laplace Research: redesign directions</h1>
+<p>Status: <strong>for review</strong>. Nothing on this branch changes the live site. Prototypes live under <a href="/redesign/"><code>/redesign/</code></a>, are marked <code>noindex, nofollow</code>, and link to the existing pages for everything past the homepage.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Review hub</td>
+<td><a href="/redesign/"><code>/redesign/</code></a></td>
+</tr>
+<tr>
+<td>Prototype 1, The Frontier Corporation</td>
+<td><a href="/redesign/frontier/"><code>/redesign/frontier/</code></a></td>
+</tr>
+<tr>
+<td>Prototype 2, The Computational Atelier</td>
+<td><a href="/redesign/atelier/"><code>/redesign/atelier/</code></a></td>
+</tr>
+<tr>
+<td>Prototype 3, The Intelligence Engine</td>
+<td><a href="/redesign/engine/"><code>/redesign/engine/</code></a></td>
+</tr>
+<tr>
+<td>Screenshots</td>
+<td><a href="/redesign/shots/"><code>/redesign/shots/</code></a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation in one line:</strong> build the site on Frontier's shell (black stage, cinematic scale, systems as engineered products). Draw every image with Atelier's procedural mathematics, and prove every claim with Engine's instruments (live console, registry, charts with baselines drawn in). Section 5 explains why.</p>
+<hr />
+<h2>1. Reference research</h2>
+<h3>Method</h3>
+<p>All 40 sites (13 primary, 27 secondary) were opened in Chromium at 1440 × 900 and at 390 × 844 with a mobile user agent. For each site we captured the first viewport, a full-page scroll and the mobile first viewport. We also read computed styles for the first <code>h1</code>/<code>h2</code>, buttons, background colours and navigation, and counted <code>canvas</code>, WebGL contexts, <code>video</code> and <code>svg</code>. Mistral and SpaceX Superintelligence were reviewed earlier in this project.</p>
+<p>Capture caveats: headless Chromium has no GPU. Active Theory therefore served "Your browser is not supported", and Anduril and Future Deluxe rendered as black video stages. Most sites showed cookie banners. That is a finding in itself: <strong>every computational graphic needs a designed fallback</strong>, because some visitors get exactly this view.</p>
+<h3>Measured type and media (first <code>h1</code>, desktop)</h3>
+<table>
+<thead>
+<tr>
+<th>Site</th>
+<th>Display face</th>
+<th>Size / weight / tracking</th>
+<th>Media on page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear</td>
+<td>Inter Variable</td>
+<td>64px / 510 / −1.4px</td>
+<td>product UI rendered in HTML</td>
+</tr>
+<tr>
+<td>Black Forest Labs</td>
+<td>Instrument Sans</td>
+<td>90px / 500 / −4.5px</td>
+<td>4 videos</td>
+</tr>
+<tr>
+<td>Varda</td>
+<td>MT Everyday Sans</td>
+<td>107px / 700 / −3.2px</td>
+<td>relief-map imagery, no video</td>
+</tr>
+<tr>
+<td>Impulse Space</td>
+<td>ABC Monument Grotesk</td>
+<td>40px / 500 / −0.8px</td>
+<td>6 canvases (WebGL), 3 videos</td>
+</tr>
+<tr>
+<td>Isomorphic Labs</td>
+<td>Söhne Extraleicht</td>
+<td>38px / 200 / −0.76px</td>
+<td>2 videos, dithered 3D renders</td>
+</tr>
+<tr>
+<td>World Labs</td>
+<td>Gilda Display (serif)</td>
+<td>80px / 400 / −4px</td>
+<td>WebGL canvas</td>
+</tr>
+<tr>
+<td>Liquid AI</td>
+<td>Iowan Old Style (serif)</td>
+<td>60px / 400 / −3px</td>
+<td>WebGL canvas</td>
+</tr>
+<tr>
+<td>Exa</td>
+<td>Martina Plantijn (serif)</td>
+<td>56px / 400 / −0.56px</td>
+<td>3 canvases</td>
+</tr>
+<tr>
+<td>Modal</td>
+<td>ABC Diatype</td>
+<td>60px / 500 / −0.6px</td>
+<td>14 canvases (WebGL)</td>
+</tr>
+<tr>
+<td>Baseten</td>
+<td>Beausite</td>
+<td>104px / 400 / −3.1px</td>
+<td>WebGL isometric illustration</td>
+</tr>
+<tr>
+<td>Astroforge</td>
+<td>Space Mono, uppercase</td>
+<td>88px / 400 / −4.4px</td>
+<td>photographic</td>
+</tr>
+<tr>
+<td>General Intuition</td>
+<td>Alpha Lyrae</td>
+<td>24px body-scale headline</td>
+<td>6 canvases (WebGL), 6 videos</td>
+</tr>
+<tr>
+<td>Kyutai</td>
+<td>system mono, green</td>
+<td>—</td>
+<td>11 canvases (ASCII/point renders of each demo)</td>
+</tr>
+</tbody>
+</table>
+<p>Takeaways: the frontier-technology register is <strong>one confident grotesk at very large sizes with negative tracking</strong>, paired with a mono for labels. Serif display (World Labs, Liquid, Exa) reads as "research lab", which is the register Laplace is leaving. Inter, already self-hosted, sits comfortably at that register (Linear uses it), so no new font licence is needed.</p>
+<h3>Pattern catalogue</h3>
+<p>Each pattern names where it was seen and what Laplace should take from it.</p>
+<p><strong>Hero and mission</strong>
+- <em>Statement over a generated world</em> (General Intuition, Epochal "Simulate the past. Predict the future.", World Labs): a short mission line sits on a computational scene rather than on a photo. → Laplace's scene should be its own mathematics: a calibration surface, branching trajectories, an attractor. Never stock.
+- <em>Product as the hero object</em> (Impulse, Vast "Haven-1", BFL "FLUX 3", Relativity "Terran R"): one named system fills the first screen. → Lead with <em>a system</em> (Oracle) or with <em>the Laplace idea</em>, not with a publication list.
+- <em>Two-line positioning with a scientific claim</em> (Lila "Scientific Superintelligence", Isomorphic "Solve all disease", Periodic "Accelerate science"). → "Predictive intelligence" is the category Laplace can own.</p>
+<p><strong>Navigation</strong>
+- <em>Products in the nav</em> (Impulse: HELIOS, MIRA, RIDESHARE; Anduril: product lines; Vast: Haven-1, Haven-2). → Model families can be first-class navigation once there are pages for each.
+- <em>Mono, uppercase, wide-tracked nav</em> (Impulse, Saronic, Astroforge) signals engineering. <em>Plain sentence-case nav</em> (Linear, Modal) signals software. → Frontier uses the former, Engine the latter.
+- <em>Index-like nav</em> (Oxman: Mission, Company, Work; Field). → Atelier's roman-numeral index.</p>
+<p><strong>Presenting systems</strong>
+- <em>Spec-sheet panels</em> (Vast, Varda W-Series, Astranis): a name, a short mission line, then a grid of measured attributes. → Each model family as an engineered system with its own colour and glyph (Frontier).
+- <em>Demo tiles that are themselves renders</em> (Kyutai: MIRA, Moshi, Unmute each drawn as a live point/ASCII render). → Each family gets a procedural glyph that <em>is</em> the idea (Oracle's stepping posterior, Signet's lattice with a refused node).
+- <em>Registry or catalogue</em> (BFL "One model, multiple modalities"; Liquid; Baseten). → Engine's 15-row registry with repository IDs and a copy button.</p>
+<p><strong>Proof and evidence</strong>
+- <em>Real numbers with units and baselines</em> (Quantinuum "World-Record Accuracy", IBM Quantum "100k samples per second"). → Laplace's equivalent is a measured, held-out number <em>with its baseline drawn in</em>, including when the baseline wins (Oracle).
+- <em>Code as the primary illustration</em> (Modal, Browserbase, Exa). → A real quickstart (the Signet-4B snippet from the release).
+- <em>Live interactive demo above the fold</em> (Exa search box, Lila prompt, Linear app UI). → The Playground's Oracle case as a live console.</p>
+<p><strong>Imagery and visual language</strong>
+- <em>Dithered or point-cloud renders</em> (Isomorphic, General Intuition, Kyutai, Modal): computation made visible without glossy 3D. → Point and line densities drawn from probability.
+- <em>Field-like generative backgrounds</em> (Varda's relief maps, Epochal's volumetric glow, Field's living systems, Universal Everything's motion). → Atelier's attractor and Frontier's trajectory field.
+- <em>Restraint with colour</em> (Impulse black/white, Relativity black, Linear graphite): one signal colour. → Laplace orange <code>#eb6834</code> as the single signal; navy stays institutional.</p>
+<p><strong>Motion</strong>
+- Slow, continuous, physical motion (Impulse, Field) reads as confident; scroll-jacking and parallax stacks (several secondary sites) read as template. → Motion only where it carries meaning: trajectories drift, the attractor breathes, a posterior bar moves when evidence arrives. Everything stops under <code>prefers-reduced-motion</code>.</p>
+<p><strong>Footer and institution</strong>
+- Dense multi-column footers with legal entity and addresses (Vast, Saronic, BFL). → Keep Laplace's legal entity (Asterion Laboratories, Inc.), SF &amp; NYC, legal links, NVIDIA Inception membership and disclaimer.</p>
+<p><strong>Patterns to avoid</strong>
+- Purple-to-pink AI gradients, glassmorphism cards, rounded-everything SaaS grids, logo walls of unverified customers, stock "scientist at a screen" photography, and full-screen cookie walls over the hero.</p>
+<hr />
+<h2>2. Audit of the current site</h2>
+<h3>What makes it read as editorial</h3>
+<ol>
+<li><strong>Newsreader serif display type</strong> on every heading (two weights of Newsreader preload, 132 KB and 147 KB) and journal-style hierarchy.</li>
+<li><strong>A fixed left rail</strong> with a stacked text nav, legal small print and a dither strip, like a journal's table of contents.</li>
+<li><strong>The homepage leads with a publication feed</strong> ("New work", three post rows). The mission is one paragraph above three photo tiles.</li>
+<li><strong>Stock photography as identity</strong>: the Milky Way (Oracle), a wood-panelled library (Signet), ocean swells (Conviction), desert dunes (Tarot-Draw), concrete architecture (ConvictionBench). None of it is derived from Laplace's work.</li>
+<li><strong>Magazine article furniture</strong>: "Back to Research" white cards overlaid on photos, read-time labels, dek and byline blocks, numbered "§" sections, pull quotes.</li>
+<li><strong>Model families presented as articles</strong>, not as systems. Spec data exists (models page cards are excellent) but sits behind the article framing.</li>
+</ol>
+<h3>What is already strong, and must be preserved</h3>
+<ul>
+<li>The models page data model: weights, exact repository ID, metric, delta against base and run date for every one of 15 models.</li>
+<li>An unusually honest evidence culture: the Oracle prior-only baseline beating every model, the thinking-mode regression, "Schematic, not model output" captions.</li>
+<li>The Playground's Oracle case: the best interactive explanation on the site.</li>
+<li>The agenda's status vocabulary (Published / Ambition / Open question / Not yet published).</li>
+<li>Accessibility work: skip links, focus rings, reduced motion, <code>accessibility/</code> statement.</li>
+</ul>
+<h3>Preservation checklist (applies to every phase)</h3>
+<ul>
+<li><strong>URLs</strong>: every current path stays (<code>/</code>, <code>/about/</code>, <code>/accessibility/</code>, <code>/agenda/</code>, <code>/brand/</code>, <code>/collaborate/</code>, <code>/convictionbench/</code>, <code>/licenses/</code>, <code>/models/</code>, <code>/oracle/</code>, <code>/oracle/system-card/</code>, <code>/oracle/system-card/v1.0/</code>, <code>/playground/</code>, <code>/playground/oracle/</code>, <code>/privacy/</code>, <code>/research/</code>, <code>/research/thinking-and-forged-records/</code>, <code>/safety/</code>, <code>/signet/</code>, <code>/tarot-draw/</code>, <code>/terms/</code>, <code>/404.html</code>, <code>/feed.xml</code>, <code>/sitemap.xml</code>, <code>/llms.txt</code>).</li>
+<li><strong>SEO</strong>: titles, descriptions, canonical URLs, Open Graph and Twitter cards, JSON-LD Organization graph, Atom feed, sitemap.</li>
+<li><strong>Affiliations</strong>: NVIDIA Inception membership blocks are generated by <code>tools/memberships.py</code> between <code>&lt;!-- membership:… --&gt;</code> markers; <code>python3 tools/memberships.py --check</code> must pass.</li>
+<li><strong>Content</strong>: release articles, system cards (Quarto exports, unchanged), safety document, licence classifications, legal pages: copy unchanged, restyled only.</li>
+</ul>
+<hr />
+<h2>3. The three prototypes</h2>
+<p>All three share the same content, sourced from published pages, and the same structure the brief asked for: mission hero, model families, an interactive demonstration, research programs, selected results, open-source ecosystem, collaboration, latest announcements and an institutional footer. They differ in register.</p>
+<h3>Prototype 1: The Frontier Corporation (<a href="/redesign/frontier/"><code>/redesign/frontier/</code></a>)</h3>
+<ul>
+<li><strong>Register:</strong> cinematic, engineering-oriented, institutional. References: Impulse, Vast, Varda, Relativity, Anduril, SpaceX.</li>
+<li><strong>Hero:</strong> a full-viewport WebGL field of ~520 trajectories. Several histories converge on a noisy present (orange point) and fan out into possible futures, the most probable drawn brightest. It is the agenda's "inference across time" diagram turned into a living scene, captioned "Schematic, not model output." The pointer tilts the future cone.</li>
+<li><strong>Systems:</strong> Oracle, Signet, Conviction/ConvictionBench and Tarot-Draw as SYS-01…04 spec sheets, each with its own colour and procedural glyph, a release status and date, four measured attributes and licence.</li>
+<li><strong>Demonstration:</strong> the Playground's one-sensor/two-displays case with the exact posterior, a wiring toggle and the recorded Oracle Aquila response (90.5% vs the exact 80%).</li>
+<li><strong>Type and colour:</strong> Inter 500 at up to 132px with −4.5% tracking; Geist Mono uppercase labels; black <code>#050506</code>, bone <code>#ebe7df</code>, one signal <code>#eb6834</code>.</li>
+<li><strong>Strengths:</strong> reads instantly as a frontier technology company; scales to product pages; the trajectory field is ownable.</li>
+<li><strong>Risks:</strong> dark-only can feel heavy for long reading; needs restraint so it does not tip into aerospace pastiche.</li>
+</ul>
+<h3>Prototype 2: The Computational Atelier (<a href="/redesign/atelier/"><code>/redesign/atelier/</code></a>)</h3>
+<ul>
+<li><strong>Register:</strong> experimental, research-driven, expressive. References: Oxman, Field, Active Theory, Universal Everything, Isomorphic, Kyutai.</li>
+<li><strong>Hero:</strong> a live Peter de Jong attractor, millions of iterations accumulated into a density buffer and tone-mapped through a navy → cyan → warm ramp. Parameters drift slowly and respond to the pointer; the current parameters print live in the plate caption.</li>
+<li><strong>Specimens:</strong> the four families as numbered generative plates in an asymmetric grid.</li>
+<li><strong>Experiment:</strong> <em>Laplace's rule of succession</em>. Add successes and failures and watch the Beta posterior sharpen. Then "paste a copy" and see that a duplicated observation must not move the belief. It ties the company's namesake to the exact failure mode Signet and Oracle study.</li>
+<li><strong>Evidence:</strong> a before/after dumbbell chart of four held-out metrics (base values derived from the published deltas).</li>
+<li><strong>Type and colour:</strong> Inter 200–300 at up to 200px, italic for rhythm; midnight <code>#070a16</code> with spectral accents.</li>
+<li><strong>Strengths:</strong> the most distinctive and ownable imagery; makes the mathematics beautiful.</li>
+<li><strong>Risks:</strong> thin display type and asymmetric layout are harder to scale to dense pages; can drift towards "art studio" over "company".</li>
+</ul>
+<h3>Prototype 3: The Intelligence Engine (<a href="/redesign/engine/"><code>/redesign/engine/</code></a>)</h3>
+<ul>
+<li><strong>Register:</strong> technical, interactive, developer-oriented. References: Linear, Modal, Exa, Baseten, Browserbase, Hiverge.</li>
+<li><strong>Hero:</strong> a light blueprint grid, a direct headline ("Forecasting models you can run, inspect and check.") and the same Oracle case rendered as a live console.</li>
+<li><strong>Quickstart:</strong> the real Signet-4B loading snippet from the release, with copy.</li>
+<li><strong>Registry:</strong> all 15 models in one filterable, horizontally scrollable table: base, method, headline metric, licence, release date and a copyable Hugging Face repository ID.</li>
+<li><strong>Results:</strong> three SVG charts drawn from published numbers. The Oracle chart draws the prior-only baseline <em>above</em> every model.</li>
+<li><strong>Type and colour:</strong> Inter 600 with tight tracking, Geist Mono for every value; <code>#f5f6f8</code> canvas, white panels, navy primary.</li>
+<li><strong>Strengths:</strong> the most useful page for researchers and engineers; turns Laplace's evidence culture into the brand.</li>
+<li><strong>Risks:</strong> closest to existing developer-tool templates; least emotional.</li>
+</ul>
+<hr />
+<h2>4. Visual language: proprietary graphics</h2>
+<p>Every image on the redesigned site is computed from the ideas Laplace works on. Nothing is photographed or stock.</p>
+<table>
+<thead>
+<tr>
+<th>Concept from the brief</th>
+<th>Graphic</th>
+<th>Where it appears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Branching future trajectories, temporal uncertainty</td>
+<td>Trajectory field: histories → present → futures, density by probability</td>
+<td>Frontier hero; proposed site-wide hero for <code>/agenda/</code></td>
+</tr>
+<tr>
+<td>Mathematical attractors, dynamical systems, phase space</td>
+<td>de Jong attractor density</td>
+<td>Atelier hero; proposed for <code>/research/</code> index and <code>/about/</code></td>
+</tr>
+<tr>
+<td>Bayesian belief updating</td>
+<td>Stepping posterior (Oracle glyph); Beta posterior (rule of succession); posterior meter</td>
+<td>Oracle identity; demos</td>
+</tr>
+<tr>
+<td>Calibration curves, probability distributions</td>
+<td>Bootstrap reliability curves around the diagonal with a forecast histogram</td>
+<td>Tarot-Draw identity; charts</td>
+</tr>
+<tr>
+<td>Information geometry, provenance</td>
+<td>Lattice of trusted channels with a refused node</td>
+<td>Signet identity</td>
+</tr>
+<tr>
+<td>Belief under pressure, bifurcation</td>
+<td>Logistic-map bifurcation diagram</td>
+<td>Conviction / ConvictionBench identity</td>
+</tr>
+<tr>
+<td>Synthetic environments</td>
+<td>Oracle's sensor worlds as diagrams</td>
+<td>Playground and Oracle pages</td>
+</tr>
+</tbody>
+</table>
+<p>Implementation: <code>redesign/shared/glyphs.js</code> draws the four family glyphs on 2D canvas with a deterministic PRNG, so every render is identical. The Frontier hero is a single WebGL draw call of line segments computed in the vertex shader, with an equivalent 2D-canvas fallback. Three.js was not needed: the graphics are 2D fields, and a ~150 KB dependency would cost more than these hand-written shaders.</p>
+<hr />
+<h2>5. Recommendation</h2>
+<p><strong>Adopt a hybrid: "Frontier shell, Atelier mathematics, Engine proof."</strong></p>
+<ol>
+<li><strong>Shell from Frontier.</strong> The black stage, large confident Inter, mono labels and one signal colour carry the institutional credibility, engineering sophistication and commercial seriousness the brief asks for. They separate Laplace most clearly from both academic journals and generic AI startups. Model families as SYS-numbered spec sheets make each one feel like an engineered system.</li>
+<li><strong>Imagery from Atelier.</strong> The attractor and the family glyphs give Laplace a visual language nobody else can use, because it is derived from its own research. Use it for heroes, family identities and section breaks, not as decoration.</li>
+<li><strong>Proof from Engine.</strong> The registry, the live console, the quickstart and charts with baselines drawn in turn Laplace's evidence culture into the brand. Use the Engine's light theme for dense, task-oriented pages: models, licenses, system cards, legal.</li>
+</ol>
+<p>Why not a single prototype as-is: Frontier alone underuses the mathematics; Atelier alone is hard to scale to dense pages and reads less like a company; Engine alone looks like many developer-tool sites. The hybrid keeps one dark, cinematic register for storytelling pages and one light, precise register for reference pages, with the same type, tokens and imagery in both.</p>
+<hr />
+<h2>6. Proposed design system</h2>
+<h3>Typography</h3>
+<ul>
+<li><strong>Inter</strong> (self-hosted variable, <code>opsz</code> + <code>wght</code>) for everything; <strong>Geist Mono</strong> for labels, values, code and metadata. Newsreader retires, saving ~280 KB of preloaded fonts.</li>
+<li>Scale (desktop → mobile, <code>clamp()</code>):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Size</th>
+<th>Weight</th>
+<th>Tracking</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>display</td>
+<td>132 → 48px</td>
+<td>500</td>
+<td>−0.045em</td>
+<td>One per page, hero</td>
+</tr>
+<tr>
+<td>h1</td>
+<td>76 → 40px</td>
+<td>500–600</td>
+<td>−0.04em</td>
+<td>Page titles</td>
+</tr>
+<tr>
+<td>h2</td>
+<td>54 → 30px</td>
+<td>500</td>
+<td>−0.035em</td>
+<td>Section statements</td>
+</tr>
+<tr>
+<td>h3</td>
+<td>32 → 22px</td>
+<td>500</td>
+<td>−0.02em</td>
+<td>Systems, cards</td>
+</tr>
+<tr>
+<td>body-l</td>
+<td>19 → 16px</td>
+<td>400</td>
+<td>0</td>
+<td>Ledes</td>
+</tr>
+<tr>
+<td>body</td>
+<td>16px</td>
+<td>400</td>
+<td>0</td>
+<td>Prose (articles keep a 68ch measure)</td>
+</tr>
+<tr>
+<td>label</td>
+<td>11–12px mono</td>
+<td>500</td>
+<td>+0.1em uppercase (dark) / 0 (light)</td>
+<td>Eyebrows, specs</td>
+</tr>
+<tr>
+<td>value</td>
+<td>mono, tabular figures</td>
+<td>500</td>
+<td>−0.02em</td>
+<td>Metrics</td>
+</tr>
+</tbody>
+</table>
+<h3>Colour</h3>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Dark (story)</th>
+<th>Light (reference)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--bg</code></td>
+<td><code>#050506</code></td>
+<td><code>#f5f6f8</code></td>
+</tr>
+<tr>
+<td><code>--surface</code></td>
+<td><code>#0c0d10</code></td>
+<td><code>#ffffff</code></td>
+</tr>
+<tr>
+<td><code>--ink</code></td>
+<td><code>#ebe7df</code></td>
+<td><code>#0b0e14</code></td>
+</tr>
+<tr>
+<td><code>--ink-2</code></td>
+<td>64% ink</td>
+<td><code>#3d4350</code></td>
+</tr>
+<tr>
+<td><code>--line</code></td>
+<td>12% ink</td>
+<td><code>#e2e5ea</code></td>
+</tr>
+<tr>
+<td><code>--signal</code></td>
+<td><code>#eb6834</code></td>
+<td><code>#eb6834</code></td>
+</tr>
+<tr>
+<td><code>--institution</code></td>
+<td><code>#02338a</code> (logo, links on light)</td>
+<td><code>#02338a</code></td>
+</tr>
+</tbody>
+</table>
+<p>Family colours, used only for that family's glyph, status and accents:
+- <strong>Oracle:</strong> amber <code>#f0a64a</code>
+- <strong>Signet:</strong> verdigris <code>#3cc4a0</code>
+- <strong>Conviction:</strong> ember <code>#ff6a3d</code>
+- <strong>Tarot-Draw:</strong> violet <code>#8d7bff</code></p>
+<p>On light backgrounds they darken to <code>#d98a1c</code>, <code>#16a37f</code>, <code>#e4572e</code> and <code>#6a58f0</code> to keep 3:1 contrast for non-text graphics.</p>
+<h3>Spacing and grid</h3>
+<ul>
+<li><strong>Gutter:</strong> <code>clamp(20px, 4vw, 56px)</code>.</li>
+<li><strong>Column:</strong> max width 1440px for story pages, 1320px for reference pages.</li>
+<li><strong>Rhythm:</strong> sections are separated by <code>clamp(80px, 11vw, 160px)</code>.</li>
+<li><strong>Grid:</strong> 12 columns. Hairline rules (1px, 12% ink) organise space instead of card shadows.</li>
+<li><strong>Radii:</strong> 0 on dark pages, 6–10px on light pages.</li>
+</ul>
+<h3>Components</h3>
+<ul>
+<li><strong>Shell:</strong> bar (transparent → solid on scroll; mobile menu with Escape and focus return), footer with legal entity, membership and disclaimer.</li>
+<li><strong>Buttons:</strong> primary (filled), secondary (outline), text link with arrow.</li>
+<li><strong>System:</strong> a spec-sheet panel (glyph, code, status, name, one-line question, 4 measured attributes, links).</li>
+<li><strong>Registry:</strong> a table with filters, copyable IDs and a source note.</li>
+<li><strong>Evidence:</strong> a chart with the baseline drawn in, a result figure (number, caption with split and n), and a status tag (Published / Research preview / Not yet published).</li>
+<li><strong>Demo:</strong> console or experiment with an "exact calculation" label.</li>
+</ul>
+<h3>Motion</h3>
+<ul>
+<li><strong>Purpose:</strong> only to show change in belief, time or flow. No parallax, no scroll-jacking, no entrance animations on text.</li>
+<li><strong>Easing:</strong> <code>cubic-bezier(.2,.8,.2,1)</code>. Durations are 150ms for UI and 450–500ms for value changes. Ambient graphics run at under 0.1 Hz.</li>
+<li><strong>Animation loops</strong> pause when off-screen (<code>IntersectionObserver</code>) and when the tab is hidden.</li>
+<li><strong>Reduced motion:</strong> each graphic draws one still frame.</li>
+</ul>
+<h3>Content rules</h3>
+<ul>
+<li>Every number carries its split, n or baseline within one line of it.</li>
+<li>Status is explicit: <strong>Released</strong> (weights public), <strong>Research preview</strong> (a replay or demo, e.g. the Playground), <strong>Not yet published</strong> (agenda directions without public work). No partnerships, customers, commercial availability or benchmarks beyond what releases state.</li>
+</ul>
+<hr />
+<h2>7. Accessibility</h2>
+<ul>
+<li><strong>Skip links, landmarks and focus:</strong> every prototype has a skip link and landmark structure, with visible <code>:focus-visible</code> rings on all interactive elements.</li>
+<li><strong>Mobile menu:</strong> sets <code>aria-expanded</code>, closes on Escape and returns focus.</li>
+<li><strong>Decorative canvases</strong> are <code>aria-hidden</code>. The meaning they carry is restated in text (captions, spec rows). Charts are SVG with <code>role="img"</code> plus <code>&lt;title&gt;</code>/<code>&lt;desc&gt;</code> or <code>aria-label</code> holding the actual values.</li>
+<li><strong>Demos:</strong> they are real buttons and radio groups, and results announce through <code>aria-live</code> regions. Disabled states prevent impossible sequences.</li>
+<li><strong>Registry table:</strong> proper <code>&lt;th scope&gt;</code>, with a focusable, labelled scroll region on narrow screens.</li>
+<li><strong>Reduced motion:</strong> <code>prefers-reduced-motion</code> stops all animation loops; each graphic renders a single still frame.</li>
+<li><strong>Contrast:</strong> body text on dark is at least 4.5:1 (<code>#ebe7df</code> on <code>#050506</code> is about 16:1), and muted text is kept for labels at 11px+ mono. This needs a full axe and contrast pass before rollout, especially the 42–46% muted labels on dark.</li>
+<li><strong>No-JS:</strong> content, links and the registry are static HTML. Only the graphics and demos need JavaScript, and the demos' explanatory text stands on its own.</li>
+</ul>
+<h2>8. Performance</h2>
+<ul>
+<li><strong>Weight:</strong> each prototype's HTML, CSS and JS gzips to about 15–16 KB, with no frameworks and no third-party requests. Fonts are the two existing self-hosted files (Inter 73 KB, Geist Mono 23 KB); retiring Newsreader removes 279 KB.</li>
+<li><strong>Graphics:</strong></li>
+<li>Frontier: one WebGL draw call, about 145k vertices; device pixel ratio capped at 1.5 for the hero and 2 for glyphs.</li>
+<li>Atelier: the attractor renders at half resolution into an <code>ImageData</code> buffer, at 160k iterations per frame.</li>
+<li>All loops pause off-screen and when the tab is hidden.</li>
+<li><strong>Fallbacks:</strong> WebGL falls back to a 2D-canvas still and then to a CSS gradient, so the hero works in the headless/GPU-less case seen on Active Theory.</li>
+<li><strong>Targets for rollout:</strong> LCP under 1.8s on a mid-range phone (text-first heroes help), CLS 0 (all media sized), and total JS under 25 KB gzip per page excluding the Playground.</li>
+</ul>
+<hr />
+<h2>9. Rollout plan for the remaining pages</h2>
+<p><strong>Phase 0: decide (this review).</strong>
+1. Pick the direction or hybrid.
+2. Confirm the system codes and family colours.
+3. Confirm whether "Predictive intelligence" is the category line.</p>
+<p><strong>Phase 1: foundation (about 1 session).</strong>
+1. Replace <code>site.css</code> tokens and shell with the design system, keeping all class hooks the article and model pages use.
+2. Retire Newsreader.
+3. Move <code>glyphs.js</code> and <code>lab.js</code> to <code>/assets/js/</code>.
+4. Ship the homepage.
+5. Validate with <code>tools/memberships.py --check</code>, an HTML link check and Lighthouse.</p>
+<p><strong>Phase 2: systems (about 1 session).</strong>
+- <code>/models/</code> becomes the Engine registry plus family spec sheets.
+- <code>/oracle/</code>, <code>/signet/</code>, <code>/convictionbench/</code> and <code>/tarot-draw/</code> get a system header in their family colour and glyph, replacing the stock photos. The article body keeps its readable measure.</p>
+<p><strong>Phase 3: research and programs.</strong>
+- <code>/research/</code> becomes an index with filters and generated thumbnails.
+- <code>/agenda/</code> gets the trajectory field as its hero and the status vocabulary unchanged.
+- <code>/playground/</code> and <code>/playground/oracle/</code> get the console styling.</p>
+<p><strong>Phase 4: institution.</strong>
+- <code>/about/</code>, <code>/collaborate/</code>, <code>/safety/</code> (keeps its own document layout, restyled) and <code>/brand/</code> (updated with the new system).
+- Legal pages (<code>/privacy/</code>, <code>/terms/</code>, <code>/licenses/</code>, <code>/accessibility/</code>) and <code>404.html</code> move to the light reference theme.</p>
+<p><strong>Phase 5: assets.</strong>
+- Regenerate Open Graph and social images with the new visual language. <code>tools/og/</code> and <code>social/</code> are untouched until then, so link previews do not change mid-rollout.
+- System-card Quarto exports stay as-is.</p>
+<p>Each phase ships behind review on its own branch with desktop and mobile screenshots, and nothing reaches production before approval.</p>
+<hr />
+<h2>10. Claims ledger</h2>
+<p>Every figure in the prototypes, with its source:</p>
+<ul>
+<li><strong>15 open-weight models, 4 families:</strong> <code>/models/</code>.</li>
+<li><strong>Oracle:</strong></li>
+<li>Six adapters on Inkling 2 Mini, LoRA r16, Apache-2.0, released 2026-12-01.</li>
+<li>Held-out rewards: Lyra −0.24938, Vega −0.23291, Aquila −0.26338, Altair −0.23034, Cygnus −0.25811, Deneb −0.26787.</li>
+<li>Prior-only baseline −0.21697, above every model.</li>
+<li>Sources: <code>/models/</code>, <code>/research/</code>.</li>
+<li><strong>Signet:</strong></li>
+<li>Signet-9B 97.8% / 97.9%, Signet-4B 98.5% / 98.1%, Signet-2B 79.6% / 86.3% (held-out accuracy / forged-record resistance).</li>
+<li>Base values derived from the published deltas: 4B accuracy 60.6%, forged resistance 12.8%.</li>
+<li>Apache-2.0, released 2026-11-24.</li>
+<li>Sources: <code>/models/</code>, <code>/signet/</code>.</li>
+<li><strong>Conviction:</strong></li>
+<li>Anchor 58.0% / 53.1%, Vector 64.4% / 31.5%, Meridian 56.0% / 57.8%.</li>
+<li>Base Qwen3-1.7B 42.4% / 34.0%.</li>
+<li>Released 2026-11-10; ConvictionBench published 2026-11-19 with 26,478 episodes.</li>
+<li>Sources: <code>/models/</code>, <code>/research/</code>.</li>
+<li><strong>Tarot-Draw:</strong></li>
+<li>Dev Brier 1.7B 0.1803, 4B 0.1684, 8B 0.1674 (n = 3,000).</li>
+<li>81,870 questions, CC BY-NC 4.0.</li>
+<li>Source: <code>/models/</code>.</li>
+<li><strong>Thinking mode:</strong> +10 to 34 points accuracy, and every model worse at rejecting a pasted record. Source: <code>/</code>, <code>/research/</code>.</li>
+<li><strong>Playground:</strong></li>
+<li>Sensors are 80% accurate, prior 50%.</li>
+<li>Exact posterior 80% after A, 80% after A and B with copied wiring, 94.1% with independent sensors.</li>
+<li>Oracle Aquila recorded 90.5% in the fixed-history test.</li>
+<li>Source: <code>/playground/oracle/</code>.</li>
+<li><strong>Research directions and statuses:</strong> <code>/agenda/</code>.</li>
+<li><strong>Collaboration pathways:</strong> <code>/collaborate/</code>.</li>
+<li><strong>Legal entity:</strong> <code>/privacy/</code>.</li>
+<li><strong>NVIDIA Inception:</strong> <code>assets/affiliations/memberships.json</code>.</li>
+</ul>
+<h2>11. Open decisions</h2>
+<ol>
+<li><strong>Category line.</strong> Does "predictive intelligence" replace "calibrated forecasting" as the top-line category, or sit beside it?</li>
+<li><strong>Model pages.</strong> Should model families get their own top-level URLs (e.g. <code>/systems/oracle/</code>)? The plan above keeps current URLs.</li>
+<li><strong>Signal colour.</strong> Laplace orange stays the signal colour; the alternative is navy-only with orange retired.</li>
+<li><strong>Default theme.</strong> Should the light reference theme be offered as a user-selectable alternative on story pages?</li>
+</ol>
+</main></body></html>

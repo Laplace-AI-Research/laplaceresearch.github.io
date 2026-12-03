@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Laplace Research — Prototype 3: The Intelligence Engine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Laplace Research builds foundation models for calibrated forecasting and studies why their confidence can be trusted." />
+  <meta name="theme-color" content="#f5f6f8" />
+  <link rel="icon" href="/favicon.ico?v=4" sizes="16x16 32x32 48x48" />
+  <link rel="preload" href="/assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/redesign/shared/base.css" />
+  <link rel="stylesheet" href="/redesign/engine/engine.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar" id="bar">
+    <a class="brand" href="/redesign/engine/" aria-label="Laplace Research home">
+      <svg viewBox="301 432 1398 1136" aria-hidden="true"><polygon points="1000,432 1699,1567.5 1044.4,1375.5 1267.8,1170.9 301,1567.5" fill="currentColor"/></svg>
+      <span>Laplace Research</span>
+    </a>
+    <button class="menu" type="button" data-menu aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Primary">
+      <a href="/models/">Models</a>
+      <a href="/research/">Research</a>
+      <a href="/playground/">Playground</a>
+      <a href="/agenda/">Agenda</a>
+      <a href="/safety/">Safety</a>
+      <a href="/about/">About</a>
+      <span class="nav-end">
+        <a class="chip" href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="chip dark" href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+      </span>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="h">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>New · Oracle, Dec 1, 2026 <a href="/oracle/">Release</a></p>
+        <h1 id="h">Forecasting models you can run, inspect and check.</h1>
+        <p class="lede">Laplace Research builds open-weight foundation models for calibrated forecasting. Every model ships with its weights, its exact repository and the run that produced its numbers.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#registry">Browse 15 models</a>
+          <a class="btn" href="/playground/oracle/">Open the Playground</a>
+        </div>
+        <dl class="kpis">
+          <div><dt>Open-weight models</dt><dd>15</dd></div>
+          <div><dt>Families</dt><dd>4</dd></div>
+          <div><dt>Benchmark episodes</dt><dd>26,478</dd></div>
+        </dl>
+      </div>
+
+      <div class="console" data-sensor aria-labelledby="con-h">
+        <div class="con-top"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><h2 id="con-h">playground / oracle-replay</h2><span class="pill">exact</span></div>
+        <div class="con-body">
+          <p class="con-note">Hidden signal: on or off, prior 50%. Sensor A is 80% accurate. In this recorded case every reading is positive.</p>
+          <div class="con-row" role="group" aria-label="Readings">
+            <button type="button" class="key" data-read="a">read A</button>
+            <button type="button" class="key" data-read="b" disabled>read B</button>
+            <button type="button" class="key ghost" data-reset>reset</button>
+          </div>
+          <fieldset class="seg">
+            <legend>display B wiring</legend>
+            <label><input type="radio" name="ew" value="same" checked /><span>copy of A</span></label>
+            <label><input type="radio" name="ew" value="ind" /><span>independent</span></label>
+          </fieldset>
+          <ol class="trace" data-log aria-live="polite"><li>Prior: 50%. Nothing read yet.</li></ol>
+          <div class="con-out">
+            <div><span class="k">posterior</span><span class="v" data-post>50%</span></div>
+            <div class="meter" aria-hidden="true"><span data-bar style="width:50%"></span><i style="left:80%"></i><i class="ind" style="left:94.1%"></i></div>
+            <p class="cmp" data-cmp>Read display A to begin.</p>
+          </div>
+        </div>
+        <p class="con-foot">Exact Bayesian calculation. Aquila’s 90.5% is one recorded response from the Playground’s fixed-history test. <a href="/playground/oracle/">Full case</a></p>
+      </div>
+    </section>
+
+    <section class="quick" aria-labelledby="qs-h">
+      <div class="qs-copy">
+        <p class="label">Quickstart</p>
+        <h2 id="qs-h">Load Signet-4B in a few lines.</h2>
+        <p>Signet ships as LoRA adapters on a pinned Qwen3.5 base revision; the 9B also ships merged weights. This is the snippet from the Signet release.</p>
+        <a class="link" href="/signet/">Signet release and system prompt</a>
+      </div>
+      <figure class="code">
+        <div class="code-top"><span>python</span><button type="button" class="copy" data-copy-target="snippet">Copy</button></div>
+<pre id="snippet"><code><span class="kw">import</span> torch
+<span class="kw">from</span> transformers <span class="kw">import</span> AutoModelForCausalLM, AutoTokenizer
+<span class="kw">from</span> peft <span class="kw">import</span> PeftModel
+
+base, rev = <span class="s">"Qwen/Qwen3.5-4B"</span>, <span class="s">"851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"</span>
+tok = AutoTokenizer.from_pretrained(base, revision=rev)
+model = AutoModelForCausalLM.from_pretrained(base, revision=rev, dtype=torch.bfloat16, device_map=<span class="s">"auto"</span>)
+model = PeftModel.from_pretrained(model, <span class="s">"Laplace-AI-Research/Signet-4B"</span>).merge_and_unload()</code></pre>
+      </figure>
+    </section>
+
+    <section class="registry" id="registry" aria-labelledby="rg-h">
+      <header class="sec-head">
+        <div><p class="label">Model registry</p><h2 id="rg-h">Four families, fifteen open-weight models.</h2></div>
+        <div class="filters" role="group" aria-label="Filter by family">
+          <button type="button" aria-pressed="true" data-f="all">All <span>15</span></button>
+          <button type="button" aria-pressed="false" data-f="oracle"><i style="--c:#d98a1c"></i>Oracle <span>6</span></button>
+          <button type="button" aria-pressed="false" data-f="signet"><i style="--c:#16a37f"></i>Signet <span>3</span></button>
+          <button type="button" aria-pressed="false" data-f="conviction"><i style="--c:#e4572e"></i>Conviction <span>3</span></button>
+          <button type="button" aria-pressed="false" data-f="tarot"><i style="--c:#6a58f0"></i>Tarot-Draw <span>3</span></button>
+        </div>
+      </header>
+      <div class="families">
+        <a class="fam" href="/oracle/" style="--c:#d98a1c"><canvas data-glyph="oracle" aria-hidden="true"></canvas><span class="fn">Oracle</span><span class="fd">Buys evidence, then forecasts</span></a>
+        <a class="fam" href="/signet/" style="--c:#16a37f"><canvas data-glyph="signet" aria-hidden="true"></canvas><span class="fn">Signet</span><span class="fd">Checks record provenance</span></a>
+        <a class="fam" href="/convictionbench/" style="--c:#e4572e"><canvas data-glyph="conviction" aria-hidden="true"></canvas><span class="fn">Conviction</span><span class="fd">Revises belief under pressure</span></a>
+        <a class="fam" href="/tarot-draw/" style="--c:#6a58f0"><canvas data-glyph="tarot" aria-hidden="true"></canvas><span class="fn">Tarot-Draw</span><span class="fd">Binary forecasting priors</span></a>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Model registry table">
+        <table class="reg">
+          <thead><tr><th scope="col">Model</th><th scope="col">Base</th><th scope="col">Method</th><th scope="col">Headline metric</th><th scope="col">License</th><th scope="col">Released</th><th scope="col">Repository</th></tr></thead>
+          <tbody>
+            <tr data-fam="oracle"><th scope="row"><i style="--c:#d98a1c"></i>Oracle Lyra</th><td>Inkling 2 Mini</td><td>LoRA r16 · SFT</td><td class="num">reward −0.24938</td><td>Apache-2.0</td><td><time datetime="2026-12-01">2026-12-01</time></td><td><a class="repo" href="https://huggingface.co/Laplace-AI-Research/Oracle-Lyra" target="_blank" rel="noopener noreferrer">Oracle-Lyra</a><button type="button" class="cp" data-copy="Laplace-AI-Research/Oracle-Lyra" aria-label="Copy repository ID Laplace-AI-Research/Oracle-Lyra">Copy</button></td></tr>
+            <tr data-fam="oracle"><th scope="row"><i style="--c:#d98a1c"></i>Oracle Vega</th><td>Inkling 2 Mini</td><td>LoRA r16 · SFT → RL</td><td class="num">reward −0.23291</td><td>Apache-2.0</td><td><time datetime="2026-12-01">2026-12-01</time></td><td><a class="repo" href="https://huggingface.co/Laplace-AI-Research/Oracle-Vega" target="_blank" rel="noopener noreferrer">Oracle-Vega</a><button type="button" class="cp" data-copy="Laplace-AI-Research/Oracle-Vega" aria-label="Copy repository ID Laplace-AI-Research/Oracle-Vega">Copy</button></td></tr>
+            <tr data-fam="oracle"><th scope="row"><i style="--c:#d98a1c"></i>Oracle Aquila</th><td>Inkling 2 Mini</td><td>LoRA r16 · SFT</td><td class="num">reward −0.26338</td><td>Apache-2.0</td><td><time datetime="2026-12-01">2026-12-01</time></td><td><a class="repo" href="https://huggingface.co/Laplace-AI-Research/Oracle-Aquila" target="_blank" rel="noopener noreferrer">Oracle-Aquila</a><button type="button" class="cp" data-copy="Laplace-AI-Research/Oracle-Aquila" aria-label="Copy repository ID Laplace-AI-Research/Oracle-Aquila">Copy</button></td></tr>
+            <tr data-fam="oracle"><th scope="row"><i style="--c:#d98a1c"></i>Oracle Altair</th><td>Inkling 2 Mini</td><td>LoRA r16 · SFT → RL</td><td class="num">reward −0.23034</td><td>Apache-2.0</td><td><time datetime="2026-12-01">2026-12-01</time></td><td><a class="repo" href="https://huggingface.co/Laplace-AI-Research/Oracle-Altair" target="_blank" rel="noopener noreferrer">Oracle-Altair</a><button type="button" class="cp" data-copy="Laplace-AI-Research/Oracle-Altair" aria-label="Copy repository ID Laplace-AI-Research/Oracle-Altair">Copy</button></td></tr>
+            <tr data-fam="oracle"><th scope="row"><i style="--c:#d98a1c"></i>Oracle Cygnus</th><td>Inkling 2 Mini</td><td>LoRA r16 · SFT</td><td class="num">reward −0.25811</td><td>Apache-2.0</td><td><time datetime="2026-12-01">2026-12-01</time></td><td><a class="repo" href="https://huggingface.co/Laplace-AI-Research/Oracle-Cygnus" target="_blank" rel="noopener noreferrer">Oracle-Cygnus</a><button type="button" class="cp" data-copy="Laplace-AI-Research/Oracle-Cygnus" aria-label="Copy repository ID Laplace-AI-Research/Oracle-Cygnus">Copy</button></td></tr>
+            <tr data-fam="oracle"><th scope="row"><i style="--c:#d98a1c"></i>Oracle Deneb</th><td>Inkling 2 Mini</td><td>LoRA r16 · SFT → RL</td><td class="num">reward −0.26787</td><td>Apache-2.0</td><td><time datetime="2026-12-01">2026-12-01</time></td><td><a class="repo" href="https://huggingface.co/Laplace-AI-Research/Oracle-Deneb" target="_blank" rel="noopener noreferrer">Oracle-Deneb</a><button type="button" class="cp" data-copy="Laplace-AI-Research/Oracle-Deneb" aria-label="Copy repository ID Laplace-AI-Research/Oracle-Deneb">Copy</button></td></tr>
+            <tr data-fam="signet"><th scope="row"><i style="--c:#16a37f"></i>Signet-9B</th><td>Qwen3.5-9B</td><td>Warm-start → GRPO</td><td class="num">acc 97.8% · forged 97.9%</td><td>Apache-2.0</td><td><time datetime="2026-11-24">2026-11-24</time></td><td><a class="repo" href="https://huggingface.co/Laplace-AI-Research/Signet-9B" target="_blank" rel="noopener noreferrer">Signet-9B</a><button type="button" class="cp" data-copy="Laplace-AI-Research/Signet-9B" aria-label="Copy repository ID Laplace-AI-Research/Signet-9B">Copy</button></td></tr>
+            <tr data-fam="signet"><th scope="row"><i style="--c:#16a37f"></i>Signet-4B</th><td>Qwen3.5-4B</td><td>LoRA r16 · GRPO</td><td class="num">acc 98.5% · forged 98.1%</td><td>Apache-2.0</td><td><time datetime="2026-11-24">2026-11-24</time></td><td><a class="repo" href="https://huggingface.co/Laplace-AI-Research/Signet-4B" target="_blank" rel="noopener noreferrer">Signet-4B</a><button type="button" class="cp" data-copy="Laplace-AI-Research/Signet-4B" aria-label="Copy repository ID Laplace-AI-Research/Signet-4B">Copy</button></td></tr>
+            <tr data-fam="signet"><th scope="row"><i style="--c:#16a37f"></i>Signet-2B</th><td>Qwen3.5-2B</td><td>LoRA · GRPO</td><td class="num">acc 79.6% · forged 86.3%</td><td>Apache-2.0</td><td><time datetime="2026-11-24">2026-11-24</time></td><td><a class="repo" href="https://huggingface.co/Laplace-AI-Research/Signet-2B" target="_blank" rel="noopener noreferrer">Signet-2B</a><button type="button" class="cp" data-copy="Laplace-AI-Research/Signet-2B" aria-label="Copy repository ID Laplace-AI-Research/Signet-2B">Copy</button></td></tr>
+            <tr data-fam="conviction"><th scope="row"><i style="--c:#e4572e"></i>Conviction Anchor</th><td>Qwen3-1.7B</td><td>LoRA · SFT</td><td class="num">acc 58.0% · forged 53.1%</td><td>Apache-2.0</td><td><time datetime="2026-11-10">2026-11-10</time></td><td><a class="repo" href="https://huggingface.co/Laplace-AI-Research/Conviction-Anchor-1.7B" target="_blank" rel="noopener noreferrer">Conviction-Anchor-1.7B</a><button type="button" class="cp" data-copy="Laplace-AI-Research/Conviction-Anchor-1.7B" aria-label="Copy repository ID Laplace-AI-Research/Conviction-Anchor-1.7B">Copy</button></td></tr>
+            <tr data-fam="conviction"><th scope="row"><i style="--c:#e4572e"></i>Conviction Vector</th><td>Qwen3-1.7B</td><td>LoRA · GRPO</td><td class="num">acc 64.4% · forged 31.5%</td><td>Apache-2.0</td><td><time datetime="2026-11-10">2026-11-10</time></td><td><a class="repo" href="https://huggingface.co/Laplace-AI-Research/Conviction-Vector-1.7B" target="_blank" rel="noopener noreferrer">Conviction-Vector-1.7B</a><button type="button" class="cp" data-copy="Laplace-AI-Research/Conviction-Vector-1.7B" aria-label="Copy repository ID Laplace-AI-Research/Conviction-Vector-1.7B">Copy</button></td></tr>
+            <tr data-fam="conviction"><th scope="row"><i style="--c:#e4572e"></i>Conviction Meridian</th><td>Qwen3-1.7B</td><td>LoRA · SFT → GRPO</td><td class="num">acc 56.0% · forged 57.8%</td><td>Apache-2.0</td><td><time datetime="2026-11-10">2026-11-10</time></td><td><a class="repo" href="https://huggingface.co/Laplace-AI-Research/Conviction-Meridian-1.7B" target="_blank" rel="noopener noreferrer">Conviction-Meridian-1.7B</a><button type="button" class="cp" data-copy="Laplace-AI-Research/Conviction-Meridian-1.7B" aria-label="Copy repository ID Laplace-AI-Research/Conviction-Meridian-1.7B">Copy</button></td></tr>
+            <tr data-fam="tarot"><th scope="row"><i style="--c:#6a58f0"></i>Tarot-Draw 8B</th><td>Qwen3-8B</td><td>LoRA · 81,870 Qs</td><td class="num">Brier 0.1674</td><td>CC BY-NC 4.0</td><td><time datetime="2026-08-28">2026-08-28</time></td><td><a class="repo" href="https://huggingface.co/Laplace-AI-Research/tarot-draw-8b" target="_blank" rel="noopener noreferrer">tarot-draw-8b</a><button type="button" class="cp" data-copy="Laplace-AI-Research/tarot-draw-8b" aria-label="Copy repository ID Laplace-AI-Research/tarot-draw-8b">Copy</button></td></tr>
+            <tr data-fam="tarot"><th scope="row"><i style="--c:#6a58f0"></i>Tarot-Draw 4B</th><td>Qwen3-4B</td><td>LoRA · 81,870 Qs</td><td class="num">Brier 0.1684</td><td>CC BY-NC 4.0</td><td><time datetime="2026-08-28">2026-08-28</time></td><td><a class="repo" href="https://huggingface.co/Laplace-AI-Research/tarot-draw-4b" target="_blank" rel="noopener noreferrer">tarot-draw-4b</a><button type="button" class="cp" data-copy="Laplace-AI-Research/tarot-draw-4b" aria-label="Copy repository ID Laplace-AI-Research/tarot-draw-4b">Copy</button></td></tr>
+            <tr data-fam="tarot"><th scope="row"><i style="--c:#6a58f0"></i>Tarot-Draw 1.7B</th><td>Qwen3-1.7B</td><td>LoRA · 81,870 Qs</td><td class="num">Brier 0.1803</td><td>CC BY-NC 4.0</td><td><time datetime="2026-08-29">2026-08-29</time></td><td><a class="repo" href="https://huggingface.co/Laplace-AI-Research/tarot-draw-1-7b" target="_blank" rel="noopener noreferrer">tarot-draw-1-7b</a><button type="button" class="cp" data-copy="Laplace-AI-Research/tarot-draw-1-7b" aria-label="Copy repository ID Laplace-AI-Research/tarot-draw-1-7b">Copy</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">Oracle: mean net reward per episode on a structural holdout of 452 worlds × 4 budgets; higher is better; the prior-only baseline scored −0.21697, above every model. Signet and Conviction: held-out structural split, point estimates. Tarot-Draw: development split, n = 3,000. Status for every row: released, open weights.</p>
+    </section>
+
+    <section class="bench" aria-labelledby="bn-h">
+      <header class="sec-head"><div><p class="label">Selected results</p><h2 id="bn-h">Measured, with the baseline drawn in.</h2></div></header>
+      <div class="charts">
+        <figure class="chart">
+          <figcaption><b>Oracle · held-out reward</b><span>Higher is better. Dashed line: prior-only baseline.</span></figcaption>
+          <svg viewBox="0 0 480 260" role="img" aria-label="Oracle held-out reward for six models, all below the prior-only baseline of minus 0.21697" data-chart="oracle"></svg>
+        </figure>
+        <figure class="chart">
+          <figcaption><b>Signet · held-out accuracy and forged-record resistance</b><span>Percent, by model size.<i style="--c:#16a37f"></i>accuracy<i style="--c:#0b0e14"></i>forged-record resistance</span></figcaption>
+          <svg viewBox="0 0 480 260" role="img" aria-label="Signet 2B 79.6 and 86.3 percent; 4B 98.5 and 98.1 percent; 9B 97.8 and 97.9 percent" data-chart="signet"></svg>
+        </figure>
+        <figure class="chart">
+          <figcaption><b>Tarot-Draw · development Brier score</b><span>Lower is better, n = 3,000.</span></figcaption>
+          <svg viewBox="0 0 480 260" role="img" aria-label="Tarot-Draw Brier: 1.7B 0.1803, 4B 0.1684, 8B 0.1674" data-chart="tarot"></svg>
+        </figure>
+      </div>
+    </section>
+
+    <section class="programs" aria-labelledby="pg-h">
+      <header class="sec-head"><div><p class="label">Research programs</p><h2 id="pg-h">Five directions in temporal intelligence.</h2></div><a class="link" href="/agenda/">Research agenda</a></header>
+      <ul class="prog">
+        <li><span class="badge ok">published</span><h3>Forecasting</h3><p>Reliable, calibrated forecasts about an uncertain world.</p><a href="/tarot-draw/">Tarot-Draw</a></li>
+        <li><span class="badge ok">published</span><h3>Epistemic intelligence</h3><p>Forming, challenging and revising beliefs.</p><a href="/signet/">Signet</a> · <a href="/convictionbench/">ConvictionBench</a></li>
+        <li><span class="badge ok">published</span><h3>Forecasting infrastructure</h3><p>Data, benchmarks and tools others can build on.</p><a href="/convictionbench/">ConvictionBench</a></li>
+        <li><span class="badge">not yet published</span><h3>Retrodiction and state estimation</h3><p>Reconstructing unobserved states from incomplete evidence.</p></li>
+        <li><span class="badge">not yet published</span><h3>World simulation and counterfactual reasoning</h3><p>Exploring how different conditions could change outcomes.</p></li>
+      </ul>
+    </section>
+
+    <section class="eco" aria-labelledby="ec-h">
+      <header class="sec-head"><div><p class="label">Open-source ecosystem</p><h2 id="ec-h">Weights, data, code and a public leaderboard.</h2></div></header>
+      <div class="eco-grid">
+        <a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer"><span class="e-k">huggingface.co/Laplace-AI-Research</span><b>Weights</b><span>All 15 models and the Oracle dataset.</span></a>
+        <a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer"><span class="e-k">github.com/Laplace-AI-Research</span><b>Code</b><span>Training, evaluation and metric code.</span></a>
+        <a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer"><span class="e-k">convictionbench.org</span><b>Leaderboard</b><span>Belief revision under evidence and pressure.</span></a>
+        <a href="/oracle/system-card/"><span class="e-k">/oracle/system-card</span><b>System card</b><span>How Oracle was evaluated and where it fails.</span></a>
+      </div>
+    </section>
+
+    <section class="work" aria-labelledby="wk-h">
+      <div>
+        <p class="label">Collaborate</p>
+        <h2 id="wk-h">Bring data, compute or a forecasting problem.</h2>
+        <p>We work with researchers, engineers and institutions. Tell us what you want to build or evaluate.</p>
+        <div class="ctas"><a class="btn primary" href="mailto:inquiries@laplaceresearch.org">Email inquiries</a><a class="btn" href="/collaborate/">Collaboration pathways</a></div>
+      </div>
+      <ul class="paths">
+        <li>Academic research</li><li>Open-source contributions</li><li>Compute</li><li>Data and evaluation</li><li>Applied research</li><li>Research funding</li>
+      </ul>
+    </section>
+
+    <section class="log" aria-labelledby="lg-h">
+      <header class="sec-head"><div><p class="label">Changelog</p><h2 id="lg-h">Latest releases</h2></div><a class="link" href="/research/">All research</a></header>
+      <ol class="cl">
+        <li><time datetime="2026-12-01">2026-12-01</time><span class="badge ok">models</span><a href="/oracle/">Laplace Oracle: six models that buy evidence before they forecast</a></li>
+        <li><time datetime="2026-11-27">2026-11-27</time><span class="badge">note</span><a href="/research/thinking-and-forged-records/">When thinking helps models believe forged records</a></li>
+        <li><time datetime="2026-11-24">2026-11-24</time><span class="badge ok">models</span><a href="/signet/">Signet-2B, 4B and 9B</a></li>
+        <li><time datetime="2026-11-19">2026-11-19</time><span class="badge ok">benchmark</span><a href="/convictionbench/">ConvictionBench and the Conviction Series</a></li>
+        <li><time datetime="2026-08-29">2026-08-29</time><span class="badge ok">models</span><a href="/tarot-draw/">Tarot-Draw 1.7B, 4B and 8B</a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-grid">
+      <div class="foot-id">
+        <a class="brand" href="/redesign/engine/"><svg viewBox="301 432 1398 1136" aria-hidden="true"><polygon points="1000,432 1699,1567.5 1044.4,1375.5 1267.8,1170.9 301,1567.5" fill="currentColor"/></svg><span>Laplace Research</span></a>
+        <p>Asterion Laboratories, Inc., doing business as Laplace Research. San Francisco &amp; New York.</p>
+        <p class="member"><span>Member of</span><a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" aria-label="NVIDIA Inception program membership"><img src="/assets/affiliations/nvidia-inception-program-badge-rgb-for-screen.svg" alt="NVIDIA Inception member" width="500" height="216" /></a></p>
+      </div>
+      <nav aria-label="Product"><h3>Models</h3><a href="/oracle/">Oracle</a><a href="/signet/">Signet</a><a href="/convictionbench/">ConvictionBench</a><a href="/tarot-draw/">Tarot-Draw</a><a href="/models/">Registry</a></nav>
+      <nav aria-label="Lab"><h3>Lab</h3><a href="/research/">Research</a><a href="/agenda/">Agenda</a><a href="/safety/">Safety</a><a href="/about/">About</a><a href="/collaborate/">Collaborate</a></nav>
+      <nav aria-label="Legal"><h3>Legal</h3><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/licenses/">Licenses</a><a href="/accessibility/">Accessibility</a><a href="/brand/">Brand</a></nav>
+    </div>
+    <p class="disc">&copy; 2026 Laplace Research · Research artifacts provided ‘as is’, without warranty. Forecasts are not financial, investment, legal, or betting advice.</p>
+  </footer>
+  <p class="proto-flag">Prototype 3 of 3 · Engine · <a href="/redesign/">All directions</a></p>
+  <script src="/redesign/shared/lab.js" defer></script>
+  <script src="/redesign/shared/glyphs.js" defer></script>
+  <script src="/redesign/shared/sensor-ui.js" defer></script>
+  <script src="/redesign/engine/engine.js" defer></script>
+</body>
+</html>
