@@ -127,9 +127,13 @@
   padding: 0 0 6px 8px;
   border-left: 1px solid var(--ink);
 }
-.fc-split-bar { display: flex; height: 42px; gap: 2px; }
+.fc-split-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 184fr) minmax(0, 40fr) minmax(0, 106fr);
+  height: 42px;
+  column-gap: 2px;
+}
 .fc-seg {
-  flex: var(--w) 1 0;
   display: flex;
   align-items: center;
   min-width: 0;
@@ -143,7 +147,7 @@
 .fc-seg.is-same { background: var(--accent); color: #fff; }
 .fc-split-below {
   display: grid;
-  grid-template-columns: 184fr 40fr 106fr;
+  grid-template-columns: minmax(0, 184fr) minmax(0, 40fr) minmax(0, 106fr);
   column-gap: 2px;
 }
 .fc-split-lab {
