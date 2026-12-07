@@ -5,11 +5,23 @@
   <link href="https://laplaceresearch.org/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://laplaceresearch.org/" rel="alternate" type="text/html" />
   <id>https://laplaceresearch.org/</id>
-  <updated>2026-12-01T00:00:00Z</updated>
+  <updated>2026-12-07T00:00:00Z</updated>
   <author>
     <name>Laplace Research</name>
     <email>inquiries@laplaceresearch.org</email>
   </author>
+
+  <entry>
+    <title>Which forecast changes are worth preventing?</title>
+    <link href="https://laplaceresearch.org/research/forecast-changes/" rel="alternate" type="text/html" />
+    <id>https://laplaceresearch.org/research/forecast-changes/</id>
+    <published>2026-12-07T00:00:00Z</published>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <author><name>Arya Somu</name></author>
+    <author><name>Bruce Nshuti Hirwa</name></author>
+    <category term="Research" />
+    <summary>Tarot-Draw 4B and 8B score almost the same, yet favor opposite outcomes on about one question in seven. Retraining the 8B changed 292 calls: 151 correct calls became wrong and 141 wrong calls became correct.</summary>
+  </entry>
 
   <entry>
     <title>Introducing Laplace Oracle: Our family of models that buy evidence before they forecast</title>

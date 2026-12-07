@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Which forecast changes are worth preventing? | Laplace Research</title>
+    <meta name="description" content="Two Tarot-Draw models with similar scores favored opposite outcomes on about one question in seven. A second training run shows what preventing every forecast change would protect, and what it would freeze." />
+    <meta name="theme-color" content="#f6f5f2" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <link rel="canonical" href="https://laplaceresearch.org/research/forecast-changes/" />
+    <link rel="icon" href="/favicon.ico?v=4" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" href="/favicon-96.png?v=4" sizes="96x96" />
+    <link rel="icon" type="image/png" href="/favicon-192.png?v=4" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Laplace Research" />
+    <meta property="og:title" content="Which forecast changes are worth preventing?" />
+    <meta property="og:description" content="Retraining Tarot-Draw 8B changed 292 calls: 151 correct calls became wrong and 141 wrong calls became correct." />
+    <meta property="og:url" content="https://laplaceresearch.org/research/forecast-changes/" />
+    <meta property="og:image" content="https://laplaceresearch.org/research/forecast-changes/assets/social-1200x630.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Two race cars throw up spray as they round a bend on a wet track" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Which forecast changes are worth preventing?" />
+    <meta name="twitter:description" content="Retraining Tarot-Draw 8B changed 292 calls: 151 correct calls became wrong and 141 wrong calls became correct." />
+    <meta name="twitter:image" content="https://laplaceresearch.org/research/forecast-changes/assets/social-1200x630.jpg" />
+    <meta name="twitter:image:alt" content="Two race cars throw up spray as they round a bend on a wet track" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Which forecast changes are worth preventing?",
+        "description": "Two Tarot-Draw models with similar scores favored opposite outcomes on about one question in seven. A second training run shows what preventing every forecast change would protect, and what it would freeze.",
+        "mainEntityOfPage": "https://laplaceresearch.org/research/forecast-changes/",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "image": "https://laplaceresearch.org/research/forecast-changes/assets/social-1200x630.jpg",
+        "author": [
+          { "@type": "Person", "name": "Arya Somu", "url": "https://aryasomu.com/" },
+          { "@type": "Person", "name": "Bruce Nshuti Hirwa", "url": "https://brucenh.com/" }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Laplace Research",
+          "url": "https://laplaceresearch.org/",
+          "logo": { "@type": "ImageObject", "url": "https://laplaceresearch.org/assets/mark.png" }
+        }
+      }
+    </script>
+    <link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="/site.css?v=20261129-4" />
+    <link rel="stylesheet" href="/article.css?v=20261126-2" />
+    <link rel="stylesheet" href="/research/forecast-changes/article-local.css?v=20261207-2" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="frame">
+      <header class="rail">
+        <a class="brand" href="/" aria-label="Laplace Research home"><span class="mark" aria-hidden="true"></span>Laplace Research</a>
+        <button class="menu" type="button" aria-expanded="false" aria-controls="primary-nav">Menu <i aria-hidden="true"></i></button>
+        <nav id="primary-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/agenda/">Agenda</a>
+          <a href="/research/" aria-current="page">Research</a>
+          <a href="/models/">Models</a>
+          <a href="/playground/">Playground</a>
+          <a href="/safety/">Safety</a>
+          <a href="/about/">About</a>
+          <a href="/collaborate/">Collaborations</a>
+        </nav>
+        <a class="cta" href="mailto:inquiries@laplaceresearch.org" aria-label="Get in touch">
+          <span class="cta-roll"><span>Get in touch</span><span aria-hidden="true">Get in touch</span></span>
+          <svg class="icon-arrow" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow" /></svg>
+        </a>
+        <div class="rail-end">
+          <div class="rail-icons">
+            <a href="mailto:inquiries@laplaceresearch.org" aria-label="Email"><svg class="stroke" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#mail" /></svg></a>
+            <a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#x" /></svg></a>
+            <a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gh" /></svg></a>
+            <a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#hf" /></svg></a>
+            <a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#li" /></svg></a>
+          </div>
+          <p class="rail-legal"><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/licenses/">Licenses</a><br /><a href="/accessibility/">Accessibility</a> &middot; <a href="/brand/">Brand</a><br />&copy; 2026 Laplace Research &middot; SF &amp; NYC</p>
+        </div>
+        <img class="dither" src="/assets/dither.svg?v=2" alt="" width="248" height="12" />
+      </header>
+
+      <main class="post-main" id="content">
+        <article aria-labelledby="t">
+        <header class="post-hero">
+          <picture>
+            <source
+              media="(min-width: 1024px)"
+              srcset="/research/forecast-changes/assets/hero-wide-1200.jpg 1200w, /research/forecast-changes/assets/hero-wide-2000.jpg 2000w"
+              sizes="calc(100vw - 260px)"
+              width="2000"
+              height="800"
+            />
+            <img
+              class="post-hero-media"
+              src="/research/forecast-changes/assets/hero-1600.jpg"
+              srcset="/research/forecast-changes/assets/hero-800.jpg 800w, /research/forecast-changes/assets/hero-1600.jpg 1600w"
+              sizes="100vw"
+              alt="Two race cars throw up spray as they round a bend on a wet track"
+              width="1600"
+              height="1067"
+            />
+          </picture>
+          <div class="post-hero-card">
+            <a class="post-back" href="/research/">
+              <span class="arrow" aria-hidden="true">&larr;</span>
+              <span>Back to Research</span>
+            </a>
+            <h1 id="t">Which forecast changes are worth preventing?</h1>
+            <div class="post-meta">
+              <span class="post-tag">Research note</span>
+              <time datetime="2026-12-07">December 7, 2026</time>
+              <span class="sep" aria-hidden="true">&middot;</span>
+              <span>By <a href="https://aryasomu.com/" target="_blank" rel="noopener noreferrer">Arya Somu</a> &amp; <a href="https://brucenh.com/" target="_blank" rel="noopener noreferrer">Bruce Nshuti Hirwa</a></span>
+              <span class="sep" aria-hidden="true">&middot;</span>
+              <span>6 min read</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="post-col post-lead-section post-body">
+
+          <p class="post-lead">
+            Two questions about the Dutch Grand Prix split our Tarot-Draw models. Would any driver use intermediate
+            or wet tyres? The 4B model put the chance at <strong>43%</strong>, the 8B at <strong>52%</strong>. Would
+            either Aston Martin finish in the points? <strong>47%</strong> and <strong>56%</strong>. Twice the larger
+            model leaned yes. The tyre market resolved no and the Aston Martin market resolved yes. Depending on
+            which question we showed you, we could have made either model look like the one to trust.
+          </p>
+          <p class="fc-src"><a href="https://manifold.markets/prismatic/will-any-driver-use-intermediate-or" target="_blank" rel="noopener noreferrer">Tyre market</a> &middot; <a href="https://manifold.markets/1e97/will-either-aston-martin-f1-car-fin" target="_blank" rel="noopener noreferrer">Aston Martin market</a></p>
+
+          <p>
+            Tarot-Draw reads a question, its resolution criteria and dates, and returns a probability. Both sizes
+            trained on the same 81,870 questions, without a live news feed or market price. On Kalshi their Brier
+            scores, the average squared distance between forecast and outcome, were 0.182 and 0.180. But if you had
+            replaced one checkpoint with the other, you would have changed the favored outcome on <strong>173 of
+            1,219 questions</strong>. If you use the forecasts to make a call, that raises a practical question.
+            Which of those changes would you want to prevent?
+          </p>
+          <p class="fc-src"><a href="https://github.com/Laplace-AI-Research/tarot-draw-4b/tree/b6127eabf4a966cf40ad6afdf19514ee35933ae3" target="_blank" rel="noopener noreferrer">4B forecasts</a> &middot; <a href="https://github.com/Laplace-AI-Research/tarot-draw-8b/tree/e98cb07589ffbbf73e83de70076a42030b594229/forecasts" target="_blank" rel="noopener noreferrer">8B forecasts</a></p>
+
+          <section aria-labelledby="cutoff">
+            <h2 id="cutoff">Could one model just have a different cutoff?</h2>
+            <p>
+              The released models favored opposite outcomes on <strong>41/277</strong> Manifold questions,
+              <strong>173/1,219</strong> Kalshi questions and <strong>415/3,000</strong> Polymarket questions. In
+              each case that&rsquo;s about one question in seven. Among the disagreements, the median gap was 13, 11
+              and 9 probability points, respectively. Some were barely over the line. Others would look different
+              even if you never rounded them to yes or no.
+            </p>
+
+            <figure class="post-fig fc-fig" id="fig-cutoff" aria-labelledby="fig1-title" aria-describedby="fig1-cap">
+              <div class="post-fig-frame">
+                <div class="fc-head">
+                  <p class="fc-title" id="fig1-title">How often do the models disagree?</p>
+                  <p class="fc-sub">Questions where the released 4B and 8B forecasts fall on opposite sides of the cutoff</p>
+                </div>
+
+                <div class="fc-control" data-fc-control hidden>
+                  <label class="fc-control-label" for="fc-cutoff">Probability cutoff</label>
+                  <input class="fc-range" id="fc-cutoff" type="range" min="0" max="100" step="1" value="50" aria-valuetext="50%" />
+                  <output class="fc-control-value" for="fc-cutoff" data-fc-cutoff-out>50%</output>
+                </div>
+
+                <p class="fc-reading" data-fc-reading aria-live="polite">At the <strong>50%</strong> cutoff, opposite sides means the two models favored opposite outcomes.</p>
+
+                <div class="fc-bars" role="list" aria-label="Forecasts on opposite sides of the cutoff, by venue">
+                  <div class="fc-bar-row" role="listitem" data-cohort="manifold_published" data-n="277">
+                    <div class="fc-bar-label"><span class="fc-venue">Manifold</span><span class="fc-value"><span data-fc-pct>14.8%</span> &middot; <span data-fc-count>41</span> of 277</span></div>
+                    <div class="fc-track"><span class="fc-fill" style="--v:.4934"></span></div>
+                  </div>
+                  <div class="fc-bar-row" role="listitem" data-cohort="kalshi_v2" data-n="1219">
+                    <div class="fc-bar-label"><span class="fc-venue">Kalshi</span><span class="fc-value"><span data-fc-pct>14.2%</span> &middot; <span data-fc-count>173</span> of 1,219</span></div>
+                    <div class="fc-track"><span class="fc-fill" style="--v:.4731"></span></div>
+                  </div>
+                  <div class="fc-bar-row" role="listitem" data-cohort="polymarket_transfer" data-n="3000">
+                    <div class="fc-bar-label"><span class="fc-venue">Polymarket</span><span class="fc-value"><span data-fc-pct>13.8%</span> &middot; <span data-fc-count>415</span> of 3,000</span></div>
+                    <div class="fc-track"><span class="fc-fill" style="--v:.4611"></span></div>
+                  </div>
+                  <div class="fc-axis" aria-hidden="true">
+                    <span style="--x:0">0%</span><span style="--x:.3333">10%</span><span style="--x:.6667">20%</span><span style="--x:1">30%</span>
+                  </div>
+                </div>
+              </div>
+              <figcaption id="fig1-cap">
+                Fig. 1. Share of questions on which one model&rsquo;s forecast is strictly below the cutoff and the
+                other&rsquo;s strictly above it. Released Tarot-Draw 4B and 8B checkpoints on the published Manifold
+                split, Kalshi and Polymarket. The scale stays fixed at 0&ndash;30% for every cutoff.
+                <a href="/research/forecast-changes/data/forecast-changes.json">Data (JSON)</a>
+              </figcaption>
+            </figure>
+
+            <p>
+              A simple explanation would be that 4B and 8B rank questions the same way, but one is generally more
+              willing to put a probability above halfway. That&rsquo;s testable. Sort the questions by the 4B
+              forecast. Start at the top and work down. If those rankings tell the whole story, there should be a
+              place to stop where the selected questions are exactly the ones that 8B called yes.
+            </p>
+            <p>
+              We tried every possible stopping point, giving ourselves the benefit of knowing all the 8B calls in
+              advance. On a separate set of 3,000 Manifold development questions, the mean probability of yes was
+              39.85% for 4B and 39.92% for 8B. Their probabilities on individual questions differed by 6.27 points
+              on average. The ordinary 50% cutoff produced <strong>330</strong> disagreements. The best cutoff still
+              produced <strong>325</strong>. On Kalshi the count fell from 173 to 146. A global adjustment helped
+              there, but the two models still selected different questions. The two models disagree about the
+              ordering of individual questions around the cutoff.
+            </p>
+          </section>
+
+          <section aria-labelledby="second-run">
+            <h2 id="second-run">What a second training run reveals</h2>
+            <p>
+              At scoring time Tarot reads a probability directly from the model. It doesn&rsquo;t sample a written
+              answer. During training, the random seed affects the initial weights of the output head that turns the
+              model&rsquo;s representation into a probability, and the order in which training examples arrive. Each
+              training question supplies one realized outcome. A race that ends up dry supplies a zero for wet tyres;
+              it never tells the model whether the chance before the race was 43% or 52%. Across many questions,
+              different forecasts can earn similar average scores while assigning quite different probabilities to
+              individual events. Other researchers have observed this sensitivity to training choices in neural
+              networks; the term <em>predictive multiplicity</em> describes how similarly scoring models can give
+              conflicting predictions. Our runs changed the seed as a whole, so they cannot tell us whether
+              initialization, example order or another source of training variation mattered most for Tarot.
+            </p>
+            <p class="fc-src"><a href="https://github.com/Laplace-AI-Research/tarot-draw-4b/blob/b6127eabf4a966cf40ad6afdf19514ee35933ae3/scripts/scalar_train.py" target="_blank" rel="noopener noreferrer">Tarot training code</a> &middot; <a href="https://proceedings.mlr.press/v119/marx20a.html" target="_blank" rel="noopener noreferrer">Marx et al.</a> &middot; <a href="https://jmlr.org/papers/v23/20-1335.html" target="_blank" rel="noopener noreferrer">D&rsquo;Amour et al.</a></p>
+
+            <div class="fc-pair">
+              <p>
+                We had a second run at each size on the same 3,000 development questions. Go back to the
+                <strong>330 questions</strong> on which the original pair split. After retraining, the models
+                <strong>agreed on 184</strong>. On <strong>40</strong>, they still disagreed but traded sides. Only
+                <strong>106</strong> repeated the original split with the same model favoring yes. Even among the 78
+                disagreements where the original gap was at least 20 points, the retrained pair agreed on 39.
+              </p>
+
+              <figure class="post-fig fc-fig" id="fig-retrain" aria-labelledby="fig2-title" aria-describedby="fig2-cap">
+                <div class="post-fig-frame">
+                  <div class="fc-head">
+                    <p class="fc-title" id="fig2-title">What happened to the original 330 disagreements?</p>
+                    <p class="fc-sub">After retraining both sizes &middot; Manifold development questions</p>
+                  </div>
+                  <div class="fc-split" role="img" aria-label="One bar of 330 original disagreements: 184 now agree, 40 still disagree but traded sides, 106 still disagree in the same direction.">
+                    <div class="fc-split-above" aria-hidden="true">
+                      <span class="fc-split-lab is-traded" style="--at:.5576"><b>40</b> still disagree but traded sides</span>
+                    </div>
+                    <div class="fc-split-bar" aria-hidden="true">
+                      <span class="fc-seg is-agree"><b>184</b></span>
+                      <span class="fc-seg is-traded"><b>40</b></span>
+                      <span class="fc-seg is-same"><b>106</b></span>
+                    </div>
+                    <div class="fc-split-below" aria-hidden="true">
+                      <span class="fc-split-lab is-agree"><b>184</b> now agree</span>
+                      <span class="fc-split-lab is-traded is-stacked"><b>40</b> still disagree but traded sides</span>
+                      <span class="fc-split-lab is-same"><b>106</b> still disagree in the same direction</span>
+                    </div>
+                  </div>
+                </div>
+                <figcaption id="fig2-cap">
+                  Fig. 2. The 330 questions on which the original 4B and 8B split at 50%, sorted by what the second
+                  4B and 8B runs did. &ldquo;Same direction&rdquo; means the same model size favored yes again. The
+                  second pair also split on 244 questions where the original pair had agreed; those are not in this
+                  bar. This development set is separate from the 277 published Manifold questions in Fig. 1.
+                </figcaption>
+              </figure>
+            </div>
+
+            <p>
+              A threshold magnifies small changes around it. A move from 49% to 51% flips the favored outcome; a move
+              from 69% to 71% doesn&rsquo;t. That explains why close calls deserve care. The 39 wide-gap examples show
+              why rounding alone is an incomplete explanation. And there is a cost to demanding perfect agreement with
+              the previous version. Compare the 8B with its own second run. It changed its favored outcome on
+              <strong>292</strong> questions. On <strong>151</strong> it moved away from the outcome that occurred. On
+              <strong>141</strong> it moved toward it. Preserving every old call would have preserved almost as many
+              mistakes as it prevented.
+            </p>
+
+            <figure class="post-fig fc-fig fc-feature" id="fig-zero" aria-labelledby="fig3-title" aria-describedby="fig3-cap">
+              <div class="post-fig-frame">
+                <div class="fc-head">
+                  <p class="fc-kicker">Tarot-Draw 8B after retraining</p>
+                  <p class="fc-title" id="fig3-title">What would zero forecast changes preserve?</p>
+                  <p class="fc-sub">292 changed calls &middot; 3,000 Manifold development questions</p>
+                </div>
+                <div class="fc-duo" role="list" aria-label="Calls the 8B changed between its two training runs">
+                  <div class="fc-duo-row" role="listitem">
+                    <p class="fc-duo-label">Previously correct calls became wrong</p>
+                    <div class="fc-duo-line"><span class="fc-duo-bar" style="--v:151"></span><span class="fc-duo-num">151</span></div>
+                  </div>
+                  <div class="fc-duo-row" role="listitem">
+                    <p class="fc-duo-label">Previously wrong calls became correct</p>
+                    <div class="fc-duo-line"><span class="fc-duo-bar" style="--v:141"></span><span class="fc-duo-num">141</span></div>
+                  </div>
+                  <div class="fc-duo-axis" aria-hidden="true">
+                    <span style="--x:0">0</span><span style="--x:50">50</span><span style="--x:100">100</span><span style="--x:150">150</span>
+                  </div>
+                </div>
+              </div>
+              <figcaption id="fig3-cap">
+                Fig. 3. Every question on which Tarot-Draw 8B&rsquo;s favored outcome changed between its original and
+                second training run, split by whether the original call matched the outcome that occurred. Freezing
+                the original calls would have kept the 151 correct ones and the 141 mistakes. Both bars share one
+                scale and start at zero.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section aria-labelledby="what-to-do">
+            <h2 id="what-to-do">What can you do about it?</h2>
+            <p>
+              <strong>If you need a probability on every question, averaging helped.</strong> We took the plain
+              average of the 4B and 8B forecasts. Then we did the same with the second pair and compared the two
+              averages question by question. No weights were fitted. On <strong>1,545 of 3,000</strong> questions,
+              retraining moved the two sizes&rsquo; probabilities in opposite directions, so averaging canceled some of
+              the movement.
+            </p>
+
+            <div class="post-table-wrap" role="region" aria-label="Stability of each forecast after retraining" tabindex="0">
+              <table class="post-table">
+                <thead>
+                  <tr><th scope="col">Forecast used</th><th scope="col" class="num">Calls that flipped after retraining</th><th scope="col" class="num">Average absolute probability change</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">4B alone</th><td class="num">282 of 3,000 (9.4%)</td><td class="num">5.8 points</td></tr>
+                  <tr><th scope="row">8B alone</th><td class="num">292 of 3,000 (9.7%)</td><td class="num">5.6 points</td></tr>
+                  <tr><th scope="row">Average of 4B and 8B</th><td class="num"><strong>215 of 3,000 (7.2%)</strong></td><td class="num"><strong>4.1 points</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p>
+              Averaging requires both models. It also raises a separate question about accuracy. The released
+              pair&rsquo;s average scored <strong>0.1784 Brier on Kalshi</strong>, slightly better than either model
+              there. On published Manifold and Polymarket, the 4B alone narrowly beat the average. Under squared
+              error, the average forecast automatically does at least as well as the <em>average member score</em>.
+              Beating the better member is a higher bar. Earlier work on deep ensembles motivates combining models;
+              the across-seed stability result here is specific to these four Tarot checkpoints.
+            </p>
+            <p class="fc-src"><a href="https://proceedings.neurips.cc/paper_files/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html" target="_blank" rel="noopener noreferrer">Lakshminarayanan et al.</a></p>
+
+            <p>
+              <strong>If you can leave some calls open, one model gives you a cheaper option.</strong> Keep the 4B
+              probability for every question, but only attach a yes/no call if its original forecast was at or below
+              40% or at or above 60%. This would have issued <strong>2,116 calls</strong> and left
+              <strong>884</strong> open. On those same 2,116 questions, only <strong>69</strong> calls changed side
+              in the second run, or <strong>3.3%</strong>. Among the 884 left open, <strong>213</strong> flipped, or
+              <strong>24.1%</strong>. Every question still gets its original probability. That buys stability by
+              giving up a verdict on 29.5% of the questions. The 40&ndash;60 band is an illustration; a reader deciding
+              when to act has their own costs for a wrong call and for waiting.
+            </p>
+            <p class="fc-src"><a href="https://proceedings.mlr.press/v97/geifman19a.html" target="_blank" rel="noopener noreferrer">Research on the accuracy&ndash;coverage tradeoff</a></p>
+
+            <p>
+              <strong>If you&rsquo;re updating the model itself, you can train for continuity.</strong> Jiang and
+              colleagues used the previous model as a teacher during training, rewarding the replacement for matching
+              its outputs alongside learning from the labels. They found that distillation could reduce prediction
+              changes across several datasets and architectures. We haven&rsquo;t tried it on Tarot. Given the
+              <strong>141 corrections</strong> in the 8B rerun, we&rsquo;d evaluate such an update by counting
+              corrections kept and regressions prevented, alongside its Brier score. A single number for &ldquo;fewer
+              flips&rdquo; would reward a model for keeping every old mistake.
+            </p>
+            <p class="fc-src"><a href="https://research.google/pubs/churn-reduction-via-distillation/" target="_blank" rel="noopener noreferrer">Jiang et al., <em>Churn Reduction via Distillation</em></a></p>
+
+            <p>
+              For the race questions, we only have the released pair. We can say exactly what each model forecast.
+              For our next model comparison, I&rsquo;d also report how many old calls the update corrected and how
+              many correct calls it overturned. Those numbers tell a reader what continuity would have bought them,
+              and what it would have cost.
+            </p>
+
+            <p class="post-note fc-method">
+              <em>Method.</em> This retrospective analysis matches saved forecasts by question ID and uses
+              full-precision probabilities. A crossing requires forecasts strictly on opposite sides of the cutoff.
+              The race examples were chosen after inspection. Retraining comparisons use two seeds per size on
+              Manifold development only. Averaging, cutoff matching and the 40&ndash;60 band are exploratory analyses
+              of stored outputs.
+            </p>
+            <p class="post-note fc-credit">
+              Hero photo by Jeff James on <a href="https://unsplash.com/photos/race-cars-speed-through-wet-track-during-competition-SYPWGCApPSI" target="_blank" rel="noopener noreferrer">Unsplash</a> (Unsplash License); it is illustrative and contains no data.
+            </p>
+          </section>
+        </div>
+        </article>
+      </main>
+
+      <footer class="foot">
+        <div class="foot-id">
+          <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Laplace Research</a>
+          <!-- membership:nvidia-inception compact -->
+          <div class="membership membership-compact" data-membership="nvidia-inception" data-relationship="program-membership">
+            <p class="membership-label">Member of</p>
+            <a class="membership-link" data-kind="badge" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" aria-label="NVIDIA Inception program membership"><img class="membership-badge" src="/assets/affiliations/nvidia-inception-program-badge-rgb-for-screen.svg" alt="NVIDIA Inception member" width="500" height="216" decoding="async" /></a>
+          </div>
+          <!-- /membership -->
+        </div>
+        <div class="cols">
+          <nav aria-label="Research"><a href="/oracle/">Oracle</a><a href="/signet/">Signet</a><a href="/convictionbench/">ConvictionBench</a><a href="/tarot-draw/">Tarot-Draw</a><a href="/research/">All research</a><a href="/agenda/">Research agenda</a></nav>
+          <nav aria-label="Lab"><a href="/about/">About</a><a href="/models/">Models</a><a href="/playground/">Playground</a><a href="/safety/">Safety</a><a href="/collaborate/">Collaborate</a><a href="mailto:inquiries@laplaceresearch.org">Inquiries</a></nav>
+          <nav aria-label="Elsewhere"><a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face</a><a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer">X</a><a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a></nav>
+        </div>
+        <div class="copy">
+          <p>&copy; 2026 Laplace Research &middot; <a href="mailto:inquiries@laplaceresearch.org">inquiries@laplaceresearch.org</a></p>
+          <nav aria-label="Legal"><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/licenses/">Licenses</a> &middot; <a href="/accessibility/">Accessibility</a></nav>
+          <p class="disclaimer">Research artifacts provided &lsquo;as is&rsquo;, without warranty. Forecasts are not financial, investment, legal, or betting advice. <a href="/licenses/#disclaimer">Full disclaimer</a></p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/site.js?v=20261122-2" defer></script>
+    <script src="/article.js?v=20261126-1" defer></script>
+    <script src="/research/forecast-changes/forecast-changes.js?v=20261207-1" defer></script>
+  </body>
+</html>
