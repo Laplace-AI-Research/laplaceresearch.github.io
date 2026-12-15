@@ -1,5 +1,5 @@
 {
-  "_comment": "Institutional program memberships shown on the site. Edit here, then run: python3 tools/memberships.py",
+  "_comment": "Institutional program memberships and research support shown on the site. Edit here, then run: python3 tools/memberships.py",
   "memberships": [
     {
       "id": "nvidia-inception",
@@ -30,6 +30,66 @@
             "Our participation complements our independent research agenda in calibrated forecasting, probabilistic reasoning and evidence-sensitive intelligence."
           ],
           "note": "Program membership is distinct from a formal research collaboration, commercial partnership, sponsorship or investment relationship."
+        }
+      }
+    },
+    {
+      "id": "modal",
+      "group": "supporters",
+      "organization": "Modal",
+      "program": "Modal",
+      "relationship": "compute-support",
+      "relationship_label": "Compute support",
+      "url": "https://modal.com/",
+      "link_label": "Modal",
+      "more_label": "Learn more about Modal",
+      "badge": "/assets/affiliations/modal-lockup-on-light.svg",
+      "badge_kind": "logo",
+      "badge_alt": "Modal",
+      "badge_width": 989,
+      "badge_height": 169,
+      "copy": {
+        "about": {
+          "paragraphs": [
+            "Modal provided GPU compute credits for <a href=\"/convictionbench/\">ConvictionBench</a>, our benchmark for whether language models change their answers for good reasons, and only for good reasons."
+          ],
+          "note": "Compute support from Modal does not imply investment by Modal, endorsement of our research, or a formal research partnership."
+        },
+        "collaborate": {
+          "paragraphs": [
+            "Modal supported <a href=\"/convictionbench/\">ConvictionBench</a> with GPU compute credits."
+          ],
+          "note": "Compute support is distinct from a formal research collaboration, commercial partnership, sponsorship or investment relationship."
+        }
+      }
+    },
+    {
+      "id": "openrouter",
+      "group": "supporters",
+      "organization": "OpenRouter",
+      "program": "OpenRouter",
+      "relationship": "model-credit-support",
+      "relationship_label": "Model credit support",
+      "url": "https://openrouter.ai/",
+      "link_label": "OpenRouter",
+      "more_label": "Learn more about OpenRouter",
+      "badge": "/assets/affiliations/openrouter-horizontal-grape.svg",
+      "badge_kind": "logo",
+      "badge_alt": "OpenRouter",
+      "badge_width": 1024,
+      "badge_height": 169,
+      "copy": {
+        "about": {
+          "paragraphs": [
+            "OpenRouter provided model credits for <a href=\"/convictionbench/\">ConvictionBench</a>, which let us evaluate hosted language models on the benchmark."
+          ],
+          "note": "Model credit support from OpenRouter does not imply investment by OpenRouter, endorsement of our research, or a formal research partnership."
+        },
+        "collaborate": {
+          "paragraphs": [
+            "OpenRouter supported <a href=\"/convictionbench/\">ConvictionBench</a> with model credits for evaluating hosted language models on the leaderboard."
+          ],
+          "note": "Model credit support is distinct from a formal research collaboration, commercial partnership, sponsorship or investment relationship."
         }
       }
     }
