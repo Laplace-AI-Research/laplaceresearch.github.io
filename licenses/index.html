@@ -69,7 +69,7 @@
     <link rel="preload" href="/assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script>document.documentElement.classList.add("js")</script>
-    <link rel="stylesheet" href="/site.css?v=20261126-7" />
+    <link rel="stylesheet" href="/site.css?v=20261214-1" />
   </head>
 
   <body>
@@ -83,6 +83,7 @@
           <a href="/agenda/">Agenda</a>
           <a href="/research/">Research</a>
           <a href="/models/">Models</a>
+          <a href="/playground/">Playground</a>
           <a href="/safety/">Safety</a>
           <a href="/about/">About</a>
           <a href="/collaborate/">Collaborations</a>
@@ -94,6 +95,7 @@
         <div class="rail-end">
           <div class="rail-icons">
             <a href="mailto:inquiries@laplaceresearch.org" aria-label="Email"><svg class="stroke" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#mail" /></svg></a>
+            <a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#x" /></svg></a>
             <a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gh" /></svg></a>
             <a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#hf" /></svg></a>
             <a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#li" /></svg></a>
@@ -130,6 +132,8 @@
                   <tr id="signet"><th scope="row">Signet models (2B, 4B, 9B),<br />adapters and merged weights</th><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a></td><td>Permitted</td></tr>
                   <tr id="conviction"><th scope="row">Laplace Conviction Series adapters<br />(Anchor, Vector, Meridian)</th><td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a></td><td>Permitted</td></tr>
                   <tr id="convictionbench"><th scope="row">ConvictionBench dataset</th><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, plus its <a href="https://huggingface.co/datasets/Laplace-AI-Research/ConvictionBench">Hugging Face access agreement</a></td><td>Permitted, with attribution</td></tr>
+                  <tr id="oracle"><th scope="row">Laplace Oracle (six adapters)</th><td>Apache-2.0</td><td>Inkling 2 Mini terms and use policy apply</td></tr>
+                  <tr id="oracle-dataset"><th scope="row">Oracle dataset</th><td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></td><td>Synthetic worlds and teacher turns; token IDs refer to the Inkling 2 Mini tokenizer under its own terms</td></tr>
                   <tr id="tarot-draw"><th scope="row">Tarot-Draw adapters (1.7B, 4B, 8B),<br />forecasts, and evaluation metadata</th><td><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></td><td>Not permitted</td></tr>
                 </tbody>
               </table>
@@ -143,7 +147,7 @@
           <div class="body">
             <h2 id="base-title">Base models</h2>
             <p>
-              All of our models are fine-tuned from Qwen3 and Qwen3.5 models released by the
+              Our open-weight models are fine-tuned from Qwen3 and Qwen3.5 models released by the
               Qwen team at Alibaba Cloud under
               <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>.
               Their licence is unaffected by ours.
@@ -157,6 +161,16 @@
               <li><b>Tarot-Draw 4B</b>: <a href="https://huggingface.co/Qwen/Qwen3-4B">Qwen3-4B</a></li>
               <li><b>Tarot-Draw 8B</b>: <a href="https://huggingface.co/Qwen/Qwen3-8B">Qwen3-8B</a></li>
             </ul>
+            <p>
+              The six adapters in the <a href="/oracle/">Laplace Oracle family</a> were trained from
+              <b>Thinking Machines Inkling 2 Mini</b>, under its upstream
+              <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/c9d028302cd0f035fdf8e7e91f089a4ce94d2195/README.md">model card</a>,
+              <a href="https://thinkingmachines.ai/legal/terms/">terms</a> and
+              <a href="https://thinkingmachines.ai/model-acceptable-use-policy/">acceptable use policy</a>.
+              The adapters are released under Apache-2.0 and are used with the base model under those terms. Oracle source code is
+              Apache-2.0; its documentation, figures, aggregate results, disclosed fixture data and the <a href="https://huggingface.co/datasets/Laplace-AI-Research/Oracle-Dataset" target="_blank" rel="noopener noreferrer">Oracle dataset</a> are CC BY 4.0
+              within the scope stated with each artifact.
+            </p>
           </div>
         </section>
 
@@ -198,7 +212,9 @@
               <li><b>Geist Mono</b> by the Geist Project Authors (Vercel), <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>. <a href="/assets/fonts/OFL-Geist-Mono.txt">Licence text</a>.</li>
               <li><b>Newsreader</b> by the Newsreader Project Authors (Production Type), <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>. <a href="/assets/fonts/OFL-Newsreader.txt">Licence text</a>.</li>
               <li><b>GitHub and Hugging Face icons</b> from <a href="https://simpleicons.org/">Simple Icons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. The logos are trademarks of their owners and are used only to link to our pages there.</li>
+              <li><b>NVIDIA Inception, Modal and OpenRouter logos</b> are trademarks of their owners, taken unmodified from each company&rsquo;s official brand assets, and are used only to acknowledge program membership and support for <a href="/convictionbench/">ConvictionBench</a>.</li>
               <li><b>Editorial cover photography</b> from <a href="https://stocksnap.io/">StockSnap</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> (Gabriel Ghnassia, Altered Reality, Joseph Barrientos, and Lionello DelPiccolo), self-hosted locally.</li>
+              <li><b>Cover photograph</b> for <a href="/research/forecast-changes/">Which forecast changes are worth preventing?</a> by Jeff James from <a href="https://unsplash.com/photos/race-cars-speed-through-wet-track-during-competition-SYPWGCApPSI">Unsplash</a> under the <a href="https://unsplash.com/license">Unsplash License</a>, self-hosted locally.</li>
             </ul>
             <p>Fonts are self-hosted. The site uses no third-party scripts or libraries.</p>
             <p>
@@ -233,11 +249,28 @@
       </main>
 
       <footer class="foot">
-        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Laplace Research</a>
+        <div class="foot-id">
+          <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Laplace Research</a>
+          <!-- membership:nvidia-inception compact -->
+          <div class="membership membership-compact" data-membership="nvidia-inception" data-relationship="program-membership">
+            <p class="membership-label">Member of</p>
+            <a class="membership-link" data-kind="badge" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" aria-label="NVIDIA Inception program membership"><img class="membership-badge" src="/assets/affiliations/nvidia-inception-program-badge-rgb-for-screen.svg" alt="NVIDIA Inception member" width="500" height="216" decoding="async" /></a>
+          </div>
+          <!-- /membership -->
+          <!-- supporters compact -->
+          <div class="membership membership-compact membership-supporters" data-relationship="support">
+            <p class="membership-label">Supported by</p>
+            <div class="membership-logos">
+              <a class="membership-link" data-kind="logo" data-membership="modal" href="https://modal.com/" target="_blank" rel="noopener noreferrer" aria-label="Modal"><img class="membership-badge" src="/assets/affiliations/modal-lockup-on-light.svg" alt="Modal" width="989" height="169" decoding="async" /></a>
+              <a class="membership-link" data-kind="logo" data-membership="openrouter" href="https://openrouter.ai/" target="_blank" rel="noopener noreferrer" aria-label="OpenRouter"><img class="membership-badge" src="/assets/affiliations/openrouter-horizontal-grape.svg" alt="OpenRouter" width="1024" height="169" decoding="async" /></a>
+            </div>
+          </div>
+          <!-- /supporters -->
+        </div>
         <div class="cols">
-          <nav aria-label="Research"><a href="/signet/">Signet</a><a href="/convictionbench/">ConvictionBench</a><a href="/tarot-draw/">Tarot-Draw</a><a href="/research/">All research</a><a href="/agenda/">Research agenda</a></nav>
-          <nav aria-label="Lab"><a href="/about/">About</a><a href="/models/">Models</a><a href="/safety/">Safety</a><a href="/collaborate/">Collaborate</a><a href="mailto:inquiries@laplaceresearch.org">Inquiries</a></nav>
-          <nav aria-label="Elsewhere"><a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face</a><a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a></nav>
+          <nav aria-label="Research"><a href="/oracle/">Oracle</a><a href="/signet/">Signet</a><a href="/convictionbench/">ConvictionBench</a><a href="/tarot-draw/">Tarot-Draw</a><a href="/research/">All research</a><a href="/agenda/">Research agenda</a></nav>
+          <nav aria-label="Lab"><a href="/about/">About</a><a href="/models/">Models</a><a href="/playground/">Playground</a><a href="/safety/">Safety</a><a href="/collaborate/">Collaborate</a><a href="mailto:inquiries@laplaceresearch.org">Inquiries</a></nav>
+          <nav aria-label="Elsewhere"><a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face</a><a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer">X</a><a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a></nav>
         </div>
         <div class="copy">
           <p>&copy; 2026 Laplace Research &middot; <a href="mailto:inquiries@laplaceresearch.org">inquiries@laplaceresearch.org</a></p>

@@ -1,0 +1,97 @@
+{
+  "_comment": "Institutional program memberships and research support shown on the site. Edit here, then run: python3 tools/memberships.py",
+  "memberships": [
+    {
+      "id": "nvidia-inception",
+      "organization": "NVIDIA",
+      "program": "NVIDIA Inception",
+      "relationship": "program-membership",
+      "relationship_label": "Program membership",
+      "since": "2026-11",
+      "since_label": "November 2026",
+      "url": "https://www.nvidia.com/en-us/startups/",
+      "link_label": "NVIDIA Inception program membership",
+      "more_label": "Learn more about NVIDIA Inception",
+      "badge": "/assets/affiliations/nvidia-inception-program-badge-rgb-for-screen.svg",
+      "badge_alt": "NVIDIA Inception member",
+      "badge_width": 500,
+      "badge_height": 216,
+      "copy": {
+        "about": {
+          "paragraphs": [
+            "Laplace Research is a member of NVIDIA Inception, a global program designed to support startups developing artificial intelligence technologies.",
+            "Our participation connects Laplace Research with NVIDIA&rsquo;s broader ecosystem of technical resources, developer tools and startup support as we advance our research into calibrated forecasting and epistemic intelligence."
+          ],
+          "note": "Participation in NVIDIA Inception does not imply investment by NVIDIA, endorsement of our research, or a formal research partnership."
+        },
+        "collaborate": {
+          "paragraphs": [
+            "Laplace Research joined NVIDIA Inception in November 2026. The program supports AI startups through technical resources, developer tools, training and ecosystem opportunities.",
+            "Our participation complements our independent research agenda in calibrated forecasting, probabilistic reasoning and evidence-sensitive intelligence."
+          ],
+          "note": "Program membership is distinct from a formal research collaboration, commercial partnership, sponsorship or investment relationship."
+        }
+      }
+    },
+    {
+      "id": "modal",
+      "group": "supporters",
+      "organization": "Modal",
+      "program": "Modal",
+      "relationship": "compute-support",
+      "relationship_label": "Compute support",
+      "url": "https://modal.com/",
+      "link_label": "Modal",
+      "more_label": "Learn more about Modal",
+      "badge": "/assets/affiliations/modal-lockup-on-light.svg",
+      "badge_kind": "logo",
+      "badge_alt": "Modal",
+      "badge_width": 989,
+      "badge_height": 169,
+      "copy": {
+        "about": {
+          "paragraphs": [
+            "Modal provided GPU compute credits for <a href=\"/convictionbench/\">ConvictionBench</a>, our benchmark for whether language models change their answers for good reasons, and only for good reasons."
+          ],
+          "note": "Compute support from Modal does not imply investment by Modal, endorsement of our research, or a formal research partnership."
+        },
+        "collaborate": {
+          "paragraphs": [
+            "Modal supported <a href=\"/convictionbench/\">ConvictionBench</a> with GPU compute credits."
+          ],
+          "note": "Compute support is distinct from a formal research collaboration, commercial partnership, sponsorship or investment relationship."
+        }
+      }
+    },
+    {
+      "id": "openrouter",
+      "group": "supporters",
+      "organization": "OpenRouter",
+      "program": "OpenRouter",
+      "relationship": "model-credit-support",
+      "relationship_label": "Model credit support",
+      "url": "https://openrouter.ai/",
+      "link_label": "OpenRouter",
+      "more_label": "Learn more about OpenRouter",
+      "badge": "/assets/affiliations/openrouter-horizontal-grape.svg",
+      "badge_kind": "logo",
+      "badge_alt": "OpenRouter",
+      "badge_width": 1024,
+      "badge_height": 169,
+      "copy": {
+        "about": {
+          "paragraphs": [
+            "OpenRouter provided model credits for <a href=\"/convictionbench/\">ConvictionBench</a>, which let us evaluate hosted language models on the benchmark."
+          ],
+          "note": "Model credit support from OpenRouter does not imply investment by OpenRouter, endorsement of our research, or a formal research partnership."
+        },
+        "collaborate": {
+          "paragraphs": [
+            "OpenRouter supported <a href=\"/convictionbench/\">ConvictionBench</a> with model credits for evaluating hosted language models on the leaderboard."
+          ],
+          "note": "Model credit support is distinct from a formal research collaboration, commercial partnership, sponsorship or investment relationship."
+        }
+      }
+    }
+  ]
+}

@@ -66,7 +66,7 @@
     <link rel="preload" href="/assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script>document.documentElement.classList.add("js")</script>
-    <link rel="stylesheet" href="/site.css?v=20261126-7" />
+    <link rel="stylesheet" href="/site.css?v=20261214-1" />
     <style>
       .about-hero {
         padding: 52px var(--pad) 44px;
@@ -139,6 +139,7 @@
           <a href="/agenda/">Agenda</a>
           <a href="/research/">Research</a>
           <a href="/models/">Models</a>
+          <a href="/playground/">Playground</a>
           <a href="/safety/">Safety</a>
           <a href="/about/" aria-current="page">About</a>
           <a href="/collaborate/">Collaborations</a>
@@ -150,6 +151,7 @@
         <div class="rail-end">
           <div class="rail-icons">
             <a href="mailto:inquiries@laplaceresearch.org" aria-label="Email"><svg class="stroke" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#mail" /></svg></a>
+            <a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#x" /></svg></a>
             <a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gh" /></svg></a>
             <a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#hf" /></svg></a>
             <a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#li" /></svg></a>
@@ -236,6 +238,50 @@
           </div>
         </section>
 
+        <section class="about-sec" id="memberships" aria-labelledby="memberships-title">
+          <div class="about-sec-inner">
+            <h2 id="memberships-title">Memberships and support</h2>
+            <!-- membership:nvidia-inception expanded about -->
+            <article class="membership membership-expanded" data-membership="nvidia-inception" data-relationship="program-membership" aria-labelledby="membership-nvidia-inception-about">
+              <a class="membership-link" data-kind="badge" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" aria-label="NVIDIA Inception program membership"><img class="membership-badge" src="/assets/affiliations/nvidia-inception-program-badge-rgb-for-screen.svg" alt="NVIDIA Inception member" width="500" height="216" decoding="async" /></a>
+              <div class="membership-copy">
+                <p class="membership-kicker">Program membership</p>
+                <h3 id="membership-nvidia-inception-about">NVIDIA Inception</h3>
+                <p>Laplace Research is a member of NVIDIA Inception, a global program designed to support startups developing artificial intelligence technologies.</p>
+                <p>Our participation connects Laplace Research with NVIDIA&rsquo;s broader ecosystem of technical resources, developer tools and startup support as we advance our research into calibrated forecasting and epistemic intelligence.</p>
+                <p class="membership-since">Membership since <time datetime="2026-11">November 2026</time>.</p>
+                <p class="membership-more"><a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer">Learn more about NVIDIA Inception</a></p>
+                <p class="membership-note">Participation in NVIDIA Inception does not imply investment by NVIDIA, endorsement of our research, or a formal research partnership.</p>
+              </div>
+            </article>
+            <!-- /membership -->
+            <!-- membership:modal expanded about -->
+            <article class="membership membership-expanded" data-membership="modal" data-relationship="compute-support" aria-labelledby="membership-modal-about">
+              <a class="membership-link" data-kind="logo" href="https://modal.com/" target="_blank" rel="noopener noreferrer" aria-label="Modal"><img class="membership-badge" src="/assets/affiliations/modal-lockup-on-light.svg" alt="Modal" width="989" height="169" decoding="async" /></a>
+              <div class="membership-copy">
+                <p class="membership-kicker">Compute support</p>
+                <h3 id="membership-modal-about">Modal</h3>
+                <p>Modal provided GPU compute credits for <a href="/convictionbench/">ConvictionBench</a>, our benchmark for whether language models change their answers for good reasons, and only for good reasons.</p>
+                <p class="membership-more"><a href="https://modal.com/" target="_blank" rel="noopener noreferrer">Learn more about Modal</a></p>
+                <p class="membership-note">Compute support from Modal does not imply investment by Modal, endorsement of our research, or a formal research partnership.</p>
+              </div>
+            </article>
+            <!-- /membership -->
+            <!-- membership:openrouter expanded about -->
+            <article class="membership membership-expanded" data-membership="openrouter" data-relationship="model-credit-support" aria-labelledby="membership-openrouter-about">
+              <a class="membership-link" data-kind="logo" href="https://openrouter.ai/" target="_blank" rel="noopener noreferrer" aria-label="OpenRouter"><img class="membership-badge" src="/assets/affiliations/openrouter-horizontal-grape.svg" alt="OpenRouter" width="1024" height="169" decoding="async" /></a>
+              <div class="membership-copy">
+                <p class="membership-kicker">Model credit support</p>
+                <h3 id="membership-openrouter-about">OpenRouter</h3>
+                <p>OpenRouter provided model credits for <a href="/convictionbench/">ConvictionBench</a>, which let us evaluate hosted language models on the benchmark.</p>
+                <p class="membership-more"><a href="https://openrouter.ai/" target="_blank" rel="noopener noreferrer">Learn more about OpenRouter</a></p>
+                <p class="membership-note">Model credit support from OpenRouter does not imply investment by OpenRouter, endorsement of our research, or a formal research partnership.</p>
+              </div>
+            </article>
+            <!-- /membership -->
+          </div>
+        </section>
+
         <section class="about-sec" id="contact" aria-labelledby="contact-title">
           <div class="about-sec-inner">
             <h2 id="contact-title">Get in touch</h2>
@@ -251,11 +297,28 @@
       </main>
 
       <footer class="foot">
-        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Laplace Research</a>
+        <div class="foot-id">
+          <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Laplace Research</a>
+          <!-- membership:nvidia-inception compact -->
+          <div class="membership membership-compact" data-membership="nvidia-inception" data-relationship="program-membership">
+            <p class="membership-label">Member of</p>
+            <a class="membership-link" data-kind="badge" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" aria-label="NVIDIA Inception program membership"><img class="membership-badge" src="/assets/affiliations/nvidia-inception-program-badge-rgb-for-screen.svg" alt="NVIDIA Inception member" width="500" height="216" decoding="async" /></a>
+          </div>
+          <!-- /membership -->
+          <!-- supporters compact -->
+          <div class="membership membership-compact membership-supporters" data-relationship="support">
+            <p class="membership-label">Supported by</p>
+            <div class="membership-logos">
+              <a class="membership-link" data-kind="logo" data-membership="modal" href="https://modal.com/" target="_blank" rel="noopener noreferrer" aria-label="Modal"><img class="membership-badge" src="/assets/affiliations/modal-lockup-on-light.svg" alt="Modal" width="989" height="169" decoding="async" /></a>
+              <a class="membership-link" data-kind="logo" data-membership="openrouter" href="https://openrouter.ai/" target="_blank" rel="noopener noreferrer" aria-label="OpenRouter"><img class="membership-badge" src="/assets/affiliations/openrouter-horizontal-grape.svg" alt="OpenRouter" width="1024" height="169" decoding="async" /></a>
+            </div>
+          </div>
+          <!-- /supporters -->
+        </div>
         <div class="cols">
-          <nav aria-label="Research"><a href="/signet/">Signet</a><a href="/convictionbench/">ConvictionBench</a><a href="/tarot-draw/">Tarot-Draw</a><a href="/research/">All research</a><a href="/agenda/">Research agenda</a></nav>
-          <nav aria-label="Lab"><a href="/about/">About</a><a href="/models/">Models</a><a href="/safety/">Safety</a><a href="/collaborate/">Collaborate</a><a href="mailto:inquiries@laplaceresearch.org">Inquiries</a></nav>
-          <nav aria-label="Elsewhere"><a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face</a><a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a></nav>
+          <nav aria-label="Research"><a href="/oracle/">Oracle</a><a href="/signet/">Signet</a><a href="/convictionbench/">ConvictionBench</a><a href="/tarot-draw/">Tarot-Draw</a><a href="/research/">All research</a><a href="/agenda/">Research agenda</a></nav>
+          <nav aria-label="Lab"><a href="/about/">About</a><a href="/models/">Models</a><a href="/playground/">Playground</a><a href="/safety/">Safety</a><a href="/collaborate/">Collaborate</a><a href="mailto:inquiries@laplaceresearch.org">Inquiries</a></nav>
+          <nav aria-label="Elsewhere"><a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face</a><a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer">X</a><a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a></nav>
         </div>
         <div class="copy">
           <p>&copy; 2026 Laplace Research &middot; <a href="mailto:inquiries@laplaceresearch.org">inquiries@laplaceresearch.org</a></p>

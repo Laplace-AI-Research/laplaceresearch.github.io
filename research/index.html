@@ -49,6 +49,18 @@
         "hasPart": [
           {
             "@type": "Article",
+            "headline": "Which forecast changes are worth preventing?",
+            "datePublished": "2026-12-07",
+            "url": "https://laplaceresearch.org/research/forecast-changes/"
+          },
+          {
+            "@type": "Article",
+            "headline": "Introducing Laplace Oracle: Our family of models that buy evidence before they forecast",
+            "datePublished": "2026-12-01",
+            "url": "https://laplaceresearch.org/oracle/"
+          },
+          {
+            "@type": "Article",
             "headline": "When thinking helps models believe forged records",
             "datePublished": "2026-11-27",
             "url": "https://laplaceresearch.org/research/thinking-and-forged-records/"
@@ -77,7 +89,7 @@
     <link rel="preload" href="/assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script>document.documentElement.classList.add("js")</script>
-    <link rel="stylesheet" href="/site.css?v=20261126-7" />
+    <link rel="stylesheet" href="/site.css?v=20261214-1" />
     <link rel="stylesheet" href="/research/research.css?v=20261126-1" />
   </head>
 
@@ -92,6 +104,7 @@
           <a href="/agenda/">Agenda</a>
           <a href="/research/" aria-current="page">Research</a>
           <a href="/models/">Models</a>
+          <a href="/playground/">Playground</a>
           <a href="/safety/">Safety</a>
           <a href="/about/">About</a>
           <a href="/collaborate/">Collaborations</a>
@@ -103,6 +116,7 @@
         <div class="rail-end">
           <div class="rail-icons">
             <a href="mailto:inquiries@laplaceresearch.org" aria-label="Email"><svg class="stroke" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#mail" /></svg></a>
+            <a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer" aria-label="X"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#x" /></svg></a>
             <a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#gh" /></svg></a>
             <a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#hf" /></svg></a>
             <a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false"><use href="/assets/icons.svg#li" /></svg></a>
@@ -132,10 +146,10 @@
         <div class="res-bar" role="region" aria-label="Filter research releases">
           <div class="res-bar-inner">
             <div class="res-pills" role="group" aria-label="Filter by category">
-              <button type="button" class="rpill" data-rfilter="all" aria-pressed="true">All releases (4)</button>
-              <button type="button" class="rpill" data-rfilter="models" aria-pressed="false">Models (3)</button>
+              <button type="button" class="rpill" data-rfilter="all" aria-pressed="true">All releases (6)</button>
+              <button type="button" class="rpill" data-rfilter="models" aria-pressed="false">Models (4)</button>
               <button type="button" class="rpill" data-rfilter="benchmark" aria-pressed="false">Benchmarks (1)</button>
-              <button type="button" class="rpill" data-rfilter="research" aria-pressed="false">Research notes (1)</button>
+              <button type="button" class="rpill" data-rfilter="research" aria-pressed="false">Research notes (2)</button>
             </div>
             <a class="res-feed-link" href="/feed.xml">Atom feed &rarr;</a>
           </div>
@@ -145,6 +159,55 @@
           <div class="res-list-inner">
             <p class="res-year">2026</p>
             <div class="res-cards">
+              <article class="rcard" data-rcats="research">
+                <div class="rcard-copy">
+                  <div class="rcard-meta">
+                    <span class="rcard-kicker">Research note</span>
+                    <time datetime="2026-12-07">December 7, 2026</time>
+                  </div>
+                  <h2><a href="/research/forecast-changes/">Which forecast changes are worth preventing?</a></h2>
+                  <p class="rcard-desc">
+                    Two Tarot-Draw models with similar scores favored opposite outcomes on about one
+                    question in seven. A second training run shows what preventing every forecast
+                    change would protect, and what it would freeze.
+                  </p>
+                  <p class="rcard-authors">Arya Somu, Bruce Nshuti Hirwa</p>
+                  <div class="rcard-links">
+                    <a class="primary" href="/research/forecast-changes/">Read note &rarr;</a>
+                    <a href="/research/forecast-changes/data/forecast-changes.json">Chart data (JSON)</a>
+                    <a href="/tarot-draw/">Tarot-Draw</a>
+                  </div>
+                </div>
+                <a class="rcard-art" href="/research/forecast-changes/" aria-label="Read the note on which forecast changes are worth preventing">
+                  <img src="/research/forecast-changes/assets/hero-800.jpg" alt="" width="800" height="533" />
+                </a>
+              </article>
+
+              <article class="rcard" data-rcats="models">
+                <div class="rcard-copy">
+                  <div class="rcard-meta">
+                    <span class="rcard-kicker">Models</span>
+                    <time datetime="2026-12-01">December 1, 2026</time>
+                  </div>
+                  <h2><a href="/oracle/">Introducing Laplace Oracle: Our family of models that buy evidence before they forecast</a></h2>
+                  <p class="rcard-desc">
+                    Six open models trained to buy evidence and report probabilities in synthetic worlds. They
+                    declined a copied reading but still moved their forecasts when it was supplied, and a do-nothing
+                    baseline scored above all of them on held-out worlds.
+                  </p>
+                  <p class="rcard-authors">Arya Somu, Bruce Nshuti Hirwa</p>
+                  <div class="rcard-links">
+                    <a class="primary" href="/oracle/">Read release &rarr;</a>
+                    <a href="/models/#oracle">Models</a>
+                    <a href="/playground/oracle/">Try the second sensor</a>
+                    <a href="https://github.com/Laplace-AI-Research/oracle" target="_blank" rel="noopener noreferrer">Code &amp; results</a>
+                  </div>
+                </div>
+                <a class="rcard-art" href="/oracle/" aria-label="Read the Oracle release">
+                  <img src="/oracle/assets/hero-800.jpg" alt="" width="800" height="533" />
+                </a>
+              </article>
+
               <article class="rcard" data-rcats="research">
                 <div class="rcard-copy">
                   <div class="rcard-meta">
@@ -247,11 +310,28 @@
       </main>
 
       <footer class="foot">
-        <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Laplace Research</a>
+        <div class="foot-id">
+          <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Laplace Research</a>
+          <!-- membership:nvidia-inception compact -->
+          <div class="membership membership-compact" data-membership="nvidia-inception" data-relationship="program-membership">
+            <p class="membership-label">Member of</p>
+            <a class="membership-link" data-kind="badge" href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" aria-label="NVIDIA Inception program membership"><img class="membership-badge" src="/assets/affiliations/nvidia-inception-program-badge-rgb-for-screen.svg" alt="NVIDIA Inception member" width="500" height="216" decoding="async" /></a>
+          </div>
+          <!-- /membership -->
+          <!-- supporters compact -->
+          <div class="membership membership-compact membership-supporters" data-relationship="support">
+            <p class="membership-label">Supported by</p>
+            <div class="membership-logos">
+              <a class="membership-link" data-kind="logo" data-membership="modal" href="https://modal.com/" target="_blank" rel="noopener noreferrer" aria-label="Modal"><img class="membership-badge" src="/assets/affiliations/modal-lockup-on-light.svg" alt="Modal" width="989" height="169" decoding="async" /></a>
+              <a class="membership-link" data-kind="logo" data-membership="openrouter" href="https://openrouter.ai/" target="_blank" rel="noopener noreferrer" aria-label="OpenRouter"><img class="membership-badge" src="/assets/affiliations/openrouter-horizontal-grape.svg" alt="OpenRouter" width="1024" height="169" decoding="async" /></a>
+            </div>
+          </div>
+          <!-- /supporters -->
+        </div>
         <div class="cols">
-          <nav aria-label="Research"><a href="/signet/">Signet</a><a href="/convictionbench/">ConvictionBench</a><a href="/tarot-draw/">Tarot-Draw</a><a href="/research/">All research</a><a href="/agenda/">Research agenda</a></nav>
-          <nav aria-label="Lab"><a href="/about/">About</a><a href="/models/">Models</a><a href="/safety/">Safety</a><a href="/collaborate/">Collaborate</a><a href="mailto:inquiries@laplaceresearch.org">Inquiries</a></nav>
-          <nav aria-label="Elsewhere"><a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face</a><a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a></nav>
+          <nav aria-label="Research"><a href="/oracle/">Oracle</a><a href="/signet/">Signet</a><a href="/convictionbench/">ConvictionBench</a><a href="/tarot-draw/">Tarot-Draw</a><a href="/research/">All research</a><a href="/agenda/">Research agenda</a></nav>
+          <nav aria-label="Lab"><a href="/about/">About</a><a href="/models/">Models</a><a href="/playground/">Playground</a><a href="/safety/">Safety</a><a href="/collaborate/">Collaborate</a><a href="mailto:inquiries@laplaceresearch.org">Inquiries</a></nav>
+          <nav aria-label="Elsewhere"><a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face</a><a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer">X</a><a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a></nav>
         </div>
         <div class="copy">
           <p>&copy; 2026 Laplace Research &middot; <a href="mailto:inquiries@laplaceresearch.org">inquiries@laplaceresearch.org</a></p>
