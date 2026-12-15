@@ -92,6 +92,36 @@
           "note": "Model credit support is distinct from a formal research collaboration, commercial partnership, sponsorship or investment relationship."
         }
       }
+    },
+    {
+      "id": "exa",
+      "group": "supporters",
+      "organization": "Exa",
+      "program": "Exa",
+      "relationship": "api-credit-support",
+      "relationship_label": "API credit support",
+      "url": "https://exa.ai/",
+      "link_label": "Exa",
+      "more_label": "Learn more about Exa",
+      "badge": "/assets/affiliations/exa-logo-blue.svg",
+      "badge_kind": "logo",
+      "badge_alt": "Exa",
+      "badge_width": 654,
+      "badge_height": 204,
+      "copy": {
+        "about": {
+          "paragraphs": [
+            "Exa provided API credits for our research experiments."
+          ],
+          "note": "API credit support from Exa does not imply investment by Exa, endorsement of our research, or a formal research partnership."
+        },
+        "collaborate": {
+          "paragraphs": [
+            "Exa supported our research experiments with API credits."
+          ],
+          "note": "API credit support is distinct from a formal research collaboration, commercial partnership, sponsorship or investment relationship."
+        }
+      }
     }
   ]
 }

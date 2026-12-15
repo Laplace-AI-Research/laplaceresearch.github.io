@@ -10,6 +10,7 @@ permission to reproduce them.
 | NVIDIA Inception | Program membership (not investment, sponsorship, endorsement or a research partnership) | November 2026 | https://www.nvidia.com/en-us/startups/ |
 | Modal | Compute credits for ConvictionBench (not investment, endorsement or a research partnership) | — | https://modal.com/ |
 | OpenRouter | Model credits for ConvictionBench (not investment, endorsement or a research partnership) | — | https://openrouter.ai/ |
+| Exa | API credits for research experiments (not investment, endorsement or a research partnership) | — | https://exa.ai/ |
 
 ## Where it appears
 
@@ -17,8 +18,7 @@ permission to reproduce them.
 into every page between marker comments:
 
 - `<!-- membership:nvidia-inception compact -->` — "Member of" credential in the shared footer (all pages). It is intentionally not shown in the homepage hero.
-- `<!-- supporters compact -->` — "Supported by" row in the shared footer (all pages), listing every entry with `"group": "supporters"`.
-- `<!-- membership:modal expanded about|collaborate -->`, `<!-- membership:openrouter expanded about|collaborate -->` — support entries under "Memberships and support".
+- `<!-- membership:modal expanded about|collaborate -->`, `<!-- membership:openrouter expanded about|collaborate -->`, `<!-- membership:exa expanded about|collaborate -->` — support entries under "Memberships and support". Supporters (`"group": "supporters"`) are not shown in the footer.
 - `<!-- membership:nvidia-inception expanded about -->` — `/about/#memberships`.
 - `<!-- membership:nvidia-inception expanded collaborate -->` — `/collaborate/#memberships`.
 
@@ -64,9 +64,11 @@ Usage rules this site follows (and the package terms override where stricter):
 
 Package terms: the package has no separate terms file. NVIDIA's general trademark guidance (linked above) applies.
 
-## Modal and OpenRouter logos
+## Modal, OpenRouter and Exa logos
 
 - `modal-lockup-on-light.svg`: the full-colour lockup for light backgrounds from Modal's brand kit (https://modal.com/brand, `modal-brand-kit.zip`), committed byte-for-byte. Kit rule: use the lockup first and keep the original colours and proportions.
 - `openrouter-horizontal-grape.svg`: the transparent horizontal "Grape" lockup for light backgrounds from OpenRouter's brand assets (https://openrouter.ai/brand, `openrouter-logos.zip`), committed byte-for-byte. OpenRouter asks that the marks are not stretched, recoloured or remixed.
 
-Both render at a fixed height (18 px in the footer, 160 px wide in the About and Collaborate entries). Describe the relationship only as support for ConvictionBench ("Supported by", "provided compute/model credits"), never as a partnership, sponsorship or investment.
+- `exa-logo-blue.svg`: the full blue logo from Exa's brand guidelines (https://exa.ai/brand, `exa-logos.zip`, December 2026 rebrand), committed byte-for-byte. Exa asks that the logo keeps its proportions and clear space.
+
+All three render 160 px wide in the About and Collaborate entries. Describe Modal and OpenRouter only as support for ConvictionBench, and Exa as API credits for research experiments ("provided compute/model/API credits"), never as a partnership, sponsorship or investment. Do not state credit amounts.

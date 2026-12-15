@@ -616,9 +616,7 @@ a.mlicense:hover { border-color: var(--ink); color: var(--ink) !important; }
 .foot .foot-id { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; align-self: start; min-width: 0; }
 .foot .membership-compact { flex-direction: column; align-items: flex-start; gap: 8px; }
 .foot .membership-compact .membership-badge { width: 144px; }
-.membership-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
 .membership-link[data-kind="logo"] .membership-badge { width: auto; height: 20px; }
-.foot .membership-supporters .membership-logos .membership-badge { height: 18px; }
 .membership-expanded > .membership-link[data-kind="logo"] .membership-badge { width: 160px; height: auto; margin-top: 6px; }
 .membership-expanded .membership-copy p a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 
