@@ -71,4 +71,4 @@ Package terms: the package has no separate terms file. NVIDIA's general trademar
 
 - `exa-logo-blue.svg`: the full blue logo from Exa's brand guidelines (https://exa.ai/brand, `exa-logos.zip`, December 2026 rebrand), committed byte-for-byte. Exa asks that the logo keeps its proportions and clear space.
 
-All three render 160 px wide in the About and Collaborate entries. Describe Modal and OpenRouter only as support for ConvictionBench, and Exa as API credits for research experiments ("provided compute/model/API credits"), never as a partnership, sponsorship or investment. Do not state credit amounts.
+All three render at most 160 px wide and 40 px tall in the About and Collaborate entries, so wide wordmarks (Modal, OpenRouter) fill the width and the taller Exa logo is capped by height. Describe Modal and OpenRouter only as support for ConvictionBench, and Exa as API credits for research experiments ("provided compute/model/API credits"), never as a partnership, sponsorship or investment. Do not state credit amounts.
