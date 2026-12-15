@@ -1,6 +1,6 @@
 # Institutional memberships
 
-Third-party program memberships shown on laplaceresearch.org. These files are
+Third-party program memberships and research support shown on laplaceresearch.org. These files are
 **not** Laplace Research brand assets: they are kept out of `assets/brand/` and
 out of `laplace-research-brand-kit.zip`, and the `/brand/` page grants no
 permission to reproduce them.
@@ -8,13 +8,17 @@ permission to reproduce them.
 | Membership | Relationship | Since | Public page |
 |---|---|---|---|
 | NVIDIA Inception | Program membership (not investment, sponsorship, endorsement or a research partnership) | November 2026 | https://www.nvidia.com/en-us/startups/ |
+| Modal | Compute credits for ConvictionBench (not investment, endorsement or a research partnership) | — | https://modal.com/ |
+| OpenRouter | Model credits for ConvictionBench (not investment, endorsement or a research partnership) | — | https://openrouter.ai/ |
 
 ## Where it appears
 
 `memberships.json` is the single source. `tools/memberships.py` renders it
 into every page between marker comments:
 
-- `<!-- membership:nvidia-inception compact -->` — "Member of" credential on the homepage hero and in the shared footer (all pages).
+- `<!-- membership:nvidia-inception compact -->` — "Member of" credential in the shared footer (all pages). It is intentionally not shown in the homepage hero.
+- `<!-- supporters compact -->` — "Supported by" row in the shared footer (all pages), listing every entry with `"group": "supporters"`.
+- `<!-- membership:modal expanded about|collaborate -->`, `<!-- membership:openrouter expanded about|collaborate -->` — support entries under "Memberships and support".
 - `<!-- membership:nvidia-inception expanded about -->` — `/about/#memberships`.
 - `<!-- membership:nvidia-inception expanded collaborate -->` — `/collaborate/#memberships`.
 
@@ -41,7 +45,6 @@ outside that clear space.
 
 | Placement | Width |
 |---|---|
-| Homepage hero | 156 px |
 | Footer | 144 px |
 | About / Collaborate entry | 184 px |
 
@@ -60,3 +63,10 @@ Usage rules this site follows (and the package terms override where stricter):
   as a parent organisation, investor or sponsor.
 
 Package terms: the package has no separate terms file. NVIDIA's general trademark guidance (linked above) applies.
+
+## Modal and OpenRouter logos
+
+- `modal-lockup-on-light.svg`: the full-colour lockup for light backgrounds from Modal's brand kit (https://modal.com/brand, `modal-brand-kit.zip`), committed byte-for-byte. Kit rule: use the lockup first and keep the original colours and proportions.
+- `openrouter-horizontal-grape.svg`: the transparent horizontal "Grape" lockup for light backgrounds from OpenRouter's brand assets (https://openrouter.ai/brand, `openrouter-logos.zip`), committed byte-for-byte. OpenRouter asks that the marks are not stretched, recoloured or remixed.
+
+Both render at a fixed height (18 px in the footer, 160 px wide in the About and Collaborate entries). Describe the relationship only as support for ConvictionBench ("Supported by", "provided compute/model credits"), never as a partnership, sponsorship or investment.
