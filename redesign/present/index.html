@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Laplace Research — Concept III: The Present Line</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Laplace Research builds foundation models for calibrated forecasting and studies why their confidence can be trusted." />
+  <meta name="theme-color" content="#f7f6f2" />
+  <link rel="icon" href="/favicon.ico?v=4" sizes="16x16 32x32 48x48" />
+  <link rel="preload" href="/assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/redesign/shared/base.css" />
+  <link rel="stylesheet" href="/redesign/present/present.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar" id="bar">
+    <a class="brand" href="/redesign/present/" aria-label="Laplace Research home">
+      <svg viewBox="301 432 1398 1136" aria-hidden="true"><polygon points="1000,432 1699,1567.5 1044.4,1375.5 1267.8,1170.9 301,1567.5" fill="currentColor"/></svg>
+      <span>Laplace</span>
+    </a>
+    <button class="menu" type="button" data-menu aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Primary">
+      <a href="/research/">Research</a>
+      <a href="/models/">Models</a>
+      <a href="/playground/">Playground</a>
+      <a href="/agenda/">Agenda</a>
+      <a href="/safety/">Safety</a>
+      <a href="/about/">About</a>
+      <a href="/collaborate/">Collaborate</a>
+    </nav>
+  </header>
+
+  <div class="now" aria-hidden="true"><span class="now-l">Now</span><span class="now-t" data-clock></span></div>
+  <canvas id="fan" aria-hidden="true"></canvas>
+  <main id="main">
+    <section class="hero" aria-labelledby="h">
+      <p class="eyebrow">Laplace Research</p>
+      <h1 id="h">Everything is a forecast until it&nbsp;happens.</h1>
+      <p class="lede">We build foundation models for calibrated forecasting: models whose stated confidence matches how often they are right. Scroll down. Whatever is below the line has not happened yet.</p>
+      <p class="ctas"><a class="btn solid" href="#resolved">What has resolved</a><a class="btn" href="/agenda/">Research agenda</a></p>
+      <p class="hero-note">The line on the right is one sampled path. Above the orange line it has happened; below, the shaded fan holds 50%, 80% and 95% of where it could go.</p>
+    </section>
+
+    <section class="resolved" id="resolved" data-u aria-labelledby="rs-h">
+      <header class="sec"><p class="idx" data-fc="0.86">Resolved · model families</p><h2 id="rs-h">Four releases that have already happened.</h2></header>
+      <ol class="events">
+        <li><time datetime="2026-12-01">2026-12-01</time><h3><a href="/oracle/">Oracle</a></h3><p>Six models that buy evidence before they forecast. A prior-only baseline (−0.21697) still scored above all six on held-out worlds; best model Altair, −0.23034.</p><p class="tags">6 models · Apache-2.0 · <a href="/oracle/system-card/">System card</a></p></li>
+        <li><time datetime="2026-11-24">2026-11-24</time><h3><a href="/signet/">Signet</a></h3><p>Checks where a record came from before believing it. Signet-4B: 98.5% held-out accuracy, 98.1% forged-record resistance.</p><p class="tags">3 models · Apache-2.0</p></li>
+        <li><time datetime="2026-11-10">2026-11-10</time><h3><a href="/convictionbench/">Conviction Series &amp; ConvictionBench</a></h3><p>When should a model change its mind? 26,478 episodes. Vector: 64.4% held-out accuracy against a 42.4% base.</p><p class="tags">3 models · Apache-2.0 · <a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a></p></li>
+        <li><time datetime="2026-08-29">2026-08-29</time><h3><a href="/tarot-draw/">Tarot-Draw</a></h3><p>Binary forecasting at 1.7B, 4B and 8B on 81,870 resolved questions. Development Brier 0.1684 for the 4B, 0.1674 for the 8B.</p><p class="tags">3 models · CC BY-NC 4.0</p></li>
+      </ol>
+    </section>
+
+    <section class="game" id="demo" data-u aria-labelledby="gm-h">
+      <header class="sec"><p class="idx" data-fc="0.71">Your turn</p><h2 id="gm-h">Make five forecasts. See how calibrated you are.</h2>
+      <p class="sec-sub">Each question resolves the moment you commit. We score you with the Brier score, the same rule used for Tarot-Draw: the squared gap between your probability and what happened. Lower is better; always saying 50% scores 0.25.</p></header>
+      <div class="gm" data-game>
+        <p class="gm-step" data-step>Question 1 of 5</p>
+        <p class="gm-q" data-q></p>
+        <label class="gm-lbl" for="gp">Your probability: <b data-pv>50%</b></label>
+        <input id="gp" type="range" min="1" max="99" value="50" />
+        <div class="gm-row"><button type="button" class="btn solid" data-commit>Commit and resolve</button><button type="button" class="btn ghost" data-restart>Start over</button></div>
+        <ol class="gm-log" aria-live="polite" data-glog></ol>
+        <p class="gm-sum" data-gsum></p>
+      </div>
+    </section>
+
+    <section data-u class="programs" aria-labelledby="pg-h">
+      <header class="sec">
+        <p class="idx">Forecast · open questions</p>
+        <h2 id="pg-h">What we expect to publish next, and what has already resolved.</h2>
+      </header>
+      <ol class="prog">
+        <li><span class="dir">Forward</span><h3>Forecasting</h3><p>Reliable, calibrated forecasts about an uncertain world.</p><p class="st on">Published · <a href="/tarot-draw/">Tarot-Draw</a></p></li>
+        <li><span class="dir">Backward</span><h3>Retrodiction and state estimation</h3><p>Reconstructing unobserved states from incomplete evidence.</p><p class="st">Not yet published</p></li>
+        <li><span class="dir">Inward</span><h3>Epistemic intelligence</h3><p>Forming, challenging and revising beliefs.</p><p class="st on">Published · <a href="/signet/">Signet</a>, <a href="/convictionbench/">ConvictionBench</a></p></li>
+        <li><span class="dir">Sideways</span><h3>World simulation and counterfactuals</h3><p>Exploring how different conditions could change outcomes.</p><p class="st">Not yet published</p></li>
+        <li><span class="dir">Underneath</span><h3>Forecasting infrastructure</h3><p>Data, benchmarks and tools others can build on.</p><p class="st on">Published · <a href="/convictionbench/">ConvictionBench</a></p></li>
+      </ol>
+    </section>
+
+    <section data-u class="evidence" aria-labelledby="ev-h">
+      <header class="sec">
+        <p class="idx">Resolved · results</p>
+        <h2 id="ev-h">Measured on held-out data. The failures are on the page too.</h2>
+      </header>
+      <div class="ev">
+        <figure><p class="n">98.1%</p><figcaption>Forged-record resistance, Signet-4B. Its untrained base model: 12.8%.</figcaption></figure>
+        <figure><p class="n">0.1684</p><figcaption>Development Brier score, Tarot-Draw 4B (n = 3,000). The 8B scored 0.1674.</figcaption></figure>
+        <figure><p class="n">10–34</p><figcaption>Accuracy points that thinking mode added across four open models, while making every one worse at rejecting a pasted record.</figcaption></figure>
+        <figure class="neg"><p class="n">−0.21697</p><figcaption>Held-out reward of a prior-only baseline that scored above all six Oracle models.</figcaption></figure>
+      </div>
+    </section>
+
+    <section data-u class="commons" aria-labelledby="cm-h">
+      <div class="cm-open">
+        <p class="idx">Open</p>
+        <h2 id="cm-h">15 open-weight models, each linked to the run behind its numbers.</h2>
+        <ul class="eco">
+          <li><a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face <span>Weights and the Oracle dataset</span></a></li>
+          <li><a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub <span>Training, evaluation and metric code</span></a></li>
+          <li><a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer">ConvictionBench <span>Public belief-revision leaderboard</span></a></li>
+          <li><a href="/licenses/">Licenses <span>Apache-2.0 · CC BY-NC 4.0 for Tarot-Draw</span></a></li>
+        </ul>
+      </div>
+      <div class="cm-collab">
+        <p class="idx">Work with us</p>
+        <h2>Help decide what happens next.</h2>
+        <p>Academic research, open-source contributions, compute, data and evaluation, applied research and research funding.</p>
+        <p class="ctas"><a class="btn solid" href="/collaborate/">Collaboration pathways</a><a class="btn" href="mailto:inquiries@laplaceresearch.org">inquiries@laplaceresearch.org</a></p>
+      </div>
+    </section>
+
+    <section data-u class="latest" aria-labelledby="lt-h">
+      <header class="sec row"><p class="idx">Past</p><h2 id="lt-h">What has happened</h2><a class="btn" href="/research/">All research</a></header>
+      <ol class="log-list">
+        <li><a href="/oracle/"><time datetime="2026-12-01">2026-12-01</time><span>Introducing Laplace Oracle: models that buy evidence before they forecast</span></a></li>
+        <li><a href="/research/thinking-and-forged-records/"><time datetime="2026-11-27">2026-11-27</time><span>When thinking helps models believe forged records</span></a></li>
+        <li><a href="/signet/"><time datetime="2026-11-24">2026-11-24</time><span>Signet: open models that check where a record came from</span></a></li>
+        <li><a href="/convictionbench/"><time datetime="2026-11-19">2026-11-19</time><span>ConvictionBench: evidence-sensitive belief revision in language models</span></a></li>
+        <li><a href="/tarot-draw/"><time datetime="2026-08-29">2026-08-29</time><span>Tarot-Draw: what model scale changes in binary forecasting</span></a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-top">
+      <div class="foot-id">
+        <p class="foot-mark" aria-hidden="true"><svg viewBox="301 432 1398 1136"><polygon points="1000,432 1699,1567.5 1044.4,1375.5 1267.8,1170.9 301,1567.5" fill="currentColor"/></svg></p>
+        <p>Asterion Laboratories, Inc., doing business as Laplace Research. San Francisco &amp; New York.</p>
+        <div class="member"><span>Member of</span><a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" aria-label="NVIDIA Inception program membership"><img src="/assets/affiliations/nvidia-inception-program-badge-rgb-for-screen.svg" alt="NVIDIA Inception member" width="500" height="216" /></a></div>
+      </div>
+      <nav aria-label="Models"><h3>Models</h3><a href="/oracle/">Oracle</a><a href="/signet/">Signet</a><a href="/convictionbench/">ConvictionBench</a><a href="/tarot-draw/">Tarot-Draw</a><a href="/models/">All models</a></nav>
+      <nav aria-label="Lab"><h3>Lab</h3><a href="/research/">Research</a><a href="/agenda/">Agenda</a><a href="/safety/">Safety</a><a href="/about/">About</a><a href="/collaborate/">Collaborate</a></nav>
+      <nav aria-label="Elsewhere"><h3>Elsewhere</h3><a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face</a><a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer">X</a></nav>
+    </div>
+    <div class="foot-legal">
+      <p>&copy; 2026 Laplace Research</p>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/licenses/">Licenses</a><a href="/accessibility/">Accessibility</a><a href="/brand/">Brand</a></nav>
+      <p class="disc">Research artifacts provided ‘as is’, without warranty. Forecasts are not financial, investment, legal, or betting advice.</p>
+    </div>
+  </footer>
+  <p class="proto-flag">Concept III · The Present Line · <a href="/redesign/">All concepts</a></p>
+  <script src="/redesign/shared/lab.js" defer></script>
+  <script src="/redesign/present/present.js" defer></script>
+</body>
+</html>

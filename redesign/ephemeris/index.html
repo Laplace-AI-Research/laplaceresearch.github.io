@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Laplace Research — Concept II: Ephemeris</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Laplace Research builds foundation models for calibrated forecasting and studies why their confidence can be trusted." />
+  <meta name="theme-color" content="#04060f" />
+  <link rel="icon" href="/favicon.ico?v=4" sizes="16x16 32x32 48x48" />
+  <link rel="preload" href="/assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/redesign/shared/base.css" />
+  <link rel="stylesheet" href="/redesign/ephemeris/ephemeris.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar" id="bar">
+    <a class="brand" href="/redesign/ephemeris/" aria-label="Laplace Research home">
+      <svg viewBox="301 432 1398 1136" aria-hidden="true"><polygon points="1000,432 1699,1567.5 1044.4,1375.5 1267.8,1170.9 301,1567.5" fill="currentColor"/></svg>
+      <span>Laplace Research</span>
+    </a>
+    <button class="menu" type="button" data-menu aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Primary">
+      <a href="/research/">Research</a>
+      <a href="/models/">Models</a>
+      <a href="/playground/">Playground</a>
+      <a href="/agenda/">Agenda</a>
+      <a href="/safety/">Safety</a>
+      <a href="/about/">About</a>
+      <a href="/collaborate/">Collaborate</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="h">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <p class="coord">RA 19h 50m · Dec +28° · J2000</p>
+        <h1 id="h">Chart the<br />probable.</h1>
+        <p class="lede">Laplace spent decades predicting the motions of the planets. Laplace Research builds foundation models for calibrated forecasting of the world below: models whose stated confidence matches how often they are right.</p>
+        <p class="ctas"><a class="btn solid" href="#bodies">The four model families</a><a class="btn" href="/agenda/">Research agenda</a></p>
+      </div>
+      <aside class="hero-key" aria-label="About this chart">
+        <p class="k-h">Plate I · The Summer Triangle</p>
+        <p>Vega, Altair and Deneb, with Lyra, Aquila and Cygnus. They are also the names of the six Oracle models.</p>
+        <p class="k-f">Positions from the J2000 catalogue; background stars are illustrative.</p>
+      </aside>
+    </section>
+
+    <section class="horizon" aria-labelledby="hz-h">
+      <header class="sec">
+        <p class="idx">I · Oracle</p>
+        <h2 id="hz-h">Six stars, one horizon. None has risen above it yet.</h2>
+        <p class="sec-sub">Oracle models decide which evidence to buy, what probability it supports and when to stop. The horizon is a prior-only baseline that buys nothing. On held-out worlds it still scored above all six models, so every star sits below it. We publish that as the result.</p>
+      </header>
+      <figure class="hz-fig">
+        <svg id="hz" viewBox="0 0 1200 460" role="img" aria-labelledby="hz-t hz-d">
+          <title id="hz-t">Oracle held-out reward against the prior-only baseline</title>
+          <desc id="hz-d">Prior-only baseline −0.21697. Altair −0.23034, Vega −0.23291, Lyra −0.24938, Cygnus −0.25811, Aquila −0.26338, Deneb −0.26787. Higher is better; all six are below the baseline.</desc>
+        </svg>
+        <figcaption>Held-out reward, higher is better. Values from the <a href="/oracle/">Oracle release</a>.</figcaption>
+      </figure>
+      <div class="tbl" tabindex="0" role="region" aria-label="Oracle ephemeris">
+        <table>
+          <caption class="sr-only">Oracle models: held-out reward and distance below the prior-only baseline</caption>
+          <thead><tr><th scope="col">Body</th><th scope="col">Constellation</th><th scope="col">Held-out reward</th><th scope="col">Below horizon</th><th scope="col">Weights</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Oracle-Altair</th><td>Aquila</td><td>−0.23034</td><td>0.01337</td><td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Altair" target="_blank" rel="noopener noreferrer">HF</a></td></tr>
+            <tr><th scope="row">Oracle-Vega</th><td>Lyra</td><td>−0.23291</td><td>0.01594</td><td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Vega" target="_blank" rel="noopener noreferrer">HF</a></td></tr>
+            <tr><th scope="row">Oracle-Lyra</th><td>Lyra</td><td>−0.24938</td><td>0.03241</td><td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Lyra" target="_blank" rel="noopener noreferrer">HF</a></td></tr>
+            <tr><th scope="row">Oracle-Cygnus</th><td>Cygnus</td><td>−0.25811</td><td>0.04114</td><td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Cygnus" target="_blank" rel="noopener noreferrer">HF</a></td></tr>
+            <tr><th scope="row">Oracle-Aquila</th><td>Aquila</td><td>−0.26338</td><td>0.04641</td><td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Aquila" target="_blank" rel="noopener noreferrer">HF</a></td></tr>
+            <tr><th scope="row">Oracle-Deneb</th><td>Cygnus</td><td>−0.26787</td><td>0.05090</td><td><a href="https://huggingface.co/Laplace-AI-Research/Oracle-Deneb" target="_blank" rel="noopener noreferrer">HF</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="links"><a href="/oracle/">Release</a><a href="/oracle/system-card/">System card</a><a href="/playground/oracle/">Playground</a></p>
+    </section>
+
+    <section class="bodies" id="bodies" aria-labelledby="bd-h">
+      <header class="sec">
+        <p class="idx">II · Bodies</p>
+        <h2 id="bd-h">Four model families, each on its own orbit.</h2>
+      </header>
+      <div class="orrery-wrap">
+        <canvas id="orrery" aria-hidden="true"></canvas>
+        <ol class="bodies-list">
+          <li style="--c:#f3c26b"><p class="epoch">Epoch 2026-12-01 · Released</p><h3><a href="/oracle/">Oracle</a></h3><p>Buys evidence before it forecasts. 6 models, Apache-2.0.</p><dl><div><dt>Best held-out reward</dt><dd>−0.23034</dd></div><div><dt>Baseline</dt><dd>−0.21697</dd></div></dl></li>
+          <li style="--c:#9fd3ff"><p class="epoch">Epoch 2026-11-24 · Released</p><h3><a href="/signet/">Signet</a></h3><p>Checks where a record came from before believing it. 3 models, Apache-2.0.</p><dl><div><dt>Held-out accuracy</dt><dd>98.5%</dd></div><div><dt>Forged-record resistance</dt><dd>98.1%</dd></div></dl></li>
+          <li style="--c:#ff8a5c"><p class="epoch">Epoch 2026-11-10 · Released</p><h3><a href="/convictionbench/">Conviction Series</a></h3><p>When should a model change its mind? 26,478 ConvictionBench episodes, 3 adapters.</p><dl><div><dt>Held-out accuracy</dt><dd>64.4% (base 42.4%)</dd></div><div><dt>Forged-record resistance</dt><dd>57.8%</dd></div></dl></li>
+          <li style="--c:#c7b8ff"><p class="epoch">Epoch 2026-08-29 · Released</p><h3><a href="/tarot-draw/">Tarot-Draw</a></h3><p>Binary forecasting at 1.7B, 4B and 8B on 81,870 resolved questions. CC BY-NC 4.0.</p><dl><div><dt>Dev Brier, 4B</dt><dd>0.1684</dd></div><div><dt>Dev Brier, 8B</dt><dd>0.1674</dd></div></dl></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sunrise" id="demo" aria-labelledby="sr-h">
+      <canvas id="dawn" aria-hidden="true"></canvas>
+      <div class="sr-in">
+        <p class="idx">III · The sunrise problem</p>
+        <h2 id="sr-h">Will the sun rise tomorrow?</h2>
+        <p class="sec-sub">Laplace’s own example. If the sun has risen on <i>n</i> mornings and never failed, his rule of succession gives the chance of one more as (<i>n</i>+1)/(<i>n</i>+2). He used five thousand years of records: 1,826,213 days.</p>
+        <div class="sr-ctl">
+          <label for="days" class="sr-lbl">Mornings observed</label>
+          <input id="days" type="range" min="0" max="1000" value="0" step="1" aria-describedby="sr-out" />
+          <div class="sr-presets" role="group" aria-label="Presets">
+            <button type="button" class="chip" data-days="1">1 day</button>
+            <button type="button" class="chip" data-days="365">1 year</button>
+            <button type="button" class="chip" data-days="1826213">Laplace’s 5,000 years</button>
+            <button type="button" class="chip" data-copy>Count a copy of the record</button>
+          </div>
+          <output id="sr-out" class="sr-out" aria-live="polite">
+            <span class="sr-n"><b data-n>0</b> mornings</span>
+            <span class="sr-p" data-p>50%</span>
+            <span class="sr-odds" data-odds>Odds 1 to 1</span>
+          </output>
+          <p class="fine" data-note>Exact. A copied record is not another morning, so it leaves <i>n</i> unchanged. Signet is trained to make the same distinction.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="programs" aria-labelledby="pg-h">
+      <header class="sec">
+        <p class="idx">IV · Bearings</p>
+        <h2 id="pg-h">Five directions of research.</h2>
+      </header>
+      <ol class="prog">
+        <li><span class="brg">000°</span><h3>Forecasting</h3><p>Reliable, calibrated forecasts about an uncertain world.</p><p class="st on">Published · <a href="/tarot-draw/">Tarot-Draw</a></p></li>
+        <li><span class="brg">072°</span><h3>Retrodiction and state estimation</h3><p>Reconstructing unobserved states from incomplete evidence.</p><p class="st">Not yet published</p></li>
+        <li><span class="brg">144°</span><h3>Epistemic intelligence</h3><p>Forming, challenging and revising beliefs.</p><p class="st on">Published · <a href="/signet/">Signet</a>, <a href="/convictionbench/">ConvictionBench</a></p></li>
+        <li><span class="brg">216°</span><h3>World simulation and counterfactuals</h3><p>Exploring how different conditions could change outcomes.</p><p class="st">Not yet published</p></li>
+        <li><span class="brg">288°</span><h3>Forecasting infrastructure</h3><p>Data, benchmarks and tools others can build on.</p><p class="st on">Published · <a href="/convictionbench/">ConvictionBench</a></p></li>
+      </ol>
+    </section>
+
+    <section class="readings" aria-labelledby="rd-h">
+      <header class="sec">
+        <p class="idx">V · Readings</p>
+        <h2 id="rd-h">Measured on held-out data, failures included.</h2>
+      </header>
+      <dl class="rd">
+        <div><dt>Signet-4B · forged-record resistance</dt><dd>98.1%</dd><p>Its untrained base model: 12.8%.</p></div>
+        <div><dt>Tarot-Draw 4B · development Brier</dt><dd>0.1684</dd><p>n = 3,000. The 8B scored 0.1674.</p></div>
+        <div><dt>Thinking mode · accuracy added</dt><dd>10–34 pts</dd><p>Across four open models, each also got worse at rejecting a pasted record.</p></div>
+        <div class="neg"><dt>Prior-only baseline · held-out reward</dt><dd>−0.21697</dd><p>Above all six Oracle models.</p></div>
+      </dl>
+    </section>
+
+    <section class="commons" aria-labelledby="cm-h">
+      <div>
+        <p class="idx">VI · Open sky</p>
+        <h2 id="cm-h">15 open-weight models, each linked to the run behind its numbers.</h2>
+        <ul class="eco">
+          <li><a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face <span>Weights and the Oracle dataset</span></a></li>
+          <li><a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub <span>Training, evaluation and metric code</span></a></li>
+          <li><a href="https://convictionbench.org/#leaderboard" target="_blank" rel="noopener noreferrer">ConvictionBench <span>Public belief-revision leaderboard</span></a></li>
+          <li><a href="/licenses/">Licenses <span>Apache-2.0 · CC BY-NC 4.0 for Tarot-Draw</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="idx">Work with us</p>
+        <h2>Observe with us.</h2>
+        <p class="cm-p">Academic research, open-source contributions, compute, data and evaluation, applied research and research funding.</p>
+        <p class="ctas"><a class="btn solid" href="/collaborate/">Collaboration pathways</a><a class="btn" href="mailto:inquiries@laplaceresearch.org">inquiries@laplaceresearch.org</a></p>
+      </div>
+    </section>
+
+    <section class="latest" aria-labelledby="lt-h">
+      <header class="sec row"><p class="idx">VII · Observing log</p><h2 id="lt-h">Recent observations</h2><a class="btn" href="/research/">All research</a></header>
+      <ol class="log-list">
+        <li><a href="/oracle/"><time datetime="2026-12-01">2026-12-01</time><span>Introducing Laplace Oracle: models that buy evidence before they forecast</span></a></li>
+        <li><a href="/research/thinking-and-forged-records/"><time datetime="2026-11-27">2026-11-27</time><span>When thinking helps models believe forged records</span></a></li>
+        <li><a href="/signet/"><time datetime="2026-11-24">2026-11-24</time><span>Signet: open models that check where a record came from</span></a></li>
+        <li><a href="/convictionbench/"><time datetime="2026-11-19">2026-11-19</time><span>ConvictionBench: evidence-sensitive belief revision in language models</span></a></li>
+        <li><a href="/tarot-draw/"><time datetime="2026-08-29">2026-08-29</time><span>Tarot-Draw: what model scale changes in binary forecasting</span></a></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-top">
+      <div class="foot-id">
+        <canvas class="foot-sky" data-minisky aria-hidden="true"></canvas>
+        <p>Asterion Laboratories, Inc., doing business as Laplace Research. San Francisco &amp; New York.</p>
+        <div class="member"><span>Member of</span><a href="https://www.nvidia.com/en-us/startups/" target="_blank" rel="noopener noreferrer" aria-label="NVIDIA Inception program membership"><img src="/assets/affiliations/nvidia-inception-program-badge-rgb-for-screen.svg" alt="NVIDIA Inception member" width="500" height="216" /></a></div>
+      </div>
+      <nav aria-label="Models"><h3>Models</h3><a href="/oracle/">Oracle</a><a href="/signet/">Signet</a><a href="/convictionbench/">ConvictionBench</a><a href="/tarot-draw/">Tarot-Draw</a><a href="/models/">All models</a></nav>
+      <nav aria-label="Lab"><h3>Lab</h3><a href="/research/">Research</a><a href="/agenda/">Agenda</a><a href="/safety/">Safety</a><a href="/about/">About</a><a href="/collaborate/">Collaborate</a></nav>
+      <nav aria-label="Elsewhere"><h3>Elsewhere</h3><a href="https://huggingface.co/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">Hugging Face</a><a href="https://github.com/Laplace-AI-Research" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/company/laplaceairesearch/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/laplaceaires" target="_blank" rel="noopener noreferrer">X</a></nav>
+    </div>
+    <div class="foot-legal">
+      <p>&copy; 2026 Laplace Research</p>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/licenses/">Licenses</a><a href="/accessibility/">Accessibility</a><a href="/brand/">Brand</a></nav>
+      <p class="disc">Research artifacts provided ‘as is’, without warranty. Forecasts are not financial, investment, legal, or betting advice.</p>
+    </div>
+  </footer>
+  <p class="proto-flag">Concept II · Ephemeris · <a href="/redesign/">All concepts</a></p>
+  <script src="/redesign/shared/lab.js" defer></script>
+  <script src="/redesign/ephemeris/ephemeris.js" defer></script>
+</body>
+</html>

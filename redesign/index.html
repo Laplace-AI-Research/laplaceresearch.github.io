@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Laplace Research — Identity concepts (review)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.ico?v=4" sizes="16x16 32x32 48x48" />
+  <link rel="stylesheet" href="/redesign/shared/base.css" />
+  <style>
+    :root { --ink: #0b0e14; --mute: #6b7280; --line: #e2e5ea; --navy: #02338a; }
+    body { background: #f5f6f8; color: var(--ink); font-size: 16px; line-height: 1.55; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 48px) 96px; }
+    .top { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .top svg { width: 20px; height: 16px; color: var(--navy); }
+    h1 { margin: 40px 0 14px; font-size: clamp(36px, 5vw, 64px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+    .lede { max-width: 720px; color: #3d4350; font-size: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+    .card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; background: #fff; overflow: hidden; transition: border-color 150ms, transform 200ms; }
+    .card:hover { border-color: var(--ink); transform: translateY(-2px); }
+    .card img { image-rendering: auto; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: #000; }
+    .card div { padding: 18px 18px 22px; display: grid; gap: 6px; }
+    .n .rec { margin-left: 6px; }
+    .n { color: var(--mute); font: 12px "Geist Mono", monospace; }
+    .card h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+    .card p { color: #3d4350; font-size: 14.5px; }
+    .rec { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #e8f0ff; color: var(--navy); font: 500 11px "Geist Mono", monospace; vertical-align: 3px; }
+    .docs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .doc { padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .doc h2 { font-size: 18px; font-weight: 600; }
+    .doc p { margin-top: 6px; color: #3d4350; font-size: 14.5px; }
+    .doc a { color: var(--navy); font-weight: 500; }
+    .note { margin-top: 32px; color: var(--mute); font-size: 13.5px; }
+    @media (max-width: 900px) { .grid, .docs { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="top"><svg viewBox="301 432 1398 1136" aria-hidden="true"><polygon points="1000,432 1699,1567.5 1044.4,1375.5 1267.8,1170.9 301,1567.5" fill="currentColor"/></svg>Laplace Research · Redesign review</p>
+    <h1>Three identity concepts</h1>
+    <p class="lede">Each concept starts from Laplace’s own work and data rather than other company sites. They are working homepages for review. Nothing here replaces the live site: these pages sit under /redesign/, are marked noindex, and link to the existing pages for everything beyond the homepage.</p>
+    <div class="grid">
+      <a class="card" href="/redesign/demon/"><img src="/redesign/shots/demon-desktop.jpg" alt="The Demon: black field of particles with a lens that shows them sharp" /><div><span class="n">Concept I</span><h2>The Demon</h2><p>Laplace’s 1814 intellect that knows everything. Bodies blur into probability; your cursor is a lens that shows them exactly. Four model families as four things that intellect would know.</p></div></a>
+      <a class="card" href="/redesign/ephemeris/"><img src="/redesign/shots/ephemeris-desktop.jpg" alt="Ephemeris: star chart of the Summer Triangle over the Milky Way" /><div><span class="n">Concept II <span class="rec">recommended</span></span><h2>Ephemeris</h2><p>Laplace’s celestial mechanics. The triangle logo meets the Summer Triangle, whose stars and constellations name the six Oracle models. Results as star charts, with Laplace’s sunrise problem as the demo.</p></div></a>
+      <a class="card" href="/redesign/present/"><img src="/redesign/shots/present-desktop.jpg" alt="The Present Line: white page with an orange now line and a fan of futures" /><div><span class="n">Concept III</span><h2>The Present Line</h2><p>Scrolling is time. A fixed orange line is now: above it the path has happened, below it is a fan of futures and text that is still uncertain. Ends with a five-question calibration game.</p></div></a>
+    </div>
+    <div class="docs">
+      <div class="doc"><h2>Design analysis and recommendation <span class="rec">read first</span></h2><p>The three concepts, what each would mean for the identity, the recommendation, design tokens, accessibility, performance, rollout plan and claims ledger. Reference research and the site audit are kept as an appendix.</p><p><a href="/redesign/brief/">Open the brief →</a></p></div>
+      <div class="doc"><h2>Screenshots</h2><p>Desktop (1440px) and mobile (390px) captures of each concept.</p><p><a href="/redesign/shots/">Browse screenshots →</a></p></div>
+    </div>
+    <p class="note">All model figures are taken from published Laplace releases. Demonstrations are exact calculations (or fair dice and cards) and are labelled as such; the only model output shown is one recorded Oracle Aquila response from the Playground. Star positions are J2000 catalogue values; background stars are illustrative.</p>
+  </div>
+</body>
+</html>
